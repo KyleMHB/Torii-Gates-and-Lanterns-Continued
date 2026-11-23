@@ -184,7 +184,8 @@ public class ToriiGatesBatch : Batch
         // ---- Beavers can walk through each finished gate -------------------------------------------------------------------
         c = ctx.Begin("gates.beavers-walk-through");
         var nav = ctx.Get<INavMeshService>();
-        int crossable = 0;
+        var blockService = ctx.Get<IBlockService>();
+        int crossable = 0, entered = 0;
         foreach (var pair in finished)
         {
             var gate = pair.Value;
@@ -196,17 +197,35 @@ public class ToriiGatesBatch : Batch
             Vector3Int before = gate.TransformCoordinates(new Vector3Int(-1, 1, 0));
             Vector3Int middle = gate.TransformCoordinates(new Vector3Int(0, 1, 0));
             Vector3Int beyond = gate.TransformCoordinates(new Vector3Int(1, 1, 0));
-            if (!nav.IsOnNavMesh(before) || !nav.IsOnNavMesh(beyond))
+            // Kit.Place can put a gate against another building, whose walls block the edge from outside: in the first run
+            // the district centre stood beside the Simple and Treated gates. A side like that says nothing about the gate,
+            // so only the open side is checked there, and a full crossing needs both sides open.
+            var open = new List<Vector3Int>();
+            foreach (var side in new[] { before, beyond })
             {
-                c.Note($"{pair.Key.Template}: the ground on one side of the arch is not walkable terrain here, so crossing was not checked");
-                continue;
+                var obstacle = blockService.GetBottomObjectAt(side);
+                if (obstacle != null && obstacle != gate)
+                    c.Note($"{pair.Key.Template}: {obstacle.GetComponent<TemplateSpec>()?.TemplateName ?? obstacle.Name} stands at {side}, beside the arch");
+                else if (!nav.IsOnNavMesh(side))
+                    c.Note($"{pair.Key.Template}: the ground at {side}, beside the arch, is not walkable terrain here");
+                else
+                    open.Add(side);
             }
-            crossable++;
-            bool through = nav.AreConnected(before, middle) && nav.AreConnected(middle, beyond)
-                           && nav.AreConnected(beyond, middle) && nav.AreConnected(middle, before);
-            c.Observe(pair.Key.Template, $"{before} <-> {middle} <-> {beyond}: {(through ? "connected" : "blocked")}");
-            c.Step(through, $"beavers can walk through {pair.Key.Template} in both directions");
+            if (open.Count == 0) continue;
+            entered++;
+            bool reachable = open.All(s => nav.AreConnected(s, middle) && nav.AreConnected(middle, s));
+            c.Observe(pair.Key.Template, $"{string.Join(", ", open)} <-> {middle}: {(reachable ? "connected" : "blocked")}");
+            if (open.Count == 2)
+            {
+                crossable++;
+                c.Step(reachable, $"beavers can walk through {pair.Key.Template} in both directions");
+            }
+            else
+            {
+                c.Step(reachable, $"beavers can walk into and out of {pair.Key.Template}'s arch from its open side");
+            }
         }
+        c.Step(entered == finished.Count, "every finished gate has an open side to check its arch from");
         c.Step(crossable > 0, "at least one gate stands with walkable ground on both sides of its arch");
         c.Conclude();
 
