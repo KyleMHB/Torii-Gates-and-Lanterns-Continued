@@ -1,38 +1,87 @@
-"""Copy selected rows from the original mod's localisation file into a 1.1 CSV in the deploy folder.
+"""Convert the original mod's four localisation files into 1.1 CSVs in the deploy folder, fixing their defects.
 
-The author's text must not be committed while permission is pending (ticket 01), so the build reads it from the research
-clone at deploy time. Usage: extract_loc.py <source.txt> <dest.csv> <key> [<key> ...]
+The author's and translators' text must not be committed while permission is pending (ticket 01), so the build reads it
+from the research clone at deploy time. Usage: extract_loc.py <source_dir> <mod_dir>
 
-Each selected line is parsed on its own, because the source has a malformed row elsewhere. Rows are written with the three
-columns the game's enUS validator expects (ID,Text,Comment), with no blank lines.
+Reads <source_dir>/{enUS,jaJP,deDE,ruRU}.txt and writes <mod_dir>/Localizations/<lang>_ToriiLanterns.csv. The game takes
+the language from the file name before the first "_". enUS sets the keys: a key found only in another language is never
+shown, so the script rejects it.
+
+Transforms, each a defect in the original files:
+- A row whose text field lost its opening quote (enUS GardenLantern.Flavor, `""What is Zen? ..."" -Pina"`) gets it back.
+- Literal `\\u201E`-style escapes (15 in deDE) become the real characters.
+- Only the Text column is kept. This drops translator comments, including the ruRU IronToriiGate.Description comment
+  whose unquoted comma split the row into four fields.
+- Text is trimmed (ruRU PrimitiveToriiGate.DisplayName has a leading space; the enUS validator rejects edge spaces).
+- Keys no 1.1 spec references are dropped (the removed ForwardFacingBench and the tool-group descriptions).
+
+Missing translations are left out on purpose: LocalizationLoader.GetLocalization falls back to the enUS text for a mod
+key missing from another language, so players see English, not the raw key.
 """
 import csv
 import io
+import re
 import sys
 from pathlib import Path
 
+LANGUAGES = ["enUS", "jaJP", "deDE", "ruRU"]
+DROPPED_KEYS = {
+    "minorunara.Lantern.ForwardFacingBench.DisplayName",
+    "minorunara.Lantern.ForwardFacingBench.Description",
+    "minorunara.Lantern.ForwardFacingBench.Flavor",
+    "minorunara.Lantern.LanternCategory.Description",
+    "minorunara.ToriiGates.ToriiCategory.Description",
+}
+ESCAPE = re.compile(r"\\u([0-9A-Fa-f]{4})")
 
-def main(source, dest, keys):
-    wanted = set(keys)
+
+def repair_line(line):
+    key, sep, rest = line.partition(",")
+    # An odd number of quotes with the field starting `""` means the field's own opening quote is missing.
+    if rest.startswith('""') and rest.count('"') % 2:
+        rest = '"' + rest
+    return key + sep + rest
+
+
+def read_rows(path):
     rows = {}
-    for line in Path(source).read_text(encoding="utf-8-sig").splitlines():
-        key = line.split(",", 1)[0]
-        if key in wanted:
-            fields = next(csv.reader([line]))
-            rows[key] = fields[1].strip() if len(fields) > 1 else ""
-    missing = [k for k in keys if k not in rows]
-    if missing:
-        sys.exit("extract_loc: keys not found in " + source + ": " + ", ".join(missing))
+    # Each line is parsed on its own so one malformed row cannot swallow the rows after it.
+    for line in path.read_text(encoding="utf-8-sig").splitlines()[1:]:
+        if not line.strip():
+            continue
+        fields = next(csv.reader([repair_line(line)]))
+        key = fields[0].strip()
+        text = fields[1] if len(fields) > 1 else ""
+        text = ESCAPE.sub(lambda m: chr(int(m.group(1), 16)), text).strip()
+        if key not in DROPPED_KEYS and text:
+            rows[key] = text
+    return rows
+
+
+def write_csv(dest, rows):
     out = io.StringIO()
     writer = csv.writer(out, lineterminator="\n", quoting=csv.QUOTE_MINIMAL)
     writer.writerow(["ID", "Text", "Comment"])
-    for key in keys:
-        writer.writerow([key, rows[key], ""])
-    Path(dest).parent.mkdir(parents=True, exist_ok=True)
-    Path(dest).write_text(out.getvalue().rstrip("\n"), encoding="utf-8")
+    for key, text in rows.items():
+        writer.writerow([key, text, ""])
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    # No trailing newline: the enUS validator reports an empty line otherwise.
+    dest.write_text(out.getvalue().rstrip("\n"), encoding="utf-8", newline="\n")
+
+
+def main(source_dir, mod_dir):
+    source_dir, mod_dir = Path(source_dir), Path(mod_dir)
+    english = read_rows(source_dir / "enUS.txt")
+    for lang in LANGUAGES:
+        rows = english if lang == "enUS" else read_rows(source_dir / f"{lang}.txt")
+        unknown = [k for k in rows if k not in english]
+        if unknown:
+            sys.exit(f"extract_loc: {lang} has keys missing from enUS: " + ", ".join(unknown))
+        # enUS order, so the four files line up when compared.
+        write_csv(mod_dir / "Localizations" / f"{lang}_ToriiLanterns.csv", {k: rows[k] for k in english if k in rows})
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 4:
+    if len(sys.argv) != 3:
         sys.exit(__doc__)
-    main(sys.argv[1], sys.argv[2], sys.argv[3:])
+    main(sys.argv[1], sys.argv[2])

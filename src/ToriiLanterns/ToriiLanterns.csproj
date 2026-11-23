@@ -35,33 +35,14 @@
     <OriginalAsset Include="$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\Lantern\ModernLantern1.Forktails.Model.timbermesh" DeployDir="Buildings\Decorations\Lantern" />
     <OriginalAsset Include="$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\Lantern\LanternIcon4.png" DeployDir="Buildings\Decorations\Lantern" />
     <OriginalAsset Include="$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\Lantern\LanternCategoryIcon.png" DeployDir="Buildings\Decorations\Lantern" />
-    <!-- enUS rows copied from the original's text. Only these keys: the original file has a malformed row elsewhere. -->
-    <OriginalLocKey Include="minorunara.Lantern.LanternCategory.DisplayName" />
-    <OriginalLocKey Include="minorunara.Lantern.ModernLantern1.DisplayName" />
-    <OriginalLocKey Include="minorunara.Lantern.ModernLantern1.Description" />
-    <OriginalLocKey Include="minorunara.Lantern.ModernLantern1.Flavor" />
   </ItemGroup>
 
-  <!-- The five small torii gates (ticket 05): meshes, icons, the Torii Gates group icon and their enUS rows. -->
+  <!-- The five small torii gates (ticket 05): meshes, icons and the Torii Gates group icon. -->
   <ItemGroup>
     <OriginalGateFile Include="PrimitiveToriiGate;SimpleToriiGate;DemoToriiGate;TreatedToriiGate;IronToriiGate" />
     <OriginalAsset Include="@(OriginalGateFile->'$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\ToriiGate\%(Identity).timbermesh')" DeployDir="Buildings\Decorations\ToriiGate" />
     <OriginalAsset Include="@(OriginalGateFile->'$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\ToriiGate\%(Identity)Icon.png')" DeployDir="Buildings\Decorations\ToriiGate" />
     <OriginalAsset Include="$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\ToriiGate\ToriiGateCategoryIcon.png" DeployDir="Buildings\Decorations\ToriiGate" />
-    <OriginalLocKey Include="minorunara.ToriiGates.ToriiCategory.DisplayName" />
-    <OriginalLocKey Include="@(OriginalGateFile->'minorunara.ToriiGates.%(Identity).DisplayName')" />
-    <OriginalLocKey Include="@(OriginalGateFile->'minorunara.ToriiGates.%(Identity).Description')" />
-    <OriginalLocKey Include="@(OriginalGateFile->'minorunara.ToriiGates.%(Identity).Flavor')" />
-    <OriginalLocKey Include="minorunara.ToriiGates.OrdinaryToriiGateNeed.DisplaynameLocKey" />
-    <OriginalLocKey Include="minorunara.ToriiGates.GorgeousToriiGateNeed.DisplaynameLocKey" />
-    <OriginalLocKey Include="minorunara.ToriiGates.GreatToriiGateNeed.DisplaynameLocKey" />
-  </ItemGroup>
-
-  <!-- The wind sway setting's header, label and tooltip (ticket 07), with the original's keys. -->
-  <ItemGroup>
-    <OriginalLocKey Include="minorunara.ToriiGatesLantern.SettingsHeader" />
-    <OriginalLocKey Include="minorunara.ToriiGatesLantern.SettingsDiscription" />
-    <OriginalLocKey Include="minorunara.ToriiGatesLantern.SettingsTooltip" />
   </ItemGroup>
 
   <Target Name="DeployMod" AfterTargets="Build">
@@ -72,7 +53,8 @@
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModDeployDir)" SkipUnchangedFiles="true" />
     <Copy SourceFiles="@(ModContent)" DestinationFiles="@(ModContent->'$(ModDeployDir)\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
     <Copy SourceFiles="@(OriginalAsset)" DestinationFolder="$(ModDeployDir)\%(OriginalAsset.DeployDir)" SkipUnchangedFiles="true" />
-    <Exec Command="python &quot;$(RepoRoot)tools\extract_loc.py&quot; &quot;$(OriginalModPath)\Data\Localizations\enUS.txt&quot; &quot;$(ModDeployDir)\Localizations\enUS_ToriiLanterns.csv&quot; @(OriginalLocKey->'%(Identity)', ' ')" />
+    <!-- All four languages' text, converted from the original's files with their defects fixed (ticket 09). -->
+    <Exec Command="python &quot;$(RepoRoot)tools\extract_loc.py&quot; &quot;$(OriginalModPath)\Data\Localizations&quot; &quot;$(ModDeployDir)&quot;" />
     <Message Importance="high" Text="ToriiLanterns deployed to $(ModDeployDir)" />
   </Target>
 </Project>
