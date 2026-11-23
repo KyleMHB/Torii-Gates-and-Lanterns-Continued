@@ -1,6 +1,6 @@
 # Torii Gates and Lanterns Testing
 
-Updated through: ticket 09 localisation files, English load checked in game, on 2026-11-23
+Updated through: ticket 04 lanterns and spot lights, checked in game, on 2026-11-23
 
 ## Agent read route
 
@@ -13,7 +13,7 @@ Updated through: ticket 09 localisation files, English load checked in game, on 
 - Timberborn 1.1.2.8 (`Timberborn_Data\StreamingAssets\Version.txt`), Steam install at `D:\SteamLibrary\steamapps\common\Timberborn`.
 - Mod Settings (Workshop 3283831040) 1.1.1.0 or later, enabled.
 - The mod built and deployed to `Documents\Timberborn\Mods\ToriiLanterns`: `dotnet build src/ToriiLanterns/ToriiLanterns.csproj -c Release`. The build copies the mesh and icons from the read-only research clone (`OriginalModPath`) into the deploy folder only, and `tools/extract_loc.py` converts the clone's text in all four languages into `Localizations/*_ToriiLanterns.csv` there.
-- For lanterns with custom materials or spot lights, the asset bundle built first: `python tools/build_bundle.py`, with `UnityEditorPath` (Unity 6000.5.11f1) and `ModdingKitPath` set in `Timberborn.local.props`. It builds `ToriiLanterns_win` and `_mac` headless into the ignored `unity/Build/AssetBundles/`, and logs the Windows bundle's materials and lights. The production build then copies both into `AssetBundles/` in the deploy folder.
+- For lanterns with custom materials or spot lights, the asset bundle built first: `python tools/build_bundle.py`, with `UnityEditorPath` (Unity 6000.5.11f1) and `ModdingKitPath` set in `Timberborn.local.props`. It builds `toriilanterns_win` and `_mac` headless into the ignored `unity/Build/AssetBundles/`, and logs the Windows bundle's materials and lights. The production build then copies both into `AssetBundles/` in the deploy folder, under those lowercase names: the game crashes on load if a bundle's file name differs from its `AssetBundle.name`.
 - Other mods disabled. One of the user's mods (DeepFrontier) crashes the game on load. Timberborn Dev Tests does this for each run.
 - Evidence: `Player.log` in `%USERPROFILE%\AppData\LocalLow\Mechanistry\Timberborn`, or the run folder for a harness run.
 
@@ -28,6 +28,8 @@ In-game cases run through [Timberborn Dev Tests](E:/Coding/Templates/tools/timbe
   ~~~powershell
   python tools/toriilanterns_test.py run lantern-tracer-folktails
   python tools/toriilanterns_test.py run lantern-tracer-ironteeth
+  python tools/toriilanterns_test.py run lanterns-folktails
+  python tools/toriilanterns_test.py run lanterns-ironteeth
   python tools/toriilanterns_test.py run torii-gates-folktails
   python tools/toriilanterns_test.py run torii-gates-ironteeth
   python tools/toriilanterns_test.py run wind-sway-folktails
@@ -36,6 +38,7 @@ In-game cases run through [Timberborn Dev Tests](E:/Coding/Templates/tools/timbe
   ~~~
 
 - Each tracer batch places Modern Lantern 1, puts the one treated plank it needs into its construction site and checks: the template and its values, the Lanterns tool group, beavers finishing it, the light on at night and off after dawn, a beaver gaining the Lantern need, and no material, template, timbermesh, localisation or mod error in the run's log.
+- Each lanterns batch checks all six lanterns' template values and the paper lantern's pivot and air blocks. It then places all six, puts each one's full cost into its construction site, and checks that beavers finish them. It reads each lantern's light against the original's type (Spot), colour (red for the paper lantern), intensity, range, angle, position and direction, checks that every lantern glows with its light on at night and is dark with its light off by day, waits for a beaver to gain the Lantern need, checks that the district centre's materials keep the game's `Shader Graphs/EnvironmentURP` rather than the bundle's copy, and checks the log for load errors.
 - Each torii-gates batch checks the three torii needs (ids, old ids, order, Aesthetics, values) and each small gate's template values and the Torii Gates group. It then places all five gates, puts each one's full cost into its construction site, and checks that beavers finish them, that the nav mesh crosses each arch, that a beaver gains the Ordinary and the Gorgeous need, and that the log has no load error.
 - Each wind-sway batch checks the Treated gate's sway values. It then places and finishes two Treated gates, one turned a quarter from the other. It waits for a wind of at least 0.3, then checks that all three paper strips on each gate move within an hour and that every strip on both gates turns toward the wind and leans about the same level axis across it. It turns the Mod Settings toggle off and checks that the strips return to their rest pose and stay still for an hour, turns it back on and checks that they sway again, and restores the player's setting, also when the batch ends early. Finally it checks the log for load errors. The paper lantern joins this batch once it exists (ticket 04).
 
@@ -170,3 +173,14 @@ Record each run under a dated heading in this file:
 - Evidence: Dev Tests run `20261123-101517-torii-gates-folktails`.
 - Status: Partially passed (English only)
 - Follow-up: the [Localisation test](#localisation-test) by a human in all four languages.
+
+## 2026-11-23 - Ticket 04 all six lanterns with spot lights
+
+- Version/environment: Timberborn 1.1.2.8, Mod Settings 1.1, Timberborn Dev Tests, new games on `_Mini`; Windows asset bundle from `tools/build_bundle.py` (Unity 6000.5.11f1).
+- Configuration differences: batches `lanterns-folktails` and `lanterns-ironteeth`; only this mod and Mod Settings enabled.
+- Actions: checked the six lantern templates, placed and finished all six, read each spot light, ran past dawn and nightfall, watched the Lantern need, and compared the district centre's shader with the bundle's copy.
+- Expected: no load errors; every lantern finishes; each light is a downward Spot with the original's colour, intensity, range, angle and position, red for the paper lantern; glow and light are on at night and off by day; the Lantern need rises; vanilla materials keep the game's shader.
+- Observed: all seven cases passed in both factions, with 0 errors and 0 exceptions. No `Default` material error from the paper lantern. Every light matched the inventory within 0.01; the paper lantern's is (0.973, 0.345, 0.224) at (0.566, 0.919, 1.497). The Lantern need reached about 0.94. Two `Shader Graphs/EnvironmentURP` copies are loaded; `Shader.Find` returns the game's, and all 14 environment materials on the district centre use it, none the bundle's.
+- Evidence: Dev Tests runs `20261123-113045-lanterns-folktails` and `20261123-113117-lanterns-ironteeth`. The first run (`20261123-112337`) crashed on load: the bundle file `ToriiLanterns_win` didn't match its lowercase `AssetBundle.name`, so the game loaded it twice. The bundles now deploy as `toriilanterns_win` and `_mac`.
+- Status: Partially passed (by-eye check pending)
+- Follow-up: a human looks at night in both factions: the paper materials glow, each light lights the ground below its lantern, and the paper lantern's light reads red. Paper lantern sway is ticket 07; the nightfall wave is ticket 08.
