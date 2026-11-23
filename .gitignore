@@ -14,6 +14,9 @@ Temp/
 Logs/
 UserSettings/
 
+# Asset bundles from tools/build_bundle.py; they embed the original mod's textures
+unity/Build/
+
 # Raw game logs and harness captures
 *.log
 runs/

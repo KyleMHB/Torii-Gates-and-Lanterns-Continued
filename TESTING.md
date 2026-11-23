@@ -13,6 +13,7 @@ Updated through: ticket 09 localisation files, English load checked in game, on 
 - Timberborn 1.1.2.8 (`Timberborn_Data\StreamingAssets\Version.txt`), Steam install at `D:\SteamLibrary\steamapps\common\Timberborn`.
 - Mod Settings (Workshop 3283831040) 1.1.1.0 or later, enabled.
 - The mod built and deployed to `Documents\Timberborn\Mods\ToriiLanterns`: `dotnet build src/ToriiLanterns/ToriiLanterns.csproj -c Release`. The build copies the mesh and icons from the read-only research clone (`OriginalModPath`) into the deploy folder only, and `tools/extract_loc.py` converts the clone's text in all four languages into `Localizations/*_ToriiLanterns.csv` there.
+- For lanterns with custom materials or spot lights, the asset bundle built first: `python tools/build_bundle.py`, with `UnityEditorPath` (Unity 6000.5.11f1) and `ModdingKitPath` set in `Timberborn.local.props`. It builds `ToriiLanterns_win` and `_mac` headless into the ignored `unity/Build/AssetBundles/`, and logs the Windows bundle's materials and lights. The production build then copies both into `AssetBundles/` in the deploy folder.
 - Other mods disabled. One of the user's mods (DeepFrontier) crashes the game on load. Timberborn Dev Tests does this for each run.
 - Evidence: `Player.log` in `%USERPROFILE%\AppData\LocalLow\Mechanistry\Timberborn`, or the run folder for a harness run.
 
