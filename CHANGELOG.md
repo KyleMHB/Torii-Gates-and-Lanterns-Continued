@@ -8,6 +8,7 @@
 
 - Moved all 13 buildings into the vanilla Decoration group, after the vanilla decorations, and removed the Lanterns and Torii Gates groups from the bottom bar.
 - Licensed the port under GPLv3, the original mod's license, and drafted the Workshop page.
+- Added the Workshop thumbnail, gallery images and GIFs, captured in game by a new showcase batch.
 - Fixed the paper lantern lighting about half a second early in the nightfall wave when the game reached nightfall at high speed.
 - Lanterns now light in a wave at nightfall, starting from the far corner of the map, and each fades in over a second. At dawn they go out one by one within the first five seconds. A lantern finished or loaded at night lights straight away. Added in-game cases for both factions.
 - Added wind sway to the paper lantern's four hanging lanterns, with the original's gentler values. Its light stays still. The in-game cases now check both swaying buildings at two rotations.
