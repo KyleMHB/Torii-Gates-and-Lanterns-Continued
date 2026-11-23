@@ -1,0 +1,292 @@
+{
+  "BuildingSpec": {
+    "SelectionSoundName": "Campfire",
+    "LoopingSoundName": "",
+    "BuildingCost": [
+      {
+        "Id": "Log",
+        "Amount": 2
+      },
+      {
+        "Id": "Explosives",
+        "Amount": 1
+      }
+    ],
+    "ScienceCost": 30,
+    "PlaceFinished": false,
+    "FinishableWithBeaversOnSite": true,
+    "DrawRangeBoundsOnIt": false
+  },
+  "TemplateSpec": {
+    "TemplateName": "PaperLantern.Folktails",
+    "BackwardCompatibleTemplateNames": [],
+    "RequiredFeatureToggle": "",
+    "DisablingFeatureToggle": ""
+  },
+  "BuildingModelSpec": {
+    "FinishedModelName": "#Finished",
+    "UnfinishedModelName": "#Unfinished",
+    "FinishedUncoveredModelName": "",
+    "UndergroundModelName": "",
+    "ConstructionModeModel": "Finished",
+    "UndergroundModelDepth": 0
+  },
+  "BlockObjectSpec": {
+    "Size": {
+      "X": 1,
+      "Y": 3,
+      "Z": 2
+    },
+    "Blocks": [
+      {
+        "MatterBelow": "GroundOrStackable",
+        "Occupations": "Top",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Any",
+        "Occupations": "None",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "GroundOrStackable",
+        "Occupations": "Top",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Air",
+        "Occupations": "Middle",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Air",
+        "Occupations": "Middle",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      },
+      {
+        "MatterBelow": "Air",
+        "Occupations": "Middle",
+        "Stackable": "None",
+        "OccupyAllBelow": false,
+        "Underground": false
+      }
+    ],
+    "Entrance": {
+      "HasEntrance": false,
+      "Coordinates": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      }
+    },
+    "BaseZ": 0,
+    "Overridable": false,
+    "Flippable": false
+  },
+  "PlaceableBlockObjectSpec": {
+    "ToolGroupId": "Lanterns",
+    "ToolOrder": 55,
+    "ToolShape": "Square",
+    "Layout": "Single",
+    "CustomPivot": {
+      "HasCustomPivot": true,
+      "Coordinates": {
+        "X": 0.5,
+        "Y": 0.5,
+        "Z": 0.0
+      }
+    },
+    "CanBeAttachedToTerrainSide": false,
+    "DevModeTool": false
+  },
+  "LabeledEntitySpec": {
+    "DisplayNameLocKey": "minorunara.Lantern.PaperLantern.DisplayName",
+    "DescriptionLocKey": "minorunara.Lantern.PaperLantern.Description",
+    "FlavorDescriptionLocKey": "minorunara.Lantern.PaperLantern.Flavor",
+    "Icon": "Buildings/Decorations/Lantern/LanternIcon6"
+  },
+  "NightTimeLightControllerSpec": {},
+  "CustomizableIlluminatorSpec": {},
+  "IlluminatorLightObjectsSpec": {
+    "AttachmentIds": [
+      "Light"
+    ]
+  },
+  "TemplateAttachmentsSpec": {
+    "Attachments": [
+      {
+        "AttachmentId": "Light",
+        "Prefab": "Buildings/Decorations/Lantern/Lights/PaperLanternLight",
+        "Parent": "#Finished",
+        "Position": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "Rotation": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "Scale": {
+          "X": 1.0,
+          "Y": 1.0,
+          "Z": 1.0
+        },
+        "CreateInstantly": true
+      }
+    ]
+  },
+  "RangedEffectBuildingSpec": {
+    "EffectRadius": 2
+  },
+  "ContinuousEffectBuildingSpec": {
+    "Effects": [
+      {
+        "NeedId": "Lantern",
+        "PointsPerHour": 0.3,
+        "SatisfyToMaxValue": false
+      }
+    ]
+  },
+  "ConstructionSiteProgressVisualizerSpec": {
+    "ProgressThresholds": []
+  },
+  "Children": {
+    "#Finished": {
+      "TimbermeshSpec": {
+        "Model": "Buildings/Decorations/Lantern/PaperLantern.Forktails.Model"
+      },
+      "CollidersSpec": {
+        "BoxColliders": [
+          {
+            "Center": {
+              "X": 0.9,
+              "Y": 0.8,
+              "Z": 0.1
+            },
+            "Size": {
+              "X": 0.2,
+              "Y": 1.6,
+              "Z": 0.2
+            }
+          },
+          {
+            "Center": {
+              "X": 0.9,
+              "Y": 0.8,
+              "Z": 2.9
+            },
+            "Size": {
+              "X": 0.2,
+              "Y": 1.6,
+              "Z": 0.2
+            }
+          },
+          {
+            "Center": {
+              "X": 0.7,
+              "Y": 1.58,
+              "Z": 2.91
+            },
+            "Size": {
+              "X": 0.45,
+              "Y": 0.1,
+              "Z": 0.1
+            }
+          },
+          {
+            "Center": {
+              "X": 0.7,
+              "Y": 1.58,
+              "Z": 0.08
+            },
+            "Size": {
+              "X": 0.45,
+              "Y": 0.1,
+              "Z": 0.1
+            }
+          }
+        ],
+        "SphereColliders": [
+          {
+            "Center": {
+              "X": 0.53,
+              "Y": 1.2,
+              "Z": 0.4
+            },
+            "Radius": 0.15
+          },
+          {
+            "Center": {
+              "X": 0.53,
+              "Y": 1.2,
+              "Z": 2.6
+            },
+            "Radius": 0.15
+          },
+          {
+            "Center": {
+              "X": 0.53,
+              "Y": 1.1,
+              "Z": 1.1
+            },
+            "Radius": 0.15
+          },
+          {
+            "Center": {
+              "X": 0.53,
+              "Y": 1.1,
+              "Z": 1.8
+            },
+            "Radius": 0.15
+          }
+        ],
+        "CapsuleColliders": []
+      }
+    },
+    "#Unfinished": {
+      "Children": {
+        "ConstructionBase": {
+          "Children": {
+            "ConstructionBase1x1#nested": {
+              "BlueprintPath": "ConstructionBases/ConstructionBase1x1/ConstructionBase1x1.blueprint"
+            },
+            "ConstructionBase1x1(1)#nested": {
+              "BlueprintPath": "ConstructionBases/ConstructionBase1x1/ConstructionBase1x1.blueprint",
+              "Modification": {
+                "TransformSpec": {
+                  "Position": {
+                    "X": 0.0,
+                    "Y": 0.0,
+                    "Z": 2.0
+                  },
+                  "Rotation": {
+                    "X": 0.0,
+                    "Y": 0.0,
+                    "Z": 0.0
+                  },
+                  "Scale": {
+                    "X": 1.0,
+                    "Y": 1.0,
+                    "Z": 1.0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

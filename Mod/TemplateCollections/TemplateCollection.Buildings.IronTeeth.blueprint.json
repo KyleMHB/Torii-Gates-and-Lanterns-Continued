@@ -2,7 +2,12 @@
   "TemplateCollectionSpec": {
     "CollectionId": "Buildings.IronTeeth",
     "Blueprints#append": [
+      "Buildings/Decorations/Lantern/IndoorLantern.FolkTails.blueprint",
+      "Buildings/Decorations/Lantern/StreetLantern.Folktails.blueprint",
+      "Buildings/Decorations/Lantern/GardenLantern.Folktails.blueprint",
       "Buildings/Decorations/Lantern/ModernLantern1.Folktails.blueprint",
+      "Buildings/Decorations/Lantern/ModernLantern2.Folktails.blueprint",
+      "Buildings/Decorations/Lantern/PaperLantern.Folktails.blueprint",
       "Buildings/Decorations/ToriiGate/PrimitiveToriiGate.Folktails.blueprint",
       "Buildings/Decorations/ToriiGate/SimpleToriiGate.Folktails.blueprint",
       "Buildings/Decorations/ToriiGate/DemoToriiGate.Folktails.blueprint",
