@@ -12,8 +12,9 @@ Port of sukunabikona's Timberborn mod [Torii Gates and Lanterns](https://steamco
 
 - **Original assets stay out of this repository until the author's permission is recorded.** The author's source is a read-only clone at `E:\Coding\Timberborn\_research\timberborn-modding\Assets\Mods\Lantern`. Reference it from there; do not copy its meshes, textures, icons, materials, shaders, localisation files or C# into this repo. Balance values and loc key names transcribed into the spec are fine. When permission arrives, record where (link or screenshot) in `docs/research/permission.md` and lift this rule.
 - Game facts are verified against Timberborn 1.1.2.8. Settle anything else from the decompiled assemblies at `E:\Coding\Timberborn\_decompiled`, not from the wiki.
-- Keep the install path in an untracked `Timberborn.local.props` (see the Timberborn agent read route).
-- In-game checks run through the harness in `E:\Coding\Timberborn\HarnessSpike` only when the user launches it from their own terminal; agent-launched runs cannot disable the user's other mods.
+- Keep machine paths in untracked files: the install and Mod Settings paths in `Timberborn.local.props`, the Dev Tests root in `DevTests/DevTests.local.props` (see `ModPaths.props` and the Timberborn agent read route).
+- In-game checks run through Timberborn Dev Tests (Templates `tools/timberborn-dev-tests`). Agents may launch them: build both projects, then `python tools/toriilanterns_test.py run <batch>` with the sandbox off, Steam running and Timberborn closed, one game at a time. A run enables only this mod and Mod Settings and restores the player's settings afterwards. Batches and results are in `TESTING.md`.
+- A production build deploys to `Documents\Timberborn\Mods\ToriiLanterns`, a folder every checkout shares. Rebuild from the checkout under test just before a run.
 
 ## Agent skills
 
