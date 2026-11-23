@@ -6,6 +6,7 @@
 
 ### Internal
 
+- Fixed the paper lantern lighting about half a second early in the nightfall wave when the game reached nightfall at high speed.
 - Lanterns now light in a wave at nightfall, starting from the far corner of the map, and each fades in over a second. At dawn they go out one by one within the first five seconds. A lantern finished or loaded at night lights straight away. Added in-game cases for both factions.
 - Added wind sway to the paper lantern's four hanging lanterns, with the original's gentler values. Its light stays still. The in-game cases now check both swaying buildings at two rotations.
 - Added the two Huge torii gates, wooden and metal, with their own construction models. They raise the Great torii need within 35 and 25 tiles, and both factions can build them. Added in-game cases for both factions.
