@@ -33,3 +33,4 @@ GNU General Public License v3.0, inherited from the original mod. See [LICENSE](
 Support me on Ko-fi. This does not imply endorsement by the original authors.
 
 [![Support me on Ko-fi](https://img.shields.io/badge/Support_me_on_Ko--fi-72a4f2?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/I7L525WMJ6)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/KyleMHB/Torii-Gates-and-Lanterns-Continued)

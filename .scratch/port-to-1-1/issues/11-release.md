@@ -8,8 +8,8 @@
 
 - [ ] Run the Full tier in `TESTING.md` in both factions, with Append Vanilla Resources installed and without it.
 - [ ] Finalise the manifest `Description`, README, CHANGELOG and a `steam-description.md` from the Templates. Use the credit wording in the adoption report, and add the licence the author granted to the repo.
-- [ ] Publish the source in a public repository before upload, as GPLv3 requires, and add its GitHub badge to `steam-description.md` and the README.
-- [ ] Prepare a preview image, following the Templates workshop-page guide.
+- [x] Publish the source in a public repository before upload, as GPLv3 requires, and add its GitHub badge to `steam-description.md` and the README. Published at https://github.com/KyleMHB/Torii-Gates-and-Lanterns-Continued (2026-11-23).
+- [x] Prepare a preview image, following the Templates workshop-page guide. `Mod/thumbnail.jpg`, gallery images and body GIFs in `docs/images/workshop/`, captured by the `showcase` batch. The promo video stays local; upload it to YouTube to add it to the gallery.
 - [ ] Upload with the `steam-workshop-utils` skill or the in-game uploader. Do not list the original as a required item. Keep `workshop_data.json`.
 - [ ] Post in the original's comments that the update exists, if the author's permission allows it.
 

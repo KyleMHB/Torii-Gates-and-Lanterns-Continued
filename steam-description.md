@@ -5,6 +5,8 @@ Put torii gates and glowing lanterns back in your village, now that the original
 
 Torii Gates and Lanterns was built for Update 7 and crashes on load in Timberborn 1.x. This update rebuilds it for 1.1 with the same 13 buildings, the same costs and the same need values, so your decoration plans still work. Lanterns still light up at nightfall, and the paper decorations still sway in the wind.
 
+[img]https://raw.githubusercontent.com/KyleMHB/Torii-Gates-and-Lanterns-Continued/main/docs/images/workshop/nightfall-wave.gif[/img]
+
 TimberApi and Append Vanilla Resources are no longer required.
 
 [b]Mod version:[/b] 3.0.0
@@ -43,6 +45,8 @@ Every lantern costs 30 science and casts a warm light downward at night. The Pap
 [*][b]Paper Lantern:[/b] 2 logs, 1 explosive. Lantern need, 2 tiles. Spans three tiles, with nothing buildable under its string.
 [/list]
 
+[img]https://raw.githubusercontent.com/KyleMHB/Torii-Gates-and-Lanterns-Continued/main/docs/images/workshop/sway-paper-lantern.gif[/img]
+
 [h1]How to use[/h1]
 [list]
 [*]Subscribe to this mod and to [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3283831040]Mod Settings[/url], then enable both in the game's mod manager.
@@ -53,6 +57,8 @@ Every lantern costs 30 science and casts a warm light downward at night. The Pap
 
 [h1]Settings[/h1]
 Open Mod Settings from the main menu or during a game. Under Torii Gates and Lanterns Mod Settings, "Enable lanterns and shide to sway in the wind" turns the wind sway on or off. The change applies at once.
+
+[img]https://raw.githubusercontent.com/KyleMHB/Torii-Gates-and-Lanterns-Continued/main/docs/images/workshop/sway-treated-gate.gif[/img]
 
 [h1]Requirements[/h1]
 [list]
@@ -89,3 +95,4 @@ This update inherits the original mod's license, the GNU General Public License 
 Support me on Ko-fi. This does not imply endorsement by the original authors.
 
 [url=https://ko-fi.com/I7L525WMJ6][img]https://img.shields.io/badge/Support_me_on_Ko--fi-72a4f2?style=for-the-badge&logo=kofi&logoColor=white[/img][/url]
+[url=https://github.com/KyleMHB/Torii-Gates-and-Lanterns-Continued][img]https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white[/img][/url]
