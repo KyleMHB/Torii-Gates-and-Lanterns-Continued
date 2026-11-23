@@ -4,6 +4,7 @@ using Timberborn.BaseComponentSystem;
 using Timberborn.BlockSystem;
 using Timberborn.Common;
 using Timberborn.EntitySystem;
+using Timberborn.TemplateSystem;
 using Timberborn.TimeSystem;
 using Timberborn.WindSystem;
 using UnityEngine;
@@ -49,7 +50,14 @@ internal class WindSway : BaseComponent, IAwakableComponent, IUpdatableComponent
 
     public void InitializeEntity()
     {
-        var parent = GameObject.FindChildTransform(_spec.Parent).gameObject;
+        // The gate's spec names #Finished because its TimbermeshSpec sits directly on #Finished (the original's #Finished/Model).
+        // FindChildTransform throws when the child is missing; a blueprint naming the wrong parent should cost only the sway.
+        var parent = GameObject.GetAllChildren().FirstOrDefault(c => c.name == _spec.Parent);
+        if (parent == null)
+        {
+            Debug.LogError($"[ToriiLanterns] {GetComponent<TemplateSpec>()?.TemplateName ?? Name}: wind sway parent {_spec.Parent} not found, so nothing sways");
+            return;
+        }
         foreach (var child in parent.GetAllChildren().Where(c => c.name.StartsWith(_spec.NodePrefix)))
         {
             _nodes.Add(new Node
