@@ -50,7 +50,7 @@
     "FlavorDescriptionLocKey": "minorunara.Lantern.ModernLantern1.Flavor",
     "Icon": "Buildings/Decorations/Lantern/LanternIcon4"
   },
-  "NightTimeLightControllerSpec": {},
+  "ToriiNightfallWaveSpec": {},
   "CustomizableIlluminatorSpec": {},
   "IlluminatorLightObjectsSpec": { "AttachmentIds": ["Light"] },
   "TemplateAttachmentsSpec": {

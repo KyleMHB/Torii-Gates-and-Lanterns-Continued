@@ -80,7 +80,9 @@ public class LanternTracerBatch : Batch
             c.Step(radius == 2 && effects.Count == 1 && effects[0] == "Lantern 0.5", "it raises the Lantern need by 0.5 an hour within 2 tiles");
 
             // Both vanilla specs are internal, so they are found by type name.
-            c.Step(CaseHelpers.HasSpecNamed(template, "NightTimeLightControllerSpec"), "it carries the vanilla night-time light controller");
+            // Ticket 08: the nightfall wave replaces the vanilla controller, which would light every lantern at once.
+            c.Step(CaseHelpers.HasSpecNamed(template, "ToriiNightfallWaveSpec") && !CaseHelpers.HasSpecNamed(template, "NightTimeLightControllerSpec"),
+                "it carries the nightfall wave instead of the vanilla night-time light controller");
             c.Step(CaseHelpers.HasSpecNamed(template, "CustomizableIlluminatorSpec"), "it carries the vanilla customisable illuminator");
         }
         var group = ctx.Get<ISpecService>().GetSpecs<BlockObjectToolGroupSpec>().FirstOrDefault(g => g.Id == "Lanterns");
@@ -120,9 +122,9 @@ public class LanternTracerBatch : Batch
         var on = Wait.Until(() => cycle.IsNighttime && Lit(), 30f);
         yield return on;
         c.Step(!on.TimedOut, "the lantern lights up after nightfall");
-        var dawn = Wait.Until(() => cycle.IsDaytime, 30f);
+        // The lantern goes out at a random moment in the first 5 s of day, then fades for 1 s.
+        var dawn = Wait.Until(() => cycle.IsDaytime && !Lit(), 30f);
         yield return dawn;
-        yield return Wait.Frames(3);
         c.Observe("lit after dawn", Lit());
         c.Step(!dawn.TimedOut && !Lit(), "the lantern goes dark after dawn");
         c.Conclude();
