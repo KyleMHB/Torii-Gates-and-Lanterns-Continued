@@ -6,5 +6,6 @@
 
 ### Internal
 
+- Added the Primitive, Simple, Demo, Treated and Iron torii gates in a new Torii Gates tool group, and the Ordinary, Gorgeous and Great torii needs, with in-game cases for both factions.
 - Added the build, manifest and the first building, Modern Lantern 1, in a new Lanterns tool group, with in-game cases for both factions.
 - Added the 1.1 port spec, its tickets, research notes and testing guide.
