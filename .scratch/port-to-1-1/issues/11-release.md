@@ -1,6 +1,6 @@
-# 11: Publish the unofficial 1.1 update
+# 11: Publish the continued 1.1 version
 
-**What to build:** a new Workshop item, "Torii Gates and Lanterns (Unofficial 1.1 Update)", that players can subscribe to. It credits sukunabikona and the translators and says the original takes precedence if the author returns.
+**What to build:** a new Workshop item, "Torii Gates and Lanterns (Continued)", that players can subscribe to. It credits sukunabikona and the translators and says the original takes precedence if the author returns.
 
 **Blocked by:** 01, 04, 06, 07, 08, 09, 10.
 
@@ -8,6 +8,7 @@
 
 - [ ] Run the Full tier in `TESTING.md` in both factions, with Append Vanilla Resources installed and without it.
 - [ ] Finalise the manifest `Description`, README, CHANGELOG and a `steam-description.md` from the Templates. Use the credit wording in the adoption report, and add the licence the author granted to the repo.
+- [ ] Publish the source in a public repository before upload, as GPLv3 requires, and add its GitHub badge to `steam-description.md` and the README.
 - [ ] Prepare a preview image, following the Templates workshop-page guide.
 - [ ] Upload with the `steam-workshop-utils` skill or the in-game uploader. Do not list the original as a required item. Keep `workshop_data.json`.
 - [ ] Post in the original's comments that the update exists, if the author's permission allows it.

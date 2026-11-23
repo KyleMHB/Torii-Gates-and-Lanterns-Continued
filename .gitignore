@@ -23,3 +23,6 @@ runs/
 
 # Claude Code agent worktrees
 .claude/
+
+# Local previews and captures
+artifacts/

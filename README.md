@@ -1,6 +1,6 @@
-# Torii Gates and Lanterns (Timberborn 1.1 port)
+# Torii Gates and Lanterns (Continued)
 
-An unofficial update of sukunabikona's [Torii Gates and Lanterns](https://steamcommunity.com/sharedfiles/filedetails/?id=3370688565) for Timberborn 1.1. The original was built for Update 7 and crashes on load in 1.x.
+A continuation of sukunabikona's [Torii Gates and Lanterns](https://steamcommunity.com/sharedfiles/filedetails/?id=3370688565) for Timberborn 1.1. The original was built for Update 7 and crashes on load in 1.x.
 
 This port is in development and has no release yet.
 
@@ -17,7 +17,7 @@ The port keeps what the original mod adds:
 
 ## Credits
 
-- Original mod, models, textures and design: sukunabikona ([source](https://github.com/minorunara/timberborn-modding)).
+- Original mod, models, textures and design: sukunabikona ([source](https://github.com/minorunara/timberborn-modding)), built on Elec's [ExtendedArchitecture](https://github.com/Timberborn-Modding-Central/ExtendedArchitecture).
 - Russian translation: Ginfuyou.
 - German translation: juf0816.
 - 1.1 port: Kylo.
@@ -26,7 +26,7 @@ If the original author resumes updates, use their version.
 
 ## License
 
-The original mod has no license of its own, so this port does not claim one yet.
+GNU General Public License v3.0, inherited from the original mod. See [LICENSE](LICENSE).
 
 ## Links
 

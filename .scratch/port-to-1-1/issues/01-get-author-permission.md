@@ -4,9 +4,11 @@
 
 **Blocked by:** None (can start immediately). Gates only ticket 11; all local work can proceed.
 
-**Status:** ready-for-human
+**Status:** done
 
-- [ ] Ask in a Workshop comment on 3370688565 and/or a GitHub issue on `minorunara/timberborn-modding`. Say you will credit them and step back if they return. (Your 2026-11-22 "I might adopt this mod" comment states intent but is not a request.)
-- [ ] Ask Ginfuyou (ruRU) and juf0816 (deDE) too, unless the author's permission covers their text.
-- [ ] Record the reply (link or screenshot, date, exact grant) in `docs/research/permission.md`, and lift the "original assets stay out of the repo" rule in `AGENTS.md`.
-- [ ] If refused, or no reply after about 4 weeks: decide whether to start the clean-room fallback the spec describes, as a separate project.
+- [x] Licence found instead of asking: the original's mod.io page says its licence follows Elec's ExtendedArchitecture, which is GPL-3.0. The port is GPLv3 as well.
+- [x] The translators' text ships inside the GPLv3 mod, so no separate ask is needed. Credit them.
+- [x] Recorded in `docs/research/permission.md`; the "original assets stay out of the repo" rule in `AGENTS.md` is lifted, and `LICENSE` holds the GPLv3 text.
+- [ ] ~~Clean-room fallback~~: not needed.
+
+GPLv3 requires the port's source to be public when a build is published. Ticket 11 covers that.

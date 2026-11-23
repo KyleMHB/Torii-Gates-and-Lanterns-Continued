@@ -19,13 +19,11 @@ The breakage is not one bug. 1.0 replaced prefab buildings with blueprint JSON, 
 
 Rebuild the mod for Timberborn 1.1 so a player can subscribe, load a Folktails or Iron Teeth game, and find the same 13 buildings with the same costs, needs, night lighting and wind sway as before. Existing saves that contain these buildings keep them.
 
-The port keeps the original's models, icons, textures and text (with the author's permission, see Licence gate) and rewrites everything around them in the 1.1 format: blueprints instead of prefabs, vanilla 1.1 illumination instead of the removed lighting classes, `BaseComponent` code instead of `MonoBehaviour`s, and a rebuilt asset bundle.
+The port keeps the original's models, icons, textures and text (under the original's GPLv3, see Licence gate) and rewrites everything around them in the 1.1 format: blueprints instead of prefabs, vanilla 1.1 illumination instead of the removed lighting classes, `BaseComponent` code instead of `MonoBehaviour`s, and a rebuilt asset bundle.
 
 ### Licence gate
 
-The original has no licence of its own (the repo's MIT file is Mechanistry's, inherited from the template). Porting work proceeds locally now; **publishing is blocked until sukunabikona gives written permission** (ticket 01). Until then the original's files are referenced from the read-only research clone and not committed here.
-
-Fallback if permission is refused or never comes: a clean-room rebuild under a new name and Id with new art, using only the ideas and the 1.1 mechanisms in this spec. That is a different project and is not ticketed here.
+Resolved 2026-11-23: the original is GPLv3. Its mod.io page says its licence follows Elec's ExtendedArchitecture, which is GPL-3.0 (`docs/research/permission.md`). The port is GPLv3 too (`LICENSE`), and a published build needs its source public.
 
 ## User Stories
 
@@ -179,6 +177,6 @@ Fallback if permission is refused or never comes: a clean-room rebuild under a n
 
 ## Further Notes
 
-- Publish as a new Workshop item, "Torii Gates and Lanterns (Unofficial 1.1 Update)". Do not list the original as a required item. Use the credit wording in the adoption report.
+- Publish as a new Workshop item, "Torii Gates and Lanterns (Continued)". Do not list the original as a required item. Use the credit wording in the adoption report.
 - Both factions get all 13 buildings, including the "Iron Teeth" and "Folktails" Huge gates. This keeps the original's behaviour, even though the names suggest otherwise.
 - Candidates for the shared Templates game facts, after an in-game check: 0.7 timbermesh files load in 1.1; mod paths under `Data/` don't load; cross-faction vanilla materials can be appended to `Common`.
