@@ -70,7 +70,7 @@ def copy_tree(source, destination):
 def prepare_project(project):
     kit = Path(setting("ModdingKitPath"))
     game = Path(setting("TimberbornPath"))
-    original = Path(setting("OriginalModPath", r"E:\Coding\Timberborn\_research\timberborn-modding\Assets\Mods\Lantern"))
+    original = Path(setting("OriginalModPath"))
     for required in (kit / "ProjectSettings", game, original):
         if not required.exists():
             sys.exit(f"not found: {required}")
