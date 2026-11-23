@@ -4,7 +4,7 @@
 
 **Blocked by:** 04, 05.
 
-**Status:** ready-for-human (only the by-eye check is left)
+**Status:** resolved
 
 **Progress:** the sway component, its spec, the setting and both buildings' sway are built and pass the Dev Tests batches `wind-sway-folktails` and `wind-sway-ironteeth`. Only the by-eye check remains.
 
@@ -17,7 +17,7 @@
 Remaining:
 
 - [x] Paper lantern sway, once ticket 04 builds the lantern: both batches passed (runs `20261123-113611`, `20261123-113652`).
-- [ ] By eye, in game: the strips lean downwind. (Also look that the paper lantern's lanterns lean downwind and its light stays still.)
+- [x] By eye, in game: the strips lean downwind. (Also look that the paper lantern's lanterns lean downwind and its light stays still.)
 - [x] Rerun `wind-sway-folktails` and `wind-sway-ironteeth` after the face-the-wind change: both passed (runs `20261123-091542`, `20261123-091610`).
 
 ## Comments
@@ -27,3 +27,4 @@ Remaining:
 - 2026-11-23: The user chose to keep the face-the-wind turn relative to the building. On a turned gate the strips face the wind in the gate's own frame, not one absolute world heading.
 - 2026-11-23: The user confirmed the sway setting stays changeable in game (`ChangeableOn` MainMenu|Game).
 - 2026-11-23: The paper lantern now carries `ToriiWindSwaySpec` with the inventory's values (speed 1.5, amplitude 10, max amplitude 20, max tilt 10, threshold 0.2), prefix `#Empty` under `#Finished`. The mesh has no `#Empty` parent node, only `#Empty1`–`#Empty4`, so the prefix matches exactly those four. The light is an attachment on `#Finished`, outside them, so it doesn't sway. The wind-sway batches now cover the gate (Cw0, Cw90) and the paper lantern (Cw0, Cw270) together, and wait for wind 0.4 instead of 0.3 because the lantern's 0.2 threshold would leave it swinging about a degree at 0.3. Both factions passed all five cases (runs `20261123-113611-wind-sway-folktails`, `20261123-113652-wind-sway-ironteeth`).
+- 2026-11-23: The user checked by eye in a Folktails game launched with only this mod and Mod Settings (run `20261123-124125-smoke`, no errors or exceptions in `Player.log`) and reported it all looked right. Iron Teeth is covered by the Dev Tests batches.

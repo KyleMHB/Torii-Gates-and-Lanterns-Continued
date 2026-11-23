@@ -4,13 +4,13 @@
 
 **Blocked by:** 04.
 
-**Status:** ready-for-human (built and checked by Dev Tests; the by-eye wave check remains)
+**Status:** resolved
 
 - [x] A lighting component is decorated onto a mod spec added to the six lanterns. It listens for the nighttime-start and daytime-start events and drives the lantern's `Illuminator` through its own `IlluminatorToggle`, using `SetStrength` for the fade.
 - [x] `NightTimeLightControllerSpec` is removed from the six lanterns; `CustomizableIlluminatorSpec` stays. The vanilla controller can't stay alongside the component. Decompiled `Illuminator` is on whenever any toggle is on (`_turnedOnToggles > 0`), so the vanilla toggle would light every lantern at once and cancel the wave.
 - [x] The wave delay is computed from the real map size, not the original's fixed 256 tiles. Fade duration and the random dawn window match the original.
 - [x] A lantern finished during the night lights immediately. A lantern loaded mid-night is lit on load.
-- [ ] Human, in game: a row of lanterns lights in a visible wave at nightfall and goes out unevenly at dawn. There is no exception in `Player.log`.
+- [x] Human, in game: a row of lanterns lights in a visible wave at nightfall and goes out unevenly at dawn. There is no exception in `Player.log`.
 - [x] Record results in `TESTING.md`.
 
 ## Comments
@@ -22,3 +22,4 @@
 - 2026-11-23: After merging ticket 07's paper lantern sway, `wind-sway-folktails` passed (`20261123-115053`), but `lanterns-folktails` (`20261123-114921`) failed one step of `lanterns.nightfall-wave`. The paper lantern started to light 0.48 s before its 13.10 s delay; the other five lanterns and every other case were fine. The sway component doesn't touch lights, and a frame-sampling error can only make an onset late, so the cause is open. Next: rerun `lanterns-folktails` to see whether it repeats.
 - 2026-11-23: Cause found. `NightfallWaveLight.Update` summed `Time.deltaTime`, which also counted the frame the nighttime event fired in. The paper lantern's sway keeps its update adapter active, so it gets an `Update` in that same frame; the other lanterns' adapters start the frame after. When a fast-speed time jump reaches nightfall, that frame's deltaTime is about 0.5 s, so the paper lantern started that much early (also seen in `20261123-121549-lanterns-folktails`). Fix: `Begin` stores `Time.time` and `Update` measures each phase from it, still in scaled time so waits and fades stop while paused. Needs a rerun of `lanterns-folktails` and `lanterns-ironteeth`.
 - 2026-11-23: Fix confirmed. `lanterns-folktails` (`20261123-122733`) and `lanterns-ironteeth` (`20261123-122902`) passed 11 of 11 with the paper lantern in its place in the wave. Only the by-eye check is left.
+- 2026-11-23: The user checked by eye in a Folktails game launched with only this mod and Mod Settings (run `20261123-124125-smoke`, no errors or exceptions in `Player.log`) and reported it all looked right. Iron Teeth is covered by the Dev Tests batches.

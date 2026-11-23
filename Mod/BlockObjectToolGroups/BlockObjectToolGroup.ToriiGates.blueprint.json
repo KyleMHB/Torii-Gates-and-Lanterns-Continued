@@ -1,9 +1,0 @@
-{
-  "BlockObjectToolGroupSpec": {
-    "Id": "ToriiGates",
-    "Order": 310,
-    "NameLocKey": "minorunara.ToriiGates.ToriiCategory.DisplayName",
-    "Icon": "Buildings/Decorations/ToriiGate/ToriiGateCategoryIcon",
-    "FallbackGroup": false
-  }
-}
