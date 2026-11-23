@@ -16,4 +16,8 @@
   <ItemGroup>
     <Reference Include="$(ModSettingsPath)\Scripts\ModSettings.Core.dll" Private="false" />
   </ItemGroup>
+  <!-- The lanterns batch reads the mod's loaded asset bundle to tell its shader copy from the game's. -->
+  <ItemGroup>
+    <Reference Include="$(TimberbornManaged)\UnityEngine.AssetBundleModule.dll" Private="false" />
+  </ItemGroup>
 </Project>

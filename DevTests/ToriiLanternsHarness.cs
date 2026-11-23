@@ -11,6 +11,8 @@ public class ToriiLanternsHarness : HarnessSettings
     {
         new LanternTracerBatch("Folktails"),
         new LanternTracerBatch("IronTeeth"),
+        new LanternsBatch("Folktails"),
+        new LanternsBatch("IronTeeth"),
         new NightfallWaveBatch(),
         new ToriiGatesBatch("Folktails"),
         new ToriiGatesBatch("IronTeeth"),
