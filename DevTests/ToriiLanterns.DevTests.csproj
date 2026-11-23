@@ -20,4 +20,9 @@
   <ItemGroup>
     <Reference Include="$(TimberbornManaged)\UnityEngine.AssetBundleModule.dll" Private="false" />
   </ItemGroup>
+  <!-- The showcase batch saves screenshots for the Workshop page. -->
+  <ItemGroup>
+    <Reference Include="$(TimberbornManaged)\UnityEngine.ScreenCaptureModule.dll" Private="false" />
+    <Reference Include="$(TimberbornManaged)\UnityEngine.ImageConversionModule.dll" Private="false" />
+  </ItemGroup>
 </Project>

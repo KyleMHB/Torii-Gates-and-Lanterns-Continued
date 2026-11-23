@@ -32,6 +32,8 @@ public class ToriiLanternsHarness : HarnessSettings
     {
         new LanternsLoadedAtNightBatch("Folktails"),
         new LanternsLoadedAtNightBatch("IronTeeth"),
+        new ShowcaseBatch(fromSave: true),
+        new ShowcaseBatch(fromSave: false),
     };
 
     public override IEnumerable<Batch> CreateBatches() => batches.Concat(followUps);
@@ -42,5 +44,6 @@ public class ToriiLanternsHarness : HarnessSettings
     public override void OnBatchEnd()
     {
         foreach (var sway in batches.OfType<WindSwayBatch>()) sway.RestorePlayerSetting();
+        foreach (var showcase in followUps.OfType<ShowcaseBatch>()) showcase.Restore();
     }
 }
