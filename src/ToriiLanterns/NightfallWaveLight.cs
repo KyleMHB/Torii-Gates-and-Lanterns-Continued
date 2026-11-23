@@ -27,7 +27,8 @@ internal class NightfallWaveLight : BaseComponent, IAwakableComponent, IUpdatabl
     // fade scales their intensity here. Empty when the lantern has no light objects.
     private List<(Light Light, float BaseIntensity)> _lights;
     private Phase _phase;
-    private float _elapsed;
+    // When the current phase began, in scaled game time, so waits and fades stop while the game is paused.
+    private float _startedAt;
     private float _delay;
     private float _strength = 1f;
     private float _fadeOutFrom;
@@ -78,27 +79,30 @@ internal class NightfallWaveLight : BaseComponent, IAwakableComponent, IUpdatabl
 
     public void Update()
     {
-        _elapsed += Time.deltaTime;
+        // Elapsed from a timestamp, not summed deltaTime: a lantern whose Update already runs (the paper lantern's sway)
+        // gets one in the frame the event fired, and that frame's deltaTime, up to half a second when a fast-speed time
+        // jump reaches nightfall, would start it early.
+        float elapsed = Time.time - _startedAt;
         switch (_phase)
         {
-            case Phase.WaitingToFadeIn when _elapsed >= _delay:
+            case Phase.WaitingToFadeIn when elapsed >= _delay:
                 // Strength first: TurnOn applies the stored strength, so the other order flashes at full for a frame.
                 ApplyStrength(0f);
                 _toggle.TurnOn();
                 Begin(Phase.FadingIn, 0f);
                 break;
-            case Phase.WaitingToFadeOut when _elapsed >= _delay:
+            case Phase.WaitingToFadeOut when elapsed >= _delay:
                 // Dawn may have come part-way through a fade-in, so fade down from the strength reached, not from full.
                 _fadeOutFrom = _strength;
                 Begin(Phase.FadingOut, 0f);
                 break;
             case Phase.FadingIn:
-                float fadedIn = Mathf.Clamp01(_elapsed / NightfallWaveTiming.FadeSeconds);
+                float fadedIn = Mathf.Clamp01(elapsed / NightfallWaveTiming.FadeSeconds);
                 ApplyStrength(fadedIn);
                 if (fadedIn >= 1f) SnapTo(true);
                 break;
             case Phase.FadingOut:
-                float progress = Mathf.Clamp01(_elapsed / NightfallWaveTiming.FadeSeconds);
+                float progress = Mathf.Clamp01(elapsed / NightfallWaveTiming.FadeSeconds);
                 ApplyStrength(NightfallWaveTiming.FadeOutStrength(_fadeOutFrom, progress));
                 if (progress >= 1f) SnapTo(false);
                 break;
@@ -109,7 +113,7 @@ internal class NightfallWaveLight : BaseComponent, IAwakableComponent, IUpdatabl
     {
         _phase = phase;
         _delay = delay;
-        _elapsed = 0f;
+        _startedAt = Time.time;
         EnableComponent();
     }
 
