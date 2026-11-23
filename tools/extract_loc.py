@@ -8,7 +8,8 @@ the language from the file name before the first "_". enUS sets the keys: a key 
 shown, so the script rejects it.
 
 Transforms, each a defect in the original files:
-- A row whose text field lost its opening quote (enUS GardenLantern.Flavor, `""What is Zen? ..."" -Pina"`) gets it back.
+- A text field that starts with a doubled quote and has an odd number of quotes has lost its opening quote, and gets it
+  back (enUS GardenLantern.Flavor).
 - Literal `\\u201E`-style escapes (15 in deDE) become the real characters.
 - Only the Text column is kept. This drops translator comments, including the ruRU IronToriiGate.Description comment
   whose unquoted comma split the row into four fields.
