@@ -1,6 +1,6 @@
 # Torii Gates and Lanterns Testing
 
-Updated through: ticket 05 small torii gates and needs passed in game in both factions, on 2026-11-23
+Updated through: ticket 07 Treated gate sway passed in game in Folktails, on 2026-11-23
 
 ## Agent read route
 
@@ -128,3 +128,14 @@ Record each run under a dated heading in this file:
 - Evidence: Dev Tests runs `20261123-083911-torii-gates-folktails` and `20261123-083951-torii-gates-ironteeth`. The first run (`20261123-083415`) crashed on two direct construction-base children under `#Unfinished`; they are now grouped under one parent.
 - Status: Passed
 - Follow-up: the Great need is registered but unused until ticket 06. Look at where the second construction base sits by eye when placing a gate in game.
+
+## 2026-11-23 - Ticket 07 wind sway on the Treated gate
+
+- Version/environment: Timberborn 1.1.2.8, Mod Settings 1.1, Timberborn Dev Tests, new Folktails game on `_Mini`.
+- Configuration differences: batch `wind-sway-folktails`; only this mod and Mod Settings enabled. The paper lantern isn't built yet (ticket 04).
+- Actions: placed and finished Treated gates at Cw0 and Cw90, sampled the `#Empty.005`–`#Empty.007` strips in wind, turned the setting off and on.
+- Expected: the strips sway with the wind in both orientations, around the same level axis; they stop at rest with the setting off and move again when it's back on.
+- Observed: all five cases passed, with 0 errors and 0 exceptions, at wind strength 0.46. With the setting off, the largest angle from rest was 0 on both gates.
+- Evidence: Dev Tests run `20261123-085303-wind-sway-folktails`.
+- Status: Partially passed (Treated gate only)
+- Follow-up: paper lantern sway with ticket 04. Check by eye that the strips lean downwind.
