@@ -66,8 +66,8 @@ public class LanternTracerBatch : Batch
             c.Step(building.SelectionSoundName == "Campfire", "selecting it plays the campfire sound");
 
             var placeable = template.GetSpec<PlaceableBlockObjectSpec>();
-            c.Observe("tool", $"{placeable.ToolGroupId} #{placeable.ToolOrder}").Expect("tool", "Lanterns #53");
-            c.Step(placeable.ToolGroupId == "Lanterns" && placeable.ToolOrder == 53, "it sits in the Lanterns tool group at order 53");
+            c.Observe("tool", $"{placeable.ToolGroupId} #{placeable.ToolOrder}").Expect("tool", "Decoration #203");
+            c.Step(placeable.ToolGroupId == "Decoration" && placeable.ToolOrder == 203, "it sits in the vanilla Decoration group at order 203");
 
             var size = template.GetSpec<BlockObjectSpec>().Size;
             c.Step(size == new Vector3Int(1, 1, 2), $"it is one tile wide and two tall (observed {size})");
@@ -85,13 +85,8 @@ public class LanternTracerBatch : Batch
                 "it carries the nightfall wave instead of the vanilla night-time light controller");
             c.Step(CaseHelpers.HasSpecNamed(template, "CustomizableIlluminatorSpec"), "it carries the vanilla customisable illuminator");
         }
-        var group = ctx.Get<ISpecService>().GetSpecs<BlockObjectToolGroupSpec>().FirstOrDefault(g => g.Id == "Lanterns");
-        c.Step(group != null, "the bottom bar has a top-level Lanterns group");
-        if (group != null)
-        {
-            c.Observe("group", $"order {group.Order}, {group.NameLocKey}");
-            c.Step(group.Order == 300 && group.NameLocKey == "minorunara.Lantern.LanternCategory.DisplayName", "the group keeps the original order 300 and name key");
-        }
+        c.Step(ctx.Get<ISpecService>().GetSpecs<BlockObjectToolGroupSpec>().All(g => g.Id != "Lanterns"),
+            "the mod adds no Lanterns group to the bottom bar");
         c.Conclude();
         if (!loaded) yield break;
 

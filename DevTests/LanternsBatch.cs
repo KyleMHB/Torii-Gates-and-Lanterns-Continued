@@ -33,12 +33,12 @@ public class LanternsBatch : Batch
 
     internal static readonly ExpectedLantern[] Lanterns =
     {
-        new("IndoorLantern.FolkTails", "IndoorLantern", "Log 2", 50, 0.1f, 1, new(1, 1, 1), new(0.494f, 0.265f, 0.119f), Warm, 0.2f, 1.0f, 120.408f),
-        new("StreetLantern.Folktails", "StreetLantern", "Log 2, Plank 4", 51, 0.3f, 1, new(1, 1, 1), new(0.499f, 0.607f, 0.165f), Warm, 0.5f, 1.0f, 160.031f),
-        new("GardenLantern.Folktails", "GardenLantern", "Explosives 1", 52, 0.4f, 1, new(1, 1, 1), new(0.499f, 1.14f, 0.113f), Warm, 0.5f, 1.4f, 160.031f),
-        new("ModernLantern1.Folktails", "ModernLantern1", "TreatedPlank 1", 53, 0.5f, 2, new(1, 1, 2), new(0.499f, 1.469f, 0.379f), Warm, 0.8f, 2.0f, 65.976f),
-        new("ModernLantern2.Folktails", "ModernLantern2", "TreatedPlank 1", 54, 0.5f, 2, new(1, 1, 2), new(0.499f, 1.469f, 0.379f), Warm, 0.8f, 2.0f, 65.976f),
-        new("PaperLantern.Folktails", "PaperLantern", "Log 2, Explosives 1", 55, 0.3f, 2, new(1, 3, 2), new(0.566f, 0.919f, 1.497f), Red, 0.3f, 1.4f, 179f),
+        new("IndoorLantern.FolkTails", "IndoorLantern", "Log 2", 200, 0.1f, 1, new(1, 1, 1), new(0.494f, 0.265f, 0.119f), Warm, 0.2f, 1.0f, 120.408f),
+        new("StreetLantern.Folktails", "StreetLantern", "Log 2, Plank 4", 201, 0.3f, 1, new(1, 1, 1), new(0.499f, 0.607f, 0.165f), Warm, 0.5f, 1.0f, 160.031f),
+        new("GardenLantern.Folktails", "GardenLantern", "Explosives 1", 202, 0.4f, 1, new(1, 1, 1), new(0.499f, 1.14f, 0.113f), Warm, 0.5f, 1.4f, 160.031f),
+        new("ModernLantern1.Folktails", "ModernLantern1", "TreatedPlank 1", 203, 0.5f, 2, new(1, 1, 2), new(0.499f, 1.469f, 0.379f), Warm, 0.8f, 2.0f, 65.976f),
+        new("ModernLantern2.Folktails", "ModernLantern2", "TreatedPlank 1", 204, 0.5f, 2, new(1, 1, 2), new(0.499f, 1.469f, 0.379f), Warm, 0.8f, 2.0f, 65.976f),
+        new("PaperLantern.Folktails", "PaperLantern", "Log 2, Explosives 1", 205, 0.3f, 2, new(1, 3, 2), new(0.566f, 0.919f, 1.497f), Red, 0.3f, 1.4f, 179f),
     };
 
     private readonly string faction;
@@ -90,12 +90,12 @@ public class LanternsBatch : Batch
 
             c.Observe(lantern.Template, $"{cost}; science {building.ScienceCost}; {building.SelectionSoundName}; " +
                                         $"{placeable.ToolGroupId} #{placeable.ToolOrder}; {size}; {string.Join(", ", effects)} within {radius}")
-             .Expect(lantern.Template, $"{lantern.Cost}; science 30; Campfire; Lanterns #{lantern.ToolOrder}; {lantern.Size}; {effect} within {lantern.Radius}");
+             .Expect(lantern.Template, $"{lantern.Cost}; science 30; Campfire; Decoration #{lantern.ToolOrder}; {lantern.Size}; {effect} within {lantern.Radius}");
             c.Step(cost == lantern.Cost && building.ScienceCost == 30, $"{lantern.Template} costs {lantern.Cost} and 30 science");
             c.Step(building.SelectionSoundName == "Campfire" && building.FinishableWithBeaversOnSite,
                 $"{lantern.Template} plays the campfire sound and can finish with beavers on site");
-            c.Step(placeable.ToolGroupId == "Lanterns" && placeable.ToolOrder == lantern.ToolOrder,
-                $"{lantern.Template} sits in the Lanterns group at order {lantern.ToolOrder}");
+            c.Step(placeable.ToolGroupId == "Decoration" && placeable.ToolOrder == lantern.ToolOrder,
+                $"{lantern.Template} sits in the Decoration group at order {lantern.ToolOrder}");
             c.Step(size == lantern.Size, $"{lantern.Template} is {lantern.Size.x}×{lantern.Size.y}×{lantern.Size.z}");
             c.Step(radius == lantern.Radius && effects.Count == 1 && effects[0] == effect,
                 $"{lantern.Template} raises Lantern by {CaseScope.Format(lantern.Rate)} an hour within {lantern.Radius}");

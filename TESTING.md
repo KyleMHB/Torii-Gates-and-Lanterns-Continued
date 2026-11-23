@@ -41,10 +41,10 @@ In-game cases run through [Timberborn Dev Tests](E:/Coding/Templates/tools/timbe
   python tools/toriilanterns_test.py latest
   ~~~
 
-- Each tracer batch places Modern Lantern 1, puts the one treated plank it needs into its construction site and checks: the template and its values, the Lanterns tool group, beavers finishing it, the light on at night and off after dawn, a beaver gaining the Lantern need, and no material, template, timbermesh, localisation or mod error in the run's log.
+- Each tracer batch places Modern Lantern 1, puts the one treated plank it needs into its construction site and checks: the template and its values, its place in the Decoration group, beavers finishing it, the light on at night and off after dawn, a beaver gaining the Lantern need, and no material, template, timbermesh, localisation or mod error in the run's log.
 - Each lanterns batch checks all six lanterns' template values and the paper lantern's pivot and air blocks. It then places all six, puts each one's full cost into its construction site, and checks that beavers finish them. It reads each lantern's light against the original's type (Spot), colour (red for the paper lantern), intensity, range, angle, position and direction, checks that every lantern glows with its light on at night and is dark with its light off by day, waits for a beaver to gain the Lantern need, then watches the nightfall wave frame by frame at speed 1: each lantern starts to light at its place in the wave, farthest from the map's high corner last, and its spot light's intensity fades in; at dawn each starts to go out within 5 s, unevenly, and fades over about a second; a dawn that catches a lantern part-way through its fade-in fades it from the strength reached; a lantern finished at night (its build time completed with `FinishNow`) is lit at once. It saves the game at night for the loaded-at-night batch, checks that the district centre's materials keep the game's `Shader Graphs/EnvironmentURP` rather than the bundle's copy, and checks the log for load errors.
 - Each loaded-at-night batch loads the night save from the newest lanterns run of its faction and checks that every lantern is lit at full intensity on load, with no load error. Run the lanterns batch of that faction first. These two batches are not in RunAll.
-- Each torii-gates batch checks the three torii needs (ids, old ids, order, Aesthetics, values) and each small gate's template values and the Torii Gates group. It then places all five gates, puts each one's full cost into its construction site, and checks that beavers finish them, that the nav mesh crosses each arch, that a beaver gains the Ordinary and the Gorgeous need, and that the log has no load error.
+- Each torii-gates batch checks the three torii needs (ids, old ids, order, Aesthetics, values) and each small gate's template values and its place in the Decoration group. It then places all five gates, puts each one's full cost into its construction site, and checks that beavers finish them, that the nav mesh crosses each arch, that a beaver gains the Ordinary and the Gorgeous need, and that the log has no load error.
 - Each huge-torii-gates batch checks both Huge gates' template values (cost, sound, tool order, pivot, size, Great need and radius, keys, icon). It places both, puts their full cost into the construction sites, checks that each shows its construction model, that beavers finish them and that the finished models wear the bundle's materials. It then waits for a beaver to gain the Great need and checks each effect area against the footprint plus 25 or 35 on every side. On `_Mini` (32 by 32) both areas cover the whole map, so no cell beyond a radius can be probed there.
 - Each wind-sway batch checks the Treated gate's and the paper lantern's sway values. It then places and finishes two of each: Treated gates at Cw0 and Cw90, paper lanterns at Cw0 and Cw270. It waits for a wind of at least 0.4 (the paper lantern treats up to 0.2 as calm), then checks that every node (the gate's three paper strips, the lantern's four hanging lanterns) moves within an hour and that every node on all four buildings turns toward the wind and leans about the same level axis across it. It turns the Mod Settings toggle off and checks that the nodes return to their rest pose and stay still for an hour, turns it back on and checks that they sway again, and restores the player's setting, also when the batch ends early. Finally it checks the log for load errors.
 
@@ -67,7 +67,7 @@ In-game cases run through [Timberborn Dev Tests](E:/Coding/Templates/tools/timbe
 ## Building placement test
 
 - Preconditions: a new game on a small map, Folktails or Iron Teeth.
-- Actions: open the Lanterns or Torii Gates tool group, place each building under test, and let beavers finish it.
+- Actions: open the Decoration group, place each building under test, and let beavers finish it.
 - Expected: each building appears in its group at its original tool order, with its name and icon. Its construction model shows, then it finishes. `Player.log` has no exception mentioning a material, template, timbermesh or this mod.
 - Status: Pending.
 
@@ -235,3 +235,14 @@ Record each run under a dated heading in this file:
 - Evidence: Dev Tests runs `20261123-122733-lanterns-folktails`, `20261123-122902-lanterns-ironteeth`, `20261123-123044` to `20261123-123345`, the failed `20261123-123416-wind-sway-ironteeth` and the passing `20261123-123510-wind-sway-ironteeth`.
 - Status: Passed (by-eye checks pending on tickets 04, 06, 07 and 08)
 - Follow-up: the wind-sway batches depend on random weather reaching 0.4. Setting the wind in the case would remove that flake.
+
+## 2026-11-23 - Buildings moved into the Decoration group
+
+- Version/environment: Timberborn 1.1.2.8, Mod Settings 1.1, Timberborn Dev Tests, new games on `_Mini`.
+- Configuration differences: uncommitted working tree on `master` after `a2119c8`; only this mod and Mod Settings enabled.
+- Actions: moved all 13 buildings into the vanilla Decoration group (lanterns at tool orders 200-205, gates at 210-216) and removed the Lanterns and Torii Gates groups, then ran one batch per building set, alternating factions.
+- Expected: every building reports `Decoration` and its new order, the mod adds no group of its own, and every other case still passes.
+- Observed: `lantern-tracer-folktails` 5 of 5, `lanterns-ironteeth` 11 of 11, `torii-gates-folktails` 6 of 6 and `huge-torii-gates-ironteeth` 5 of 5 passed, with no load errors.
+- Evidence: Dev Tests runs `20261123-124823-lantern-tracer-folktails`, `20261123-124854-lanterns-ironteeth`, `20261123-125022-torii-gates-folktails` and `20261123-125052-huge-torii-gates-ironteeth`.
+- Status: Passed
+- Follow-up: the other faction of each batch runs with the Full tier before release.

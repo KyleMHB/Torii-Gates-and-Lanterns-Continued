@@ -30,7 +30,9 @@ DROPPED_KEYS = {
     "minorunara.Lantern.ForwardFacingBench.DisplayName",
     "minorunara.Lantern.ForwardFacingBench.Description",
     "minorunara.Lantern.ForwardFacingBench.Flavor",
+    "minorunara.Lantern.LanternCategory.DisplayName",
     "minorunara.Lantern.LanternCategory.Description",
+    "minorunara.ToriiGates.ToriiCategory.DisplayName",
     "minorunara.ToriiGates.ToriiCategory.Description",
 }
 ESCAPE = re.compile(r"\\u([0-9A-Fa-f]{4})")

@@ -38,11 +38,11 @@ public class ToriiGatesBatch : Batch
 
     private static readonly ExpectedGate[] Gates =
     {
-        new("PrimitiveToriiGate.Folktails", "PrimitiveToriiGate", "Log 4", 61, Ordinary, 4, "Agora"),
-        new("SimpleToriiGate.Folktails", "SimpleToriiGate", "Plank 10", 62, Ordinary, 5, "Agora"),
-        new("DemoToriiGate.Folktails", "DemoToriiGate", "Log 6, Plank 4", 63, Ordinary, 5, "Agora"),
-        new("TreatedToriiGate.Folktails", "TreatedToriiGate", "TreatedPlank 10", 64, Gorgeous, 6, "Agora"),
-        new("IronToriiGate.IronTeeth", "IronToriiGate", "MetalBlock 5", 65, Gorgeous, 6, "Bell"),
+        new("PrimitiveToriiGate.Folktails", "PrimitiveToriiGate", "Log 4", 210, Ordinary, 4, "Agora"),
+        new("SimpleToriiGate.Folktails", "SimpleToriiGate", "Plank 10", 211, Ordinary, 5, "Agora"),
+        new("DemoToriiGate.Folktails", "DemoToriiGate", "Log 6, Plank 4", 212, Ordinary, 5, "Agora"),
+        new("TreatedToriiGate.Folktails", "TreatedToriiGate", "TreatedPlank 10", 213, Gorgeous, 6, "Agora"),
+        new("IronToriiGate.IronTeeth", "IronToriiGate", "MetalBlock 5", 214, Gorgeous, 6, "Bell"),
     };
 
     private readonly string faction;
@@ -112,11 +112,11 @@ public class ToriiGatesBatch : Batch
 
             c.Observe(gate.Template, $"{cost}; science {building.ScienceCost}; {building.SelectionSoundName}; " +
                                      $"{placeable.ToolGroupId} #{placeable.ToolOrder}; {string.Join(", ", effects)} within {radius}")
-             .Expect(gate.Template, $"{gate.Cost}; science 0; {gate.Sound}; ToriiGates #{gate.ToolOrder}; {gate.NeedId} 1 within {gate.Radius}");
+             .Expect(gate.Template, $"{gate.Cost}; science 0; {gate.Sound}; Decoration #{gate.ToolOrder}; {gate.NeedId} 1 within {gate.Radius}");
             c.Step(cost == gate.Cost && building.ScienceCost == 0, $"{gate.Template} costs {gate.Cost} and no science");
             c.Step(building.SelectionSoundName == gate.Sound, $"selecting {gate.Template} plays the {gate.Sound} sound");
-            c.Step(placeable.ToolGroupId == "ToriiGates" && placeable.ToolOrder == gate.ToolOrder,
-                $"{gate.Template} sits in the Torii Gates group at order {gate.ToolOrder}");
+            c.Step(placeable.ToolGroupId == "Decoration" && placeable.ToolOrder == gate.ToolOrder,
+                $"{gate.Template} sits in the Decoration group at order {gate.ToolOrder}");
             c.Step(placeable.CustomPivot.HasCustomPivot && placeable.CustomPivot.Coordinates == new Vector3(0.5f, 0.5f, 0f),
                 $"{gate.Template} rotates about the original pivot");
             c.Step(blocks.Size == new Vector3Int(1, 3, 2), $"{gate.Template} is 1 wide, 3 long and 2 tall (observed {blocks.Size})");
@@ -127,13 +127,8 @@ public class ToriiGatesBatch : Batch
             c.Step(labels.DisplayNameLocKey == loc + ".DisplayName" && labels.DescriptionLocKey == loc + ".Description"
                    && labels.FlavorDescriptionLocKey == loc + ".Flavor", $"{gate.Template} keeps the original name, description and flavour keys");
         }
-        var group = ctx.Get<ISpecService>().GetSpecs<BlockObjectToolGroupSpec>().FirstOrDefault(g => g.Id == "ToriiGates");
-        if (c.Step(group != null, "the bottom bar has a top-level Torii Gates group"))
-        {
-            c.Observe("group", $"order {group.Order}, {group.NameLocKey}").Expect("group", "order 310, minorunara.ToriiGates.ToriiCategory.DisplayName");
-            c.Step(group.Order == 310 && group.NameLocKey == "minorunara.ToriiGates.ToriiCategory.DisplayName",
-                "the group keeps the original order 310 and name key");
-        }
+        c.Step(ctx.Get<ISpecService>().GetSpecs<BlockObjectToolGroupSpec>().All(g => g.Id != "ToriiGates"),
+            "the mod adds no Torii Gates group to the bottom bar");
         c.Conclude();
         if (templates.Count == 0) yield break;
 

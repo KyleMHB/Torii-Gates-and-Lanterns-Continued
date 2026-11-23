@@ -33,21 +33,19 @@
   </ItemGroup>
 
   <!-- Original files the deployed mod needs, with the path the blueprints reference them by (relative to the mod root). -->
-  <!-- The six lanterns (tickets 02 and 04): meshes ("Forktails" is the original's spelling), icons 1-6 and the Lanterns group icon. -->
+  <!-- The six lanterns (tickets 02 and 04): meshes ("Forktails" is the original's spelling), icons 1-6. -->
   <ItemGroup>
     <OriginalLanternFile Include="IndoorLantern;StreetLantern;GardenLantern;ModernLantern1;ModernLantern2;PaperLantern" />
     <OriginalAsset Include="@(OriginalLanternFile->'$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\Lantern\%(Identity).Forktails.Model.timbermesh')" DeployDir="Buildings\Decorations\Lantern" />
     <OriginalLanternIcon Include="1;2;3;4;5;6" />
     <OriginalAsset Include="@(OriginalLanternIcon->'$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\Lantern\LanternIcon%(Identity).png')" DeployDir="Buildings\Decorations\Lantern" />
-    <OriginalAsset Include="$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\Lantern\LanternCategoryIcon.png" DeployDir="Buildings\Decorations\Lantern" />
   </ItemGroup>
 
-  <!-- The five small torii gates (ticket 05): meshes, icons and the Torii Gates group icon. -->
+  <!-- The five small torii gates (ticket 05): meshes and icons. -->
   <ItemGroup>
     <OriginalGateFile Include="PrimitiveToriiGate;SimpleToriiGate;DemoToriiGate;TreatedToriiGate;IronToriiGate" />
     <OriginalAsset Include="@(OriginalGateFile->'$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\ToriiGate\%(Identity).timbermesh')" DeployDir="Buildings\Decorations\ToriiGate" />
     <OriginalAsset Include="@(OriginalGateFile->'$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\ToriiGate\%(Identity)Icon.png')" DeployDir="Buildings\Decorations\ToriiGate" />
-    <OriginalAsset Include="$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\ToriiGate\ToriiGateCategoryIcon.png" DeployDir="Buildings\Decorations\ToriiGate" />
   </ItemGroup>
 
   <!-- The two Huge gates (ticket 06): finished and construction meshes, and icons. -->

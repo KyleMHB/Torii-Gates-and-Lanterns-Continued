@@ -38,7 +38,7 @@ Fallback if permission is refused or never comes: a clean-room rebuild under a n
 7. As a player, I want the Treated and Iron gates to satisfy the Gorgeous Torii Gate need, so that mid-tier gates still count.
 8. As a player, I want both Huge gates to satisfy the Great Torii Gate need in their large radius (35 for the Folktails gate, 25 for the Iron Teeth gate), so that the monument still matters.
 9. As a player, I want the three torii needs to appear under Aesthetics in the wellbeing panel, so that I can see what my beavers lack.
-10. As a player, I want to find lanterns and torii gates in their own tool groups, so that I can locate them quickly.
+10. As a player, I want to find lanterns and torii gates together under Decoration, after the vanilla decorations, so that I can locate them quickly.
 11. As a player, I want lanterns to light up at night and switch off by day, so that the village looks lit.
 12. As a player, I want lanterns to cast their warm downward light as before (red for the paper lantern), so that they look like the original.
 13. As a player, I want lanterns to light up in a staggered wave at nightfall and go out at slightly different moments at dawn, so that the effect feels as alive as the original.
@@ -76,7 +76,7 @@ Fallback if permission is refused or never comes: a clean-room rebuild under a n
 | --- | --- |
 | TimberApi | Drop. Used only for tool-group nesting, which 1.1 cannot do; deprecated for 1.0. |
 | Append Vanilla Resources | Drop. The port registers the cross-faction materials itself (below). |
-| Mod Settings (eMka.ModSettings) | Keep as the only required mod, minimum 1.1.1.0, for the sway toggle. Every API the original calls is unchanged in its 1.1 build. *Open:* make it optional instead. |
+| Mod Settings (eMka.ModSettings) | Keep as the only required mod, minimum 1.1.1.0, for the sway toggle. Every API the original calls is unchanged in its 1.1 build. Decided 2026-11-23: stays required, as in the original; making it optional would need a second assembly and a test run without it. |
 | RotatingSun | Drop; it was only recommended in the description. |
 | Harmony | Not used, not added. |
 
@@ -140,7 +140,7 @@ Fallback if permission is refused or never comes: a clean-room rebuild under a n
 ### Tool groups
 
 - 1.1 has no tool sub-groups: `BlockObjectToolGroupSpec` has no parent field, and the bottom bar has two levels.
-- *Open:* two new top-level groups, "Lanterns" and "Torii Gates", using the original icons, loc keys and order. This is the closest match to the original's two sub-groups under Decoration. The alternative is placing all 13 buildings in vanilla Decoration by tool order, which avoids two extra bottom-bar buttons.
+- Decided 2026-11-23: all 13 buildings go in the vanilla `Decoration` group, after the vanilla decorations (10–120): lanterns at tool orders 200–205 and gates at 210–216, in the original order within each set. No extra bottom-bar buttons. The original's two group icons and the `LanternCategory`/`ToriiCategory` loc keys are not used.
 
 ### Localisation
 

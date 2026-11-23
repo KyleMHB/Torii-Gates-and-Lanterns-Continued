@@ -59,8 +59,8 @@
     "Flippable": false
   },
   "PlaceableBlockObjectSpec": {
-    "ToolGroupId": "Lanterns",
-    "ToolOrder": 51,
+    "ToolGroupId": "Decoration",
+    "ToolOrder": 201,
     "ToolShape": "Square",
     "Layout": "Single",
     "CustomPivot": {

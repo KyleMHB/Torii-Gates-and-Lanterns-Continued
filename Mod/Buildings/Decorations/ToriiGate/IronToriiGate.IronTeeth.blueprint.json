@@ -97,8 +97,8 @@
     "BlockedEdges": []
   },
   "PlaceableBlockObjectSpec": {
-    "ToolGroupId": "ToriiGates",
-    "ToolOrder": 65,
+    "ToolGroupId": "Decoration",
+    "ToolOrder": 214,
     "ToolShape": "Square",
     "Layout": "Single",
     "CustomPivot": {

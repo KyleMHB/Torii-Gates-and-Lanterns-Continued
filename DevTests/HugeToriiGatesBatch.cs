@@ -27,9 +27,9 @@ public class HugeToriiGatesBatch : Batch
 
     private static readonly ExpectedGate[] Gates =
     {
-        new("HugeToriiGate.IronTeeth", "HugeToriiGateIT", "MetalBlock 100, BotChassis 1, BotHead 1, BotLimb 4", 506, 25,
+        new("HugeToriiGate.IronTeeth", "HugeToriiGateIT", "MetalBlock 100, BotChassis 1, BotHead 1, BotLimb 4", 215, 25,
             new Vector3Int(1, 9, 6), new[] { "FactionLogoTorii", "HugeToriiMetal" }),
-        new("HugeToriiGate.Folktails", "HugeToriiGateFT", "TreatedPlank 200, BotChassis 1, BotHead 1, BotLimb 4", 507, 35,
+        new("HugeToriiGate.Folktails", "HugeToriiGateFT", "TreatedPlank 200, BotChassis 1, BotHead 1, BotLimb 4", 216, 35,
             new Vector3Int(5, 9, 7), new[] { "FactionLogoTorii" }),
     };
 
@@ -73,11 +73,11 @@ public class HugeToriiGatesBatch : Batch
 
             c.Observe(gate.Template, $"{cost}; science {building.ScienceCost}; {building.SelectionSoundName}; " +
                                      $"{placeable.ToolGroupId} #{placeable.ToolOrder}; {blocks.Size}; {string.Join(", ", effects)} within {radius}")
-             .Expect(gate.Template, $"{gate.Cost}; science 0; TributeToIngenuity; ToriiGates #{gate.ToolOrder}; {gate.Size}; {Great} 1 within {gate.Radius}");
+             .Expect(gate.Template, $"{gate.Cost}; science 0; TributeToIngenuity; Decoration #{gate.ToolOrder}; {gate.Size}; {Great} 1 within {gate.Radius}");
             c.Step(cost == gate.Cost && building.ScienceCost == 0, $"{gate.Template} costs {gate.Cost} and no science");
             c.Step(building.SelectionSoundName == "TributeToIngenuity", $"selecting {gate.Template} plays the TributeToIngenuity sound");
-            c.Step(placeable.ToolGroupId == "ToriiGates" && placeable.ToolOrder == gate.ToolOrder,
-                $"{gate.Template} sits in the Torii Gates group at order {gate.ToolOrder}");
+            c.Step(placeable.ToolGroupId == "Decoration" && placeable.ToolOrder == gate.ToolOrder,
+                $"{gate.Template} sits in the Decoration group at order {gate.ToolOrder}");
             c.Step(placeable.CustomPivot.HasCustomPivot && placeable.CustomPivot.Coordinates == new Vector3(0.5f, 2.5f, 0f),
                 $"{gate.Template} rotates about the original pivot (0.5, 2.5, 0)");
             c.Step(blocks.Size == gate.Size, $"{gate.Template} is {gate.Size.x}×{gate.Size.y}×{gate.Size.z} (observed {blocks.Size})");
