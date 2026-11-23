@@ -27,7 +27,14 @@ public class ToriiLanternsHarness : HarnessSettings
     public override string ErrorMarker => "ToriiLanterns";
     public override bool FailOnModErrors => true;
 
-    public override IEnumerable<Batch> CreateBatches() => batches;
+    // Batches that load a save another run wrote, so they stay out of RunAll.
+    private readonly Batch[] followUps =
+    {
+        new LanternsLoadedAtNightBatch("Folktails"),
+        new LanternsLoadedAtNightBatch("IronTeeth"),
+    };
+
+    public override IEnumerable<Batch> CreateBatches() => batches.Concat(followUps);
 
     public override IEnumerable<string> RunAll => batches.Select(b => b.Id);
 
