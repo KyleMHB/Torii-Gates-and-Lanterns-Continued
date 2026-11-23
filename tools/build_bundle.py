@@ -2,7 +2,7 @@
 
 Generates a small Unity project from the upstream modding kit's packages, project settings and URP assets, adds the
 game's Shaders.zip, the original mod's material textures and unity/Editor/*.cs, then runs the editor in batch mode to
-build ToriiLanterns_win and ToriiLanterns_mac and to log what the Windows bundle contains. The bundles land in
+build toriilanterns_win and toriilanterns_mac and to log what the Windows bundle contains. The bundles land in
 unity/Build/AssetBundles/ (ignored); the production build deploys them from there.
 
 The kit itself is not built in: its sample mods and AssetsManagement scripts need the game's DLLs, and a compile
@@ -30,7 +30,9 @@ ROOT = Path(__file__).resolve().parents[1]
 LOCAL_PROPS = ROOT / "Timberborn.local.props"
 EDITOR_SCRIPTS = ROOT / "unity" / "Editor"
 COLLECTED = ROOT / "unity" / "Build" / "AssetBundles"
-BUNDLE_NAMES = {"win": "ToriiLanterns_win", "mac": "ToriiLanterns_mac"}
+# Lowercase, as Unity names the bundles. The game adopts a bundle an earlier scene already loaded only when the file name
+# equals AssetBundle.name; a differently cased file is loaded a second time and the game crashes on the duplicate.
+BUNDLE_NAMES = {"win": "toriilanterns_win", "mac": "toriilanterns_mac"}
 
 TEXTURES = [
     "WIndowsAtlasPaper_D", "Paper_N.Folktails", "WIndowsAtlas_AO", "WIndowsAtlas_E",
@@ -123,9 +125,11 @@ def run_unity(project, method, log, graphics):
 def collect(project):
     COLLECTED.mkdir(parents=True, exist_ok=True)
     for platform, name in BUNDLE_NAMES.items():
-        built = project / "BundleOutput" / platform / name.lower()
+        built = project / "BundleOutput" / platform / name
         if not built.is_file():
             sys.exit(f"missing bundle: {built}")
+        # Windows keeps an existing file's case when overwriting it, so an older ToriiLanterns_win goes first.
+        (COLLECTED / name).unlink(missing_ok=True)
         shutil.copy2(built, COLLECTED / name)
         print(f"collected {COLLECTED / name} ({built.stat().st_size} bytes)")
 
