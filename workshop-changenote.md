@@ -1,0 +1,1 @@
+3.0.0: first release of the continuation, for Timberborn 1.1. All seven torii gates and six lanterns from the original, buildable by Folktails and Iron Teeth, with night lights, the nightfall wave and wind sway. Adds Simplified Chinese text. Full notes: https://github.com/KyleMHB/Torii-Gates-and-Lanterns-Continued/blob/main/CHANGELOG.md

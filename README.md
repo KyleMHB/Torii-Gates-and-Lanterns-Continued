@@ -2,6 +2,8 @@
 
 A continuation of sukunabikona's [Torii Gates and Lanterns](https://steamcommunity.com/sharedfiles/filedetails/?id=3370688565) for Timberborn 1.1. The original was built for Update 7 and crashes on load in 1.x.
 
+Subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3844735187).
+
 ## Features
 
 The port keeps what the original mod adds:
