@@ -17,3 +17,6 @@ UserSettings/
 # Raw game logs and harness captures
 *.log
 runs/
+
+# Claude Code agent worktrees
+.claude/

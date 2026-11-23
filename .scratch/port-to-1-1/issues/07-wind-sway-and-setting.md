@@ -18,7 +18,7 @@ Remaining:
 
 - [ ] Paper lantern sway, once ticket 04 builds the lantern.
 - [ ] By eye, in game: the strips lean downwind.
-- [ ] Rerun `wind-sway-folktails` and `wind-sway-ironteeth` after the face-the-wind change; the recorded pass predates it.
+- [x] Rerun `wind-sway-folktails` and `wind-sway-ironteeth` after the face-the-wind change: both passed (runs `20261123-091542`, `20261123-091610`).
 
 ## Comments
 

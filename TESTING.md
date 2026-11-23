@@ -1,6 +1,6 @@
 # Torii Gates and Lanterns Testing
 
-Updated through: ticket 07 Treated gate sway passed in game in Folktails, on 2026-11-23
+Updated through: review fixes, all seven Dev Tests batches passed on port-to-1-1, on 2026-11-23
 
 ## Agent read route
 
@@ -140,3 +140,14 @@ Record each run under a dated heading in this file:
 - Evidence: Dev Tests run `20261123-085303-wind-sway-folktails`.
 - Status: Partially passed (Treated gate only)
 - Follow-up: paper lantern sway with ticket 04. Check by eye that the strips lean downwind.
+
+## 2026-11-23 - All batches on port-to-1-1 after review fixes
+
+- Version/environment: Timberborn 1.1.2.8, Mod Settings 1.1, Timberborn Dev Tests, new games on `_Mini`; build from `port-to-1-1` at the review-fix merge.
+- Configuration differences: none; only this mod and Mod Settings enabled.
+- Actions: ran `lantern-tracer-folktails`, `lantern-tracer-ironteeth`, `nightfall-wave`, `torii-gates-folktails`, `torii-gates-ironteeth`, `wind-sway-folktails` and `wind-sway-ironteeth`.
+- Expected: every case passes in both factions, including sway now turning the strips toward the wind.
+- Observed: 30 of 30 cases passed, with 0 errors and 0 exceptions in every run.
+- Evidence: Dev Tests runs `20261123-091328` to `20261123-091610`.
+- Status: Passed
+- Follow-up: by-eye checks still open: the second construction base's position on the small gates, and the strips leaning downwind. Ticket 04 still needs the paper lantern's sway and the lights' fade.
