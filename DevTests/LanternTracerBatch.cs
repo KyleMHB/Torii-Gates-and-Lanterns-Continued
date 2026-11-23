@@ -98,6 +98,9 @@ public class LanternTracerBatch : Batch
 
         // ---- Place it as the player would and let beavers build it --------------------------------------------------------
         c = ctx.Begin("tracer.places-and-finishes");
+        // Lantern need before the lantern exists, so the need case can tell a rise from a seeded value.
+        float baseline = LanternPoints(ctx).DefaultIfEmpty(0f).Max();
+        c.Observe("Lantern need before placing", baseline);
         var unlocking = ctx.Get<BuildingUnlockingService>();
         var buildingSpec = template.GetSpec<BuildingSpec>();
         if (!unlocking.Unlocked(buildingSpec))
@@ -145,11 +148,14 @@ public class LanternTracerBatch : Batch
         var registry = ctx.Get<EntityRegistry>();
         Vector3 lanternAt = lantern.Transform.position;
         NeedManager raised = null;
-        // Lantern starts at 0 and nothing else on a new map supplies it, so any positive value came from this lantern.
+        // Nothing else on a new map supplies Lantern, so a value above the pre-placement maximum came from this lantern.
+        c.Observe("Lantern need before placing", baseline);
+        if (baseline > 0.01f) c.Note($"beavers already had Lantern {baseline:0.###} before placing; the check needs a rise above it");
+        float threshold = Mathf.Max(baseline, 0f) + 0.01f;
         var need = Wait.Until(() =>
         {
             raised = registry.Entities.Select(e => e.GetComponent<NeedManager>())
-                .FirstOrDefault(n => n != null && n.HasNeed(NeedId) && n.GetNeedPoints(NeedId) > 0.01f);
+                .FirstOrDefault(n => n != null && n.HasNeed(NeedId) && n.GetNeedPoints(NeedId) > threshold);
             return raised != null;
         }, 48f);
         yield return need;
@@ -168,12 +174,19 @@ public class LanternTracerBatch : Batch
             .Where(l => LoadErrorTerms.Any(t => l.IndexOf(t, StringComparison.OrdinalIgnoreCase) >= 0)).ToList();
         c.Observe("errors logged in the run", CaseErrors.CountSince(0));
         foreach (var line in related) c.Evidence(line);
-        c.Step(related.Count == 0, "no material, template, timbermesh, localisation or mod error was logged");
+        // The harness keeps only the first five distinct lines, so more than that leaves some unread.
+        bool allRead = !CaseErrors.Since(0).Any(l => l.Contains("more distinct"));
+        c.Step(allRead, "every distinct error logged in the run could be inspected (five or fewer)");
+        c.Step(related.Count == 0,"no material, template, timbermesh, localisation or mod error was logged");
         c.Conclude();
     }
 
     private static bool HasSpecNamed(TemplateSpec template, string specName) =>
         template.Blueprint.Specs.Any(s => s.GetType().Name == specName);
+
+    private static IEnumerable<float> LanternPoints(BatchContext ctx) =>
+        ctx.Get<EntityRegistry>().Entities.Select(e => e.GetComponent<NeedManager>())
+            .Where(n => n != null && n.HasNeed(NeedId)).Select(n => n.GetNeedPoints(NeedId));
 
     private static object SpecProperty(TemplateSpec template, string specName, string property)
     {

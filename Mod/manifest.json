@@ -3,7 +3,7 @@
   "Version": "3.0.0",
   "Id": "ToriiLanterns",
   "MinimumGameVersion": "1.1.1.0",
-  "Description": "Torii gates and lanterns for Folktails and Iron Teeth. Lanterns light up at night and meet the Lantern need. An unofficial update of sukunabikona's mod for Timberborn 1.1.",
+  "Description": "Adds torii gates and lanterns for Folktails and Iron Teeth. Lanterns light up at night and meet the Lantern need. An unofficial update of sukunabikona's mod for Timberborn 1.1.",
   "RequiredMods": [
     {
       "Id": "eMka.ModSettings",
