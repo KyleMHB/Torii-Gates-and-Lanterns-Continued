@@ -6,6 +6,7 @@
 
 ### Internal
 
+- Added wind sway to the paper lantern's four hanging lanterns, with the original's gentler values. Its light stays still. The in-game cases now check both swaying buildings at two rotations.
 - Added the two Huge torii gates, wooden and metal, with their own construction models. They raise the Great torii need within 35 and 25 tiles, and both factions can build them. Added in-game cases for both factions.
 - Added the Indoor, Street, Garden, Modern 2 and Paper lanterns for both factions. All six lanterns now cast their original downward spot light at night, red for the paper lantern. Added in-game cases for both factions.
 - Fixed a crash on load: the asset bundles now keep Unity's lowercase file names, so the game no longer loads them twice.
