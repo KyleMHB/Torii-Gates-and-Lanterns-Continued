@@ -1,6 +1,6 @@
 # Torii Gates and Lanterns Testing
 
-Updated through: ticket 02 tracer passed in game in both factions, on 2026-11-23
+Updated through: ticket 05 small torii gates and needs passed in game in both factions, on 2026-11-23
 
 ## Agent read route
 
@@ -115,3 +115,14 @@ Record each run under a dated heading in this file:
 - Evidence: Dev Tests runs `20261123-081849-lantern-tracer-folktails` and `20261123-081944-lantern-tracer-ironteeth`.
 - Status: Passed
 - Follow-up: none for the tracer. The spot light comes in ticket 04.
+
+## 2026-11-23 - Ticket 05 small torii gates and torii needs
+
+- Version/environment: Timberborn 1.1.2.8, Mod Settings 1.1, Timberborn Dev Tests, new game on `_Mini`.
+- Configuration differences: batches `torii-gates-folktails` and `torii-gates-ironteeth`; only this mod and Mod Settings enabled.
+- Actions: checked the three needs and five gate templates, placed and finished all five gates, checked nav-mesh paths through each arch, and watched the Ordinary and Gorgeous needs.
+- Expected: no load errors; each gate finishes; beavers can path through; the right need rises within radius.
+- Observed: all six cases passed in both factions, with 0 errors and 0 exceptions. In the test layout the district centre stands beside the Simple and Treated gates, so those two were checked from their open side only. The Primitive, Demo and Iron gates, with the same block layout, were crossed both ways. The Ordinary need reached about 0.97 and the Gorgeous need 1.
+- Evidence: Dev Tests runs `20261123-083911-torii-gates-folktails` and `20261123-083951-torii-gates-ironteeth`. The first run (`20261123-083415`) crashed on two direct construction-base children under `#Unfinished`; they are now grouped under one parent.
+- Status: Passed
+- Follow-up: the Great need is registered but unused until ticket 06. Look at where the second construction base sits by eye when placing a gate in game.
