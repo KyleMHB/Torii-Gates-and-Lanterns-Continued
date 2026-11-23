@@ -224,3 +224,14 @@ Record each run under a dated heading in this file:
 - Status: Partially passed (by-eye check pending)
 - Follow-up: a human watches a row of lanterns light in a visible wave at nightfall and go out unevenly at dawn. The late lantern's build time was completed with `FinishNow`, not by beavers; the game's own tick finished it.
 - After merging ticket 07's paper lantern sway: `wind-sway-folktails` passed (run `20261123-115053`), but `lanterns-folktails` (run `20261123-114921`) failed one step. The paper lantern started to light at 12.62 s, 0.48 s before its 13.10 s delay; the other five matched within 0.03 s, and every other case passed. The sway component doesn't touch lights, so the cause is unknown. Not yet rerun.
+
+## 2026-11-23 - port-to-1-1 after the review fixes
+
+- Version/environment: Timberborn 1.1.2.8, Mod Settings 1.1, Timberborn Dev Tests, new games on `_Mini`.
+- Configuration differences: the integration branch at `5097c68`, built from the main checkout; only this mod and Mod Settings enabled.
+- Actions: reran the lanterns batches after `NightfallWaveLight` switched to timing each phase from `Time.time`, then every batch whose test code the review touched, plus wind sway.
+- Expected: every case passes, including the paper lantern's place in the nightfall wave.
+- Observed: `lanterns-folktails` and `lanterns-ironteeth` passed 11 of 11, with the paper lantern back in its place in the wave. `lanterns-loaded-at-night-ironteeth`, both tracer batches, both small torii gate batches, both Huge torii gate batches and `wind-sway-folktails` passed. The first `wind-sway-ironteeth` run failed because the wind never reached 0.4 within a day and a half, so the paper lantern (threshold 0.2) never swayed. The rerun had wind 0.64 and passed 5 of 5.
+- Evidence: Dev Tests runs `20261123-122733-lanterns-folktails`, `20261123-122902-lanterns-ironteeth`, `20261123-123044` to `20261123-123345`, the failed `20261123-123416-wind-sway-ironteeth` and the passing `20261123-123510-wind-sway-ironteeth`.
+- Status: Passed (by-eye checks pending on tickets 04, 06, 07 and 08)
+- Follow-up: the wind-sway batches depend on random weather reaching 0.4. Setting the wind in the case would remove that flake.
