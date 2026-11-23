@@ -1,6 +1,6 @@
 # Torii Gates and Lanterns Testing
 
-Updated through: ticket 04 lanterns and spot lights, checked in game, on 2026-11-23
+Updated through: tickets 04 (lanterns and spot lights) and 06 (Huge torii gates), checked in game in both factions, on 2026-11-23
 
 ## Agent read route
 
@@ -32,6 +32,8 @@ In-game cases run through [Timberborn Dev Tests](E:/Coding/Templates/tools/timbe
   python tools/toriilanterns_test.py run lanterns-ironteeth
   python tools/toriilanterns_test.py run torii-gates-folktails
   python tools/toriilanterns_test.py run torii-gates-ironteeth
+  python tools/toriilanterns_test.py run huge-torii-gates-folktails
+  python tools/toriilanterns_test.py run huge-torii-gates-ironteeth
   python tools/toriilanterns_test.py run wind-sway-folktails
   python tools/toriilanterns_test.py run wind-sway-ironteeth
   python tools/toriilanterns_test.py latest
@@ -40,6 +42,7 @@ In-game cases run through [Timberborn Dev Tests](E:/Coding/Templates/tools/timbe
 - Each tracer batch places Modern Lantern 1, puts the one treated plank it needs into its construction site and checks: the template and its values, the Lanterns tool group, beavers finishing it, the light on at night and off after dawn, a beaver gaining the Lantern need, and no material, template, timbermesh, localisation or mod error in the run's log.
 - Each lanterns batch checks all six lanterns' template values and the paper lantern's pivot and air blocks. It then places all six, puts each one's full cost into its construction site, and checks that beavers finish them. It reads each lantern's light against the original's type (Spot), colour (red for the paper lantern), intensity, range, angle, position and direction, checks that every lantern glows with its light on at night and is dark with its light off by day, waits for a beaver to gain the Lantern need, checks that the district centre's materials keep the game's `Shader Graphs/EnvironmentURP` rather than the bundle's copy, and checks the log for load errors.
 - Each torii-gates batch checks the three torii needs (ids, old ids, order, Aesthetics, values) and each small gate's template values and the Torii Gates group. It then places all five gates, puts each one's full cost into its construction site, and checks that beavers finish them, that the nav mesh crosses each arch, that a beaver gains the Ordinary and the Gorgeous need, and that the log has no load error.
+- Each huge-torii-gates batch checks both Huge gates' template values (cost, sound, tool order, pivot, size, Great need and radius, keys, icon). It places both, puts their full cost into the construction sites, checks that each shows its construction model, that beavers finish them and that the finished models wear the bundle's materials. It then waits for a beaver to gain the Great need and checks each effect area against the footprint plus 25 or 35 on every side. On `_Mini` (32 by 32) both areas cover the whole map, so no cell beyond a radius can be probed there.
 - Each wind-sway batch checks the Treated gate's sway values. It then places and finishes two Treated gates, one turned a quarter from the other. It waits for a wind of at least 0.3, then checks that all three paper strips on each gate move within an hour and that every strip on both gates turns toward the wind and leans about the same level axis across it. It turns the Mod Settings toggle off and checks that the strips return to their rest pose and stay still for an hour, turns it back on and checks that they sway again, and restores the player's setting, also when the batch ends early. Finally it checks the log for load errors. The paper lantern joins this batch once it exists (ticket 04).
 
 ## Test tiers
@@ -173,6 +176,17 @@ Record each run under a dated heading in this file:
 - Evidence: Dev Tests run `20261123-101517-torii-gates-folktails`.
 - Status: Partially passed (English only)
 - Follow-up: the [Localisation test](#localisation-test) by a human in all four languages.
+
+## 2026-11-23 - Ticket 06 Huge torii gates
+
+- Version/environment: Timberborn 1.1.2.8, Mod Settings 1.1, Timberborn Dev Tests, new games on `_Mini`.
+- Configuration differences: batches `huge-torii-gates-folktails` and `huge-torii-gates-ironteeth`; only this mod and Mod Settings enabled. Built with ticket 04's lowercase bundle names cherry-picked.
+- Actions: checked both templates, placed both gates with their full cost, watched them build and finish, waited for the Great need and compared each effect area with the original radius.
+- Expected: no load errors; each gate shows its construction model and finishes; the finished models use FactionLogoTorii and HugeToriiMetal; the Great need rises within 25 (Iron Teeth gate) or 35 (Folktails gate).
+- Observed: all five cases passed in both factions, with 0 errors and 0 exceptions. The construction meshes rendered with 95 and 226 vertices. The Great need reached 0.99999. The areas were the footprint plus the radius on every side, 51 by 59 and 75 by 79 cells, larger than the 32 by 32 map.
+- Evidence: Dev Tests runs `20261123-112729-huge-torii-gates-ironteeth` and `20261123-112817-huge-torii-gates-folktails`. The red run `20261123-112639` failed on the missing templates. Run `20261123-112531` crashed on the mixed-case bundle names.
+- Status: Partially passed (the by-eye look and the edge of the radius remain)
+- Follow-up: a human looks at both construction models and the finished gates' materials in each faction, and checks on a larger map that a beaver past the radius gets no Great need.
 
 ## 2026-11-23 - Ticket 04 all six lanterns with spot lights
 

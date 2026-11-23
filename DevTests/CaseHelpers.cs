@@ -53,7 +53,8 @@ internal static class CaseHelpers
     // Unlocks the building if it is locked, places it near the district centre and puts its full cost into the
     // construction site, so a case measures building rather than the new game's economy. The site's inventory exists as
     // soon as the entity does (the game's own FinishNow fills it before the entity initialises), so this needs no wait.
-    public static BlockObject PlaceUnlockedAndSupplied(BatchContext ctx, CaseScope c, string templateName, Orientation orientation = Orientation.Cw0)
+    public static BlockObject PlaceUnlockedAndSupplied(BatchContext ctx, CaseScope c, string templateName, Orientation orientation = Orientation.Cw0,
+                                                       int maxRing = 12)
     {
         var buildingSpec = ctx.Get<TemplateNameMapper>().GetTemplate(templateName).GetSpec<BuildingSpec>();
         var unlocking = ctx.Get<BuildingUnlockingService>();
@@ -62,7 +63,7 @@ internal static class CaseHelpers
             unlocking.UnlockIgnoringCost(buildingSpec);
             c.Setup("Developer unlocked " + templateName + " without spending science");
         }
-        var building = orientation == Orientation.Cw0 ? Kit.Place(ctx, templateName) : PlaceRotated(ctx, templateName, orientation);
+        var building = orientation == Orientation.Cw0 ? Kit.Place(ctx, templateName, maxRing) : PlaceRotated(ctx, templateName, orientation, maxRing);
         var site = building.GetComponent<ConstructionSite>();
         if (site != null)
         {
@@ -74,7 +75,7 @@ internal static class CaseHelpers
     }
 
     // Kit.Place always places at Cw0. The same search and placer, at the given orientation.
-    private static BlockObject PlaceRotated(BatchContext ctx, string templateName, Orientation orientation)
+    private static BlockObject PlaceRotated(BatchContext ctx, string templateName, Orientation orientation, int maxRing)
     {
         var template = ctx.Get<TemplateNameMapper>().GetTemplate(templateName);
         var blockSpec = template.GetSpec<BlockObjectSpec>();
@@ -84,7 +85,7 @@ internal static class CaseHelpers
         var previewPlacer = ctx.Get<PreviewPlacerFactory>().Create(template.GetSpec<PlaceableBlockObjectSpec>());
         try
         {
-            for (int ring = 2; ring <= 12; ring++)
+            for (int ring = 2; ring <= maxRing; ring++)
             for (int dx = -ring; dx <= ring; dx++)
             for (int dy = -ring; dy <= ring; dy++)
             {

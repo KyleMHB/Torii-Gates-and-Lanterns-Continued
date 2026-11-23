@@ -16,6 +16,8 @@ public class ToriiLanternsHarness : HarnessSettings
         new NightfallWaveBatch(),
         new ToriiGatesBatch("Folktails"),
         new ToriiGatesBatch("IronTeeth"),
+        new HugeToriiGatesBatch("Folktails"),
+        new HugeToriiGatesBatch("IronTeeth"),
         new WindSwayBatch("Folktails"),
         new WindSwayBatch("IronTeeth"),
     };
