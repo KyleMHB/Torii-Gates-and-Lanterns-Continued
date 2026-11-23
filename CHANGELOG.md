@@ -6,6 +6,8 @@
 
 ### Internal
 
+- Added the Indoor, Street, Garden, Modern 2 and Paper lanterns for both factions. All six lanterns now cast their original downward spot light at night, red for the paper lantern. Added in-game cases for both factions.
+- Fixed a crash on load: the asset bundles now keep Unity's lowercase file names, so the game no longer loads them twice.
 - Added a headless Unity build for the asset bundle: the four custom materials and the six lantern spot lights, for Windows and Mac. The production build deploys the bundles when they have been built.
 - Added the Japanese, Russian and German text beside the English. The build converts it from the original's files. Fixed German quotes and dashes written as escape codes, a missing quote in the Garden Lantern's English flavour text and a Russian row split by a stray comma, and dropped unused keys. Missing Russian and German lines show in English.
 - Added wind sway to the Treated torii gate's paper strips. The sway follows the building's rotation, and a Mod Settings toggle turns it off from the main menu or during a game. Added an in-game case.
