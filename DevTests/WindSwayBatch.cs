@@ -111,6 +111,15 @@ public class WindSwayBatch : Batch
 
         // ---- In wind, every strip on both gates moves -------------------------------------------------------------------------
         c = ctx.Begin("sway.nodes-move-with-wind");
+        var setting = ctx.Get<WindSwingAnimatorSettings>().WindSwingEnabledSetting;
+        // The setting keeps the original's key, so the player's stored choice, or the 0.7 mod's, applies to this run too.
+        bool playerValue = setting.Value;
+        c.Observe("setting before the case", playerValue);
+        if (!playerValue)
+        {
+            setting.SetValue(true);
+            c.Setup("Developer turned the wind sway setting on; it was off in the player's settings");
+        }
         var wind = ctx.Get<WindService>();
         // A new game's wind is random from 0 to 1 and changes every 5 to 12 hours, so wait for a breeze rather than read a calm.
         var windy = Wait.Until(() => wind.WindStrength >= WindyEnough, 36f);
@@ -127,13 +136,30 @@ public class WindSwayBatch : Batch
         foreach (var gate in gates)
             for (int i = 0; i < gate.Nodes.Count; i++)
                 c.Step(moved.Largest[gate][i] > MovedDegrees, $"{gate.Nodes[i].name} on the {gate.Label} sways in an hour of wind");
+        // Both gates feel the same wind, so each strip's world-space turn away from its rest pose tips about the same level
+        // axis on either gate. Writing the sway as a world rotation, as the original did, would turn the quarter-turned gate's
+        // strips about an axis a quarter turn off.
+        var axes = new List<(string Name, Vector3 Axis)>();
+        foreach (var gate in gates)
+            for (int i = 0; i < gate.Nodes.Count; i++)
+            {
+                var node = gate.Nodes[i];
+                var turn = node.rotation * Quaternion.Inverse(node.parent.rotation * gate.Rest[i]);
+                turn.ToAngleAxis(out float angle, out Vector3 axis);
+                if (angle > MovedDegrees) axes.Add(($"{node.name} on the {gate.Label}", axis.normalized));
+            }
+        c.Evidence("world sway axes: " + string.Join(", ", axes.Select(a => $"{a.Name} {a.Axis}")));
+        if (c.Step(axes.Select(a => a.Name).Distinct().Count() > 1 && axes.Any(a => a.Name.Contains("Cw0")) && axes.Any(a => a.Name.Contains("Cw90")),
+                "strips on both gates stand away from rest at the end of the hour"))
+        {
+            var reference = axes[0].Axis;
+            c.Step(axes.All(a => Mathf.Abs(a.Axis.y) < 0.05f && Mathf.Abs(Vector3.Dot(a.Axis, reference)) > 0.99f),
+                "every strip on both gates tips about the same level axis, across the wind, whatever the gate's rotation");
+        }
         c.Conclude();
 
         // ---- The setting stops sway, returns the strips to rest, and resumes it -----------------------------------------------
         c = ctx.Begin("sway.setting-stops-and-resumes");
-        var setting = ctx.Get<WindSwingAnimatorSettings>().WindSwingEnabledSetting;
-        bool playerValue = setting.Value;
-        c.Observe("setting before the case", playerValue);
         setting.SetValue(false);
         c.Setup("Developer turned the wind sway setting off");
         yield return Wait.Frames(2);
@@ -141,7 +167,6 @@ public class WindSwayBatch : Batch
         {
             float offRest = gate.Nodes.Select((t, i) => Quaternion.Angle(gate.Rest[i], t.localRotation)).Max();
             c.Observe($"{gate.Label}: largest angle from rest when off", offRest);
-            // The rest pose is local, so a building-rotation bug would leave the quarter-turned gate's strips off it.
             c.Step(offRest < 0.1f, $"turning sway off puts the {gate.Label}'s strips back at their rest pose");
         }
         moved = new Movement(gates);
