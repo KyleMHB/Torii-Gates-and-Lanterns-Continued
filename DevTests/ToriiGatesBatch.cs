@@ -102,7 +102,7 @@ public class ToriiGatesBatch : Batch
             if (!c.Step(mapper.TryGetTemplate(gate.Template, out var template), $"{gate.Template} is a template in a {faction} game")) continue;
             templates[gate] = template;
             var building = template.GetSpec<BuildingSpec>();
-            string cost = string.Join(", ", building.BuildingCost.Select(g => $"{g.Id} {g.Amount}"));
+            string cost = CaseHelpers.FormatCost(building);
             var placeable = template.GetSpec<PlaceableBlockObjectSpec>();
             var blocks = template.GetSpec<BlockObjectSpec>();
             int radius = CaseHelpers.SpecProperty(template, "RangedEffectBuildingSpec", "EffectRadius") is int r ? r : -1;

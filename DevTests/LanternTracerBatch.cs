@@ -58,9 +58,9 @@ public class LanternTracerBatch : Batch
         if (loaded)
         {
             var building = template.GetSpec<BuildingSpec>();
-            var cost = building.BuildingCost.Select(g => $"{g.Id} {g.Amount}").ToList();
-            c.Observe("cost", string.Join(", ", cost)).Expect("cost", "TreatedPlank 1");
-            c.Step(cost.Count == 1 && cost[0] == "TreatedPlank 1", "it costs one treated plank");
+            string cost = CaseHelpers.FormatCost(building);
+            c.Observe("cost", cost).Expect("cost", "TreatedPlank 1");
+            c.Step(cost == "TreatedPlank 1", "it costs one treated plank");
             c.Observe("science", building.ScienceCost).Expect("science", 30);
             c.Step(building.ScienceCost == 30, "it costs 30 science");
             c.Step(building.SelectionSoundName == "Campfire", "selecting it plays the campfire sound");

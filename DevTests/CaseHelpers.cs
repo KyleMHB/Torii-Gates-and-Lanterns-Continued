@@ -37,6 +37,10 @@ internal static class CaseHelpers
     public static float MaxNeedPoints(BatchContext ctx, string needId) =>
         NeedHolders(ctx, needId).Select(n => n.GetNeedPoints(needId)).DefaultIfEmpty(0f).Max();
 
+    // A building's cost as "Good amount" pairs in spec order, for example "Log 4, Plank 2".
+    public static string FormatCost(BuildingSpec building) =>
+        string.Join(", ", building.BuildingCost.Select(g => $"{g.Id} {g.Amount}"));
+
     // Fails the case when the run logged a material, template, timbermesh, localisation or mod error from game load on.
     public static void CheckNoLoadErrors(CaseScope c)
     {

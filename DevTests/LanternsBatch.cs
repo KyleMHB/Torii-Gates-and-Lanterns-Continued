@@ -79,7 +79,7 @@ public class LanternsBatch : Batch
             if (!c.Step(mapper.TryGetTemplate(lantern.Template, out var template), $"{lantern.Template} is a template in a {faction} game")) continue;
             loaded.Add(lantern);
             var building = template.GetSpec<BuildingSpec>();
-            string cost = string.Join(", ", building.BuildingCost.Select(g => $"{g.Id} {g.Amount}"));
+            string cost = CaseHelpers.FormatCost(building);
             var placeable = template.GetSpec<PlaceableBlockObjectSpec>();
             var size = template.GetSpec<BlockObjectSpec>().Size;
             int radius = CaseHelpers.SpecProperty(template, "RangedEffectBuildingSpec", "EffectRadius") is int r ? r : -1;
