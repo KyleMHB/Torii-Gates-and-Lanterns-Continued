@@ -17,16 +17,32 @@ using UnityEngine;
 
 namespace ToriiLanterns.DevTests;
 
-// Ticket 07: in one faction's new game, the Treated gate's three paper strips sway with the wind at two rotations, and the
-// Mod Settings toggle stops and resumes it. Expected spec values are literals from docs/research/original-mod-inventory.md (the original prefab).
+// Ticket 07: in one faction's new game, the Treated gate's three paper strips and the paper lantern's four hanging lanterns
+// sway with the wind, each building at two rotations, and the Mod Settings toggle stops and resumes it. Expected spec values
+// are literals from docs/research/original-mod-inventory.md (the original prefabs).
 public class WindSwayBatch : Batch
 {
-    private const string Gate = "TreatedToriiGate.Folktails";
-    private static readonly string[] SwayNodes = { "#Empty.005", "#Empty.006", "#Empty.007" };
-    // Degrees. Sway moves a strip by several degrees a second in any wind the case waits for; a still strip moves by none.
+    // A building that sways: its template, the spec it must carry (the original prefab's values), the nodes its mesh names
+    // and the two rotations it is placed at.
+    private sealed record Swayer(string Template, string Name, string ExpectedSpec, float Speed, float Amplitude, float MaxAmplitude,
+                                 float MaxTilt, float Threshold, string[] Nodes, Orientation[] Orientations);
+
+    private static readonly Swayer[] Swayers =
+    {
+        new("TreatedToriiGate.Folktails", "gate",
+            "speed 4, amplitude 10, max amplitude 15, max tilt 60, threshold 0, nodes #Empty* under #Finished",
+            4f, 10f, 15f, 60f, 0f, new[] { "#Empty.005", "#Empty.006", "#Empty.007" }, new[] { Orientation.Cw0, Orientation.Cw90 }),
+        // The lantern's light is an attachment on #Finished, outside the #Empty nodes, so it hangs still while they sway.
+        new("PaperLantern.Folktails", "paper lantern",
+            "speed 1.5, amplitude 10, max amplitude 20, max tilt 10, threshold 0.2, nodes #Empty* under #Finished",
+            1.5f, 10f, 20f, 10f, 0.2f, new[] { "#Empty1", "#Empty2", "#Empty3", "#Empty4" }, new[] { Orientation.Cw0, Orientation.Cw270 }),
+    };
+
+    // Degrees. Sway moves a node by a degree or more within an hour in any wind the case waits for; a still node moves by none.
     private const float MovedDegrees = 0.5f;
     private const float StillDegrees = 0.01f;
-    private const float WindyEnough = 0.3f;
+    // The paper lantern counts wind up to 0.2 as calm, so at 0.3 it would swing about a degree; at 0.4, about three.
+    private const float WindyEnough = 0.4f;
     private const int Samples = 8;
 
     private readonly string faction;
@@ -60,8 +76,9 @@ public class WindSwayBatch : Batch
         new PlannedCase("sway.no-load-errors", Levels.Mechanical),
     };
 
-    private sealed class PlacedGate
+    private sealed class Placed
     {
+        public Swayer Swayer;
         public string Label;
         public BlockObject Building;
         public List<Transform> Nodes;
@@ -70,54 +87,62 @@ public class WindSwayBatch : Batch
 
     public override IEnumerable<Wait> Segment(int index, BatchContext ctx)
     {
-        // ---- The Treated gate carries the sway spec with the original's values ----------------------------------------------
+        // ---- Each swaying building carries the sway spec with the original's values --------------------------------------
         var c = ctx.Begin("sway.spec-values");
-        if (!c.Step(ctx.Get<TemplateNameMapper>().TryGetTemplate(Gate, out var template), $"{Gate} is a template in a {faction} game")) yield break;
-        var spec = template.GetSpec<ToriiWindSwaySpec>();
-        if (c.Step(spec != null, $"{Gate} carries ToriiWindSwaySpec"))
+        var mapper = ctx.Get<TemplateNameMapper>();
+        var withSpec = new List<Swayer>();
+        foreach (var swayer in Swayers)
         {
-            c.Observe("spec", $"speed {CaseScope.Format(spec.Speed)}, amplitude {CaseScope.Format(spec.Amplitude)}, " +
-                              $"max amplitude {CaseScope.Format(spec.MaxAmplitude)}, max tilt {CaseScope.Format(spec.MaxTilt)}, " +
-                              $"threshold {CaseScope.Format(spec.Threshold)}, nodes {spec.NodePrefix}* under {spec.Parent}")
-             .Expect("spec", "speed 4, amplitude 10, max amplitude 15, max tilt 60, threshold 0, nodes #Empty* under #Finished");
-            c.Step(Mathf.Approximately(spec.Speed, 4f) && Mathf.Approximately(spec.Amplitude, 10f)
-                   && Mathf.Approximately(spec.MaxAmplitude, 15f) && Mathf.Approximately(spec.MaxTilt, 60f)
-                   && Mathf.Approximately(spec.Threshold, 0f), "the spec keeps the original gate's speed, amplitudes, tilt and threshold");
-            // The port's blueprint puts the mesh straight on #Finished; the original prefab had a Model child in between.
-            c.Step(spec.NodePrefix == "#Empty" && spec.Parent == "#Finished", "the spec sways the #Empty nodes under #Finished");
+            if (!c.Step(mapper.TryGetTemplate(swayer.Template, out var template), $"{swayer.Template} is a template in a {faction} game")) continue;
+            var spec = template.GetSpec<ToriiWindSwaySpec>();
+            if (!c.Step(spec != null, $"{swayer.Template} carries ToriiWindSwaySpec")) continue;
+            withSpec.Add(swayer);
+            c.Observe($"{swayer.Name} spec", $"speed {CaseScope.Format(spec.Speed)}, amplitude {CaseScope.Format(spec.Amplitude)}, " +
+                                             $"max amplitude {CaseScope.Format(spec.MaxAmplitude)}, max tilt {CaseScope.Format(spec.MaxTilt)}, " +
+                                             $"threshold {CaseScope.Format(spec.Threshold)}, nodes {spec.NodePrefix}* under {spec.Parent}")
+             .Expect($"{swayer.Name} spec", swayer.ExpectedSpec);
+            c.Step(Mathf.Approximately(spec.Speed, swayer.Speed) && Mathf.Approximately(spec.Amplitude, swayer.Amplitude)
+                   && Mathf.Approximately(spec.MaxAmplitude, swayer.MaxAmplitude) && Mathf.Approximately(spec.MaxTilt, swayer.MaxTilt)
+                   && Mathf.Approximately(spec.Threshold, swayer.Threshold),
+                $"the {swayer.Name}'s spec keeps the original's speed, amplitudes, tilt and threshold");
+            // The port's blueprints put the mesh straight on #Finished; the original prefabs had a Model child in between.
+            c.Step(spec.NodePrefix == "#Empty" && spec.Parent == "#Finished", $"the {swayer.Name}'s spec sways the #Empty nodes under #Finished");
         }
         c.Conclude();
-        if (spec == null) yield break;
+        if (withSpec.Count == 0) yield break;
 
-        // ---- Place two gates at different rotations and let beavers build them -------------------------------------------
+        // ---- Place each building at two rotations and let beavers build them ----------------------------------------------
         c = ctx.Begin("sway.place-and-finish");
-        // A new game has no treated planks, so each site gets its full cost.
-        var gates = new List<PlacedGate>
+        // A new game has no treated planks or explosives, so each site gets its full cost.
+        var placed = withSpec.SelectMany(s => s.Orientations.Select(o => new Placed
         {
-            new() { Label = "gate at Cw0", Building = CaseHelpers.PlaceUnlockedAndSupplied(ctx, c, Gate) },
-            new() { Label = "gate at Cw90", Building = CaseHelpers.PlaceUnlockedAndSupplied(ctx, c, Gate, Orientation.Cw90) },
-        };
+            Swayer = s,
+            Label = $"{s.Name} at {o}",
+            Building = CaseHelpers.PlaceUnlockedAndSupplied(ctx, c, s.Template, o),
+        })).ToList();
         yield return Wait.Frames(2);
-        foreach (var gate in gates)
+        foreach (var p in placed)
         {
-            c.Observe(gate.Label, $"{gate.Building.Coordinates}, {gate.Building.Orientation}");
+            c.Observe(p.Label, $"{p.Building.Coordinates}, {p.Building.Orientation}");
             // The finished model exists, untouched, while the site is built, so its nodes' rotations here are the rest pose.
-            gate.Nodes = gate.Building.GameObject.GetAllChildren().Where(g => g.name.StartsWith("#Empty")).Select(g => g.transform)
+            p.Nodes = p.Building.GameObject.GetAllChildren().Where(g => g.name.StartsWith("#Empty")).Select(g => g.transform)
                 .OrderBy(t => t.name).ToList();
-            gate.Rest = gate.Nodes.Select(t => t.localRotation).ToArray();
-            c.Step(gate.Nodes.Select(t => t.name).SequenceEqual(SwayNodes),
-                $"the {gate.Label} has the three paper-strip nodes {string.Join(", ", SwayNodes)} (found {string.Join(", ", gate.Nodes.Select(t => t.name))})");
-            c.Step(gate.Building.GetComponent<ConstructionSite>() != null && !gate.Building.IsFinished, $"the {gate.Label} starts as a construction site");
+            p.Rest = p.Nodes.Select(t => t.localRotation).ToArray();
+            c.Step(p.Nodes.Select(t => t.name).SequenceEqual(p.Swayer.Nodes),
+                $"the {p.Label} has the nodes {string.Join(", ", p.Swayer.Nodes)} (found {string.Join(", ", p.Nodes.Select(t => t.name))})");
+            c.Step(p.Building.GetComponent<ConstructionSite>() != null && !p.Building.IsFinished, $"the {p.Label} starts as a construction site");
         }
-        c.Step(gates[1].Building.Orientation == Orientation.Cw90, "the second gate stands at a quarter turn from the first");
-        var built = Wait.Until(() => gates.All(g => g.Building.IsFinished), 72f);
+        foreach (var group in placed.GroupBy(p => p.Swayer))
+            c.Step(group.Select(p => p.Building.Orientation).SequenceEqual(group.Key.Orientations),
+                $"the two {group.Key.Name}s stand at {string.Join(" and ", group.Key.Orientations)}");
+        var built = Wait.Until(() => placed.All(p => p.Building.IsFinished), 72f);
         yield return built;
-        foreach (var gate in gates) c.Step(gate.Building.IsFinished, $"beavers finish the {gate.Label} within three days");
+        foreach (var p in placed) c.Step(p.Building.IsFinished, $"beavers finish the {p.Label} within three days");
         c.Conclude();
-        gates = gates.Where(g => g.Building.IsFinished && g.Nodes.Count == SwayNodes.Length).ToList();
-        if (gates.Count == 0) yield break;
+        placed = placed.Where(p => p.Building.IsFinished && p.Nodes.Count == p.Swayer.Nodes.Length).ToList();
+        if (placed.Count == 0) yield break;
 
-        // ---- In wind, every strip on both gates moves -------------------------------------------------------------------------
+        // ---- In wind, every node on every building moves ----------------------------------------------------------------------
         c = ctx.Begin("sway.nodes-move-with-wind");
         settings = ctx.Get<WindSwingAnimatorSettings>();
         var setting = settings.WindSwingEnabledSetting;
@@ -135,47 +160,47 @@ public class WindSwayBatch : Batch
         yield return windy;
         c.Observe("wind strength", wind.WindStrength).Observe("wind direction", wind.WindDirection.ToString());
         c.Step(!windy.TimedOut, $"the wind reached {WindyEnough} within a day and a half");
-        var moved = new Movement(gates);
+        var moved = new Movement(placed);
         foreach (var wait in moved.SampleOverAnHour()) yield return wait;
         moved.Report(c, "in an hour of wind");
-        foreach (var gate in gates)
-            for (int i = 0; i < gate.Nodes.Count; i++)
-                c.Step(moved.Largest[gate][i] > MovedDegrees, $"{gate.Nodes[i].name} on the {gate.Label} sways in an hour of wind");
-        // As in the original, each strip turns toward the wind and then leans and swings across it. The turn sits on each
-        // strip's rest pose in its parent's frame, so a strip's world-space turn from rest is the same on either gate: its
-        // across-the-wind axis (turn * right, unchanged by leaning and swinging) is level and shared by every strip.
-        // Cancelling the turn toward the wind, or writing an absolute world rotation, would leave the quarter-turned
-        // gate's strips a quarter turn off.
+        foreach (var p in placed)
+            for (int i = 0; i < p.Nodes.Count; i++)
+                c.Step(moved.Largest[p][i] > MovedDegrees, $"{p.Nodes[i].name} on the {p.Label} sways in an hour of wind");
+        // As in the original, each node turns toward the wind and then leans and swings across it. The turn sits on each
+        // node's rest pose in its parent's frame, so a node's world-space turn from rest is the same on every building at
+        // every rotation: its across-the-wind axis (turn * right, unchanged by leaning and swinging) is level and shared by
+        // every node. Cancelling the turn toward the wind, or writing an absolute world rotation, would leave the turned
+        // buildings' nodes a quarter turn off.
         var axes = new List<(string Name, Vector3 Axis)>();
-        foreach (var gate in gates)
-            for (int i = 0; i < gate.Nodes.Count; i++)
+        foreach (var p in placed)
+            for (int i = 0; i < p.Nodes.Count; i++)
             {
-                var node = gate.Nodes[i];
-                var turn = node.rotation * Quaternion.Inverse(node.parent.rotation * gate.Rest[i]);
-                axes.Add(($"{node.name} on the {gate.Label}", (turn * Vector3.right).normalized));
+                var node = p.Nodes[i];
+                var turn = node.rotation * Quaternion.Inverse(node.parent.rotation * p.Rest[i]);
+                axes.Add(($"{node.name} on the {p.Label}", (turn * Vector3.right).normalized));
             }
         c.Evidence("across-the-wind axes: " + string.Join(", ", axes.Select(a => $"{a.Name} {a.Axis}")));
         var reference = axes[0].Axis;
         c.Step(axes.All(a => Mathf.Abs(a.Axis.y) < 0.05f && Vector3.Dot(a.Axis, reference) > 0.99f),
-            "every strip on both gates turns toward the wind and leans about the same level axis across it");
+            "every node on every building turns toward the wind and leans about the same level axis across it");
         c.Conclude();
 
-        // ---- The setting stops sway, returns the strips to rest, and resumes it -----------------------------------------------
+        // ---- The setting stops sway, returns the nodes to rest, and resumes it ------------------------------------------------
         c = ctx.Begin("sway.setting-stops-and-resumes");
         setting.SetValue(false);
         c.Setup("Developer turned the wind sway setting off");
         yield return Wait.Frames(2);
-        foreach (var gate in gates)
+        foreach (var p in placed)
         {
-            float offRest = gate.Nodes.Select((t, i) => Quaternion.Angle(gate.Rest[i], t.localRotation)).Max();
-            c.Observe($"{gate.Label}: largest angle from rest when off", offRest);
-            c.Step(offRest < 0.1f, $"turning sway off puts the {gate.Label}'s strips back at their rest pose");
+            float offRest = p.Nodes.Select((t, i) => Quaternion.Angle(p.Rest[i], t.localRotation)).Max();
+            c.Observe($"{p.Label}: largest angle from rest when off", offRest);
+            c.Step(offRest < 0.1f, $"turning sway off puts the {p.Label}'s nodes back at their rest pose");
         }
-        moved = new Movement(gates);
+        moved = new Movement(placed);
         foreach (var wait in moved.SampleOverAnHour()) yield return wait;
         c.Observe("wind strength while off", wind.WindStrength);
         moved.Report(c, "while off");
-        c.Step(gates.All(g => moved.Largest[g].Max() < StillDegrees), "no strip moves for an hour while sway is off");
+        c.Step(placed.All(p => moved.Largest[p].Max() < StillDegrees), "no node moves for an hour while sway is off");
 
         setting.SetValue(true);
         c.Setup("Developer turned the wind sway setting back on");
@@ -183,10 +208,11 @@ public class WindSwayBatch : Batch
         yield return windyAgain;
         c.Observe("wind strength when resumed", wind.WindStrength);
         c.Step(!windyAgain.TimedOut, $"the wind was {WindyEnough} or more when sway resumed");
-        moved = new Movement(gates);
+        moved = new Movement(placed);
         foreach (var wait in moved.SampleOverAnHour()) yield return wait;
         moved.Report(c, "after turning on");
-        c.Step(gates.All(g => moved.Largest[g].Min() > MovedDegrees), "every strip sways again once the setting is back on");
+        foreach (var p in placed)
+            c.Step(moved.Largest[p].Min() > MovedDegrees, $"every node on the {p.Label} sways again once the setting is back on");
         c.Setup($"Developer put the setting back to {playerSetting}");
         RestorePlayerSetting();
         c.Conclude();
@@ -200,15 +226,15 @@ public class WindSwayBatch : Batch
     // same point of a swing, so a window samples several times.
     private sealed class Movement
     {
-        private readonly List<PlacedGate> gates;
-        private readonly Dictionary<PlacedGate, Quaternion[]> start;
-        public readonly Dictionary<PlacedGate, float[]> Largest;
+        private readonly List<Placed> placed;
+        private readonly Dictionary<Placed, Quaternion[]> start;
+        public readonly Dictionary<Placed, float[]> Largest;
 
-        public Movement(List<PlacedGate> gates)
+        public Movement(List<Placed> placed)
         {
-            this.gates = gates;
-            start = gates.ToDictionary(g => g, g => g.Nodes.Select(t => t.localRotation).ToArray());
-            Largest = gates.ToDictionary(g => g, g => new float[g.Nodes.Count]);
+            this.placed = placed;
+            start = placed.ToDictionary(p => p, p => p.Nodes.Select(t => t.localRotation).ToArray());
+            Largest = placed.ToDictionary(p => p, p => new float[p.Nodes.Count]);
         }
 
         // Samples evenly over an hour of game time.
@@ -223,15 +249,15 @@ public class WindSwayBatch : Batch
 
         private void Sample()
         {
-            foreach (var gate in gates)
-                for (int i = 0; i < gate.Nodes.Count; i++)
-                    Largest[gate][i] = Mathf.Max(Largest[gate][i], Quaternion.Angle(start[gate][i], gate.Nodes[i].localRotation));
+            foreach (var p in placed)
+                for (int i = 0; i < p.Nodes.Count; i++)
+                    Largest[p][i] = Mathf.Max(Largest[p][i], Quaternion.Angle(start[p][i], p.Nodes[i].localRotation));
         }
 
         public void Report(CaseScope c, string when)
         {
-            foreach (var gate in gates)
-                c.Evidence($"{gate.Label} {when}: " + string.Join(", ", gate.Nodes.Select((t, i) => $"{t.name} moved up to {Largest[gate][i]:0.##} deg")));
+            foreach (var p in placed)
+                c.Evidence($"{p.Label} {when}: " + string.Join(", ", p.Nodes.Select((t, i) => $"{t.name} moved up to {Largest[p][i]:0.##} deg")));
         }
     }
 }
