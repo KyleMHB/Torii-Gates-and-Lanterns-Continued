@@ -1,0 +1,35 @@
+# Torii Gates and Lanterns (Timberborn 1.1 port)
+
+An unofficial update of sukunabikona's [Torii Gates and Lanterns](https://steamcommunity.com/sharedfiles/filedetails/?id=3370688565) for Timberborn 1.1. The original was built for Update 7 and crashes on load in 1.x.
+
+This port is in development and has no release yet.
+
+## Features
+
+The port keeps what the original mod adds:
+
+- Seven torii gates (Primitive, Simple, Demo, Treated, Iron and two Huge gates) that meet three new beauty needs.
+- Six lanterns (Indoor, Street, Garden, Modern 1, Modern 2 and Paper) that meet the Lantern need.
+- Lanterns that light up at night and switch off by day.
+- Paper lanterns and paper strips on the Treated gate that sway in the in-game wind, with a setting to turn sway off.
+- Every building is available to both Folktails and Iron Teeth.
+- English, Japanese, Russian and German text.
+
+## Credits
+
+- Original mod, models, textures and design: sukunabikona ([source](https://github.com/minorunara/timberborn-modding)).
+- Russian translation: Ginfuyou.
+- German translation: juf0816.
+- 1.1 port: Kylo.
+
+If the original author resumes updates, use their version.
+
+## License
+
+The original mod has no license of its own, so this port does not claim one yet.
+
+## Links
+
+Support me on Ko-fi. This does not imply endorsement by the original authors.
+
+[![Support me on Ko-fi](https://img.shields.io/badge/Support_me_on_Ko--fi-72a4f2?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/I7L525WMJ6)

@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+*.user
+.vs/
+.idea/
+
+# Machine-specific paths
+*.local.props
+
+# Unity project caches, if a Unity project is added for the asset bundle
+Library/
+Temp/
+Logs/
+UserSettings/
+
+# Raw game logs and harness captures
+*.log
+runs/

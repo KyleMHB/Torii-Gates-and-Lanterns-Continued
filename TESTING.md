@@ -1,0 +1,88 @@
+# Torii Gates and Lanterns Testing
+
+Updated through: spec drafted, no build yet, on 2026-11-23
+
+## Agent read route
+
+- List scenarios with `rg '^## ' TESTING.md`.
+- Pick checks from [Test tiers](#test-tiers).
+- Lanterns: [Building placement test](#building-placement-test), [Night lighting test](#night-lighting-test). Gates: [Building placement test](#building-placement-test), [Need effect test](#need-effect-test). Sway: [Wind sway test](#wind-sway-test). Saves: [Save compatibility test](#save-compatibility-test).
+
+## Test prerequisites
+
+- Timberborn 1.1.2.8 (`Timberborn_Data\StreamingAssets\Version.txt`), Steam install at `D:\SteamLibrary\steamapps\common\Timberborn`.
+- Mod Settings (Workshop 3283831040) 1.1.1.0 or later, enabled.
+- The mod built and deployed to `Documents\Timberborn\Mods`.
+- Other mods disabled. One of the user's mods (DeepFrontier) crashes the game on load.
+- In-game runs are manual for now. The `E:\Coding\Timberborn\HarnessSpike` harness disables every other mod, including this one and Mod Settings, and places a fixed vanilla template. It needs a mod allowlist and a template argument before it can run these scenarios.
+- Evidence: `Player.log` in `%USERPROFILE%\AppData\LocalLow\Mechanistry\Timberborn`.
+
+## Test tiers
+
+| Tier | When | Runs |
+| --- | --- | --- |
+| Quick | Every code or blueprint change | Build succeeds and deploys. Then, in one faction, the scenarios covering the changed buildings. |
+| Visual | Material, light, bundle or sway changes | Night lighting test and wind sway test for the changed buildings, with screenshots |
+| Full | Merging to main, a game or Mod Settings update, a release | Every scenario in Folktails and Iron Teeth, plus a run with Append Vanilla Resources also enabled |
+
+| Area | Covering scenarios |
+| --- | --- |
+| Blueprints, collections, materials | Building placement test |
+| Needs | Need effect test |
+| Lights, bundle, wave and fade | Night lighting test |
+| Sway component, Mod Settings | Wind sway test |
+| Template names | Save compatibility test |
+
+## Building placement test
+
+- Preconditions: a new game on a small map, Folktails or Iron Teeth.
+- Actions: open the Lanterns or Torii Gates tool group, place each building under test, and let beavers finish it.
+- Expected: each building appears in its group at its original tool order, with its name and icon. Its construction model shows, then it finishes. `Player.log` has no exception mentioning a material, template, timbermesh or this mod.
+- Status: Pending.
+
+## Need effect test
+
+- Preconditions: a finished gate or lantern, and a beaver within its radius.
+- Expected: the right need (Lantern, Ordinary, Gorgeous or Great Torii Gate) shows under Aesthetics and rises while the beaver is in range.
+- Status: Pending.
+
+## Night lighting test
+
+- Preconditions: finished lanterns.
+- Actions: run past nightfall and past dawn.
+- Expected: lanterns glow and cast their downward spot light at night (red for the paper lantern), and go dark by day. Once ticket 08 lands, they light in a wave from the map edge and go out unevenly in the first 5 seconds of day.
+- Status: Pending.
+
+## Wind sway test
+
+- Preconditions: a finished paper lantern and Treated gate, each placed at two different rotations.
+- Expected: the hanging parts sway with the wind in each orientation. Turning the Mod Settings toggle off stops it, and turning it on resumes it.
+- Status: Pending.
+
+## Save compatibility test
+
+- Preconditions: a save containing the original mod's buildings.
+- Expected: it loads with no `TemplateMappingException`, the buildings are present, and beavers keep their torii needs.
+- Status: Pending, approval-gated (needs the user's save).
+
+## Not covered
+
+- Mac asset bundle: no Mac to test on.
+- Interaction with mods other than Append Vanilla Resources.
+
+## Result recording
+
+Record each run under a dated heading in this file:
+
+~~~md
+## YYYY-MM-DD - [Test name]
+
+- Version/environment:
+- Configuration differences:
+- Actions:
+- Expected:
+- Observed:
+- Evidence:
+- Status: Passed | Failed | Blocked | Pending | Partially passed
+- Follow-up:
+~~~
