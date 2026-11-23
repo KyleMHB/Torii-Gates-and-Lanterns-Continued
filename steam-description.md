@@ -9,7 +9,7 @@ Torii Gates and Lanterns was built for Update 7 and crashes on load in Timberbor
 
 TimberApi and Append Vanilla Resources are no longer required.
 
-[b]Mod version:[/b] 3.0.0
+[b]Mod version:[/b] 3.1.0
 
 [h1]Features[/h1]
 [list]
