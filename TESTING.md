@@ -47,6 +47,7 @@ In-game cases run through [Timberborn Dev Tests](E:/Coding/Templates/tools/timbe
 - Each torii-gates batch checks the three torii needs (ids, old ids, order, Aesthetics, values) and each small gate's template values and its place in the Decoration group. It then places all five gates, puts each one's full cost into its construction site, and checks that beavers finish them, that the nav mesh crosses each arch, that a beaver gains the Ordinary and the Gorgeous need, and that the log has no load error.
 - Each huge-torii-gates batch checks both Huge gates' template values (cost, sound, tool order, pivot, size, Great need and radius, keys, icon). It places both, puts their full cost into the construction sites, checks that each shows its construction model, that beavers finish them and that the finished models wear the bundle's materials. It then waits for a beaver to gain the Great need and checks each effect area against the footprint plus 25 or 35 on every side. On `_Mini` (32 by 32) both areas cover the whole map, so no cell beyond a radius can be probed there.
 - The `showcase` batch is not a test and is not in RunAll: it captures Workshop media. It loads a copy of a save named `TEST MAP` from `Documents/Timberborn/Saves`, which must hold a straight street of the mod's buildings with the Great gates at one end. It shoots from the small-gate end toward the Great gates, at day, dusk and night, and writes PNG stills and 30 fps JPG frame sequences (sways, the nightfall wave timed to reach the street, a dolly, an orbit and a crane) to `<run>/showcase/`. It hides the GUI, forces the wind and turns sway on, and restores all three afterwards. `showcase-plains` builds its own street on Plains instead.
+- The `localisation` batch is not in RunAll; run it when the text changes. It builds a paper lantern and a Treated gate in a Folktails game, loads enUS, jaJP, ruRU, deDE and zhCN in place, checks that the spot-check keys resolve with no raw key or English fallback, and screenshots both panels to `<run>/localisation/`. It loads the player's language again afterwards. The game caches panel titles and need names, so those stay in the first language in the screenshots.
 - Each wind-sway batch checks the Treated gate's and the paper lantern's sway values. It then places and finishes two of each: Treated gates at Cw0 and Cw90, paper lanterns at Cw0 and Cw270. It waits for a wind of at least 0.4 (the paper lantern treats up to 0.2 as calm), then checks that every node (the gate's three paper strips, the lantern's four hanging lanterns) moves within an hour and that every node on all four buildings turns toward the wind and leans about the same level axis across it. It turns the Mod Settings toggle off and checks that the nodes return to their rest pose and stay still for an hour, turns it back on and checks that they sway again, and restores the player's setting, also when the batch ends early. Finally it checks the log for load errors.
 
 ## Test tiers
@@ -100,9 +101,9 @@ In-game cases run through [Timberborn Dev Tests](E:/Coding/Templates/tools/timbe
 ## Localisation test
 
 - Preconditions: a finished lantern and gate, a beaver with a torii need, the Mod Settings page open. Until tickets 04 and 06 land, use Modern Lantern 1 and a small gate.
-- Actions: switch the game language to English, Japanese, Russian and German in turn.
-- Expected: the lantern and gate names, descriptions and flavour text, the need name and the sway setting read in that language, with real „“ and – characters in German. Russian paper lantern and settings text and German settings text show in English. No raw `minorunara.` key appears.
-- Status: Pending, human.
+- Actions: switch the game language to English, Japanese, Russian, German and Simplified Chinese in turn. The `localisation` batch does this in place and screenshots the paper lantern's and Treated gate's panels to `<run>/localisation/`.
+- Expected: the lantern and gate names, descriptions and flavour text, the need name and the sway setting read in that language, with real „“ and – characters in German. No line falls back to English and no raw `minorunara.` key appears.
+- Status: Passed by the `localisation` Dev Tests batch (see the 2026-11-23 entry).
 
 ## Not covered
 
@@ -247,3 +248,23 @@ Record each run under a dated heading in this file:
 - Evidence: Dev Tests runs `20261123-124823-lantern-tracer-folktails`, `20261123-124854-lanterns-ironteeth`, `20261123-125022-torii-gates-folktails` and `20261123-125052-huge-torii-gates-ironteeth`.
 - Status: Passed
 - Follow-up: the other faction of each batch runs with the Full tier before release.
+
+## 2026-11-23 - Localisation spot check in five languages
+
+- Version/environment: Timberborn 1.1.2.8, Mod Settings 1.1, Timberborn Dev Tests, a new Folktails game on `_Mini`.
+- Configuration differences: the new `localisation` batch, run alone (not in RunAll); only this mod and Mod Settings enabled.
+- Actions: built a paper lantern and a Treated gate, loaded each language in place, read the spot-check keys and screenshotted both panels, then loaded the player's language again.
+- Expected: every key resolves in each language with no raw key and no English fallback, and the panel text renders.
+- Observed: both cases passed with 0 errors. All ten keys resolved in all five languages and none matched English. The Japanese, Chinese, Cyrillic and German text renders in the panels. The panel title and need name stay English after an in-place switch, like vanilla text, because the game caches them; a real language change reloads the game.
+- Evidence: Dev Tests run `20261123-143922-localisation`.
+- Status: Passed
+
+## 2026-11-23 - Huge gate radius edge on a large map
+
+- Version/environment: Timberborn 1.1.2.8, Mod Settings 1.1, Timberborn Dev Tests, a new Folktails game on Plains (256×256).
+- Configuration differences: `huge-torii-gates-folktails --map Plains`; only this mod and Mod Settings enabled.
+- Actions: the standard Huge gate batch, on a map large enough to hold cells beyond either radius.
+- Expected: each gate's effect area is its footprint plus its radius; the edge cell is in the Great effect and the cell beyond it is not.
+- Observed: all five cases passed with 0 errors. Areas (103, 111)..(153, 169) for the Metal gate and (93, 102)..(167, 180) for the Wooden gate. Four cells beyond a radius were checked, all on the Wooden gate; the Metal gate's lie inside the Wooden gate's area.
+- Evidence: Dev Tests run `20261123-144020-huge-torii-gates-folktails`.
+- Status: Passed
