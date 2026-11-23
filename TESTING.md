@@ -1,6 +1,6 @@
 # Torii Gates and Lanterns Testing
 
-Updated through: tickets 04 (lanterns and spot lights) and 06 (Huge torii gates), checked in game in both factions, on 2026-11-23
+Updated through: tickets 04 (lanterns and spot lights), 06 (Huge torii gates) and 08 (nightfall wave and dawn fade), checked in game in both factions, on 2026-11-23
 
 ## Agent read route
 
@@ -30,6 +30,8 @@ In-game cases run through [Timberborn Dev Tests](E:/Coding/Templates/tools/timbe
   python tools/toriilanterns_test.py run lantern-tracer-ironteeth
   python tools/toriilanterns_test.py run lanterns-folktails
   python tools/toriilanterns_test.py run lanterns-ironteeth
+  python tools/toriilanterns_test.py run lanterns-loaded-at-night-folktails
+  python tools/toriilanterns_test.py run lanterns-loaded-at-night-ironteeth
   python tools/toriilanterns_test.py run torii-gates-folktails
   python tools/toriilanterns_test.py run torii-gates-ironteeth
   python tools/toriilanterns_test.py run huge-torii-gates-folktails
@@ -40,7 +42,8 @@ In-game cases run through [Timberborn Dev Tests](E:/Coding/Templates/tools/timbe
   ~~~
 
 - Each tracer batch places Modern Lantern 1, puts the one treated plank it needs into its construction site and checks: the template and its values, the Lanterns tool group, beavers finishing it, the light on at night and off after dawn, a beaver gaining the Lantern need, and no material, template, timbermesh, localisation or mod error in the run's log.
-- Each lanterns batch checks all six lanterns' template values and the paper lantern's pivot and air blocks. It then places all six, puts each one's full cost into its construction site, and checks that beavers finish them. It reads each lantern's light against the original's type (Spot), colour (red for the paper lantern), intensity, range, angle, position and direction, checks that every lantern glows with its light on at night and is dark with its light off by day, waits for a beaver to gain the Lantern need, checks that the district centre's materials keep the game's `Shader Graphs/EnvironmentURP` rather than the bundle's copy, and checks the log for load errors.
+- Each lanterns batch checks all six lanterns' template values and the paper lantern's pivot and air blocks. It then places all six, puts each one's full cost into its construction site, and checks that beavers finish them. It reads each lantern's light against the original's type (Spot), colour (red for the paper lantern), intensity, range, angle, position and direction, checks that every lantern glows with its light on at night and is dark with its light off by day, waits for a beaver to gain the Lantern need, then watches the nightfall wave frame by frame at speed 1: each lantern starts to light at its place in the wave, farthest from the map's high corner last, and its spot light's intensity fades in; at dawn each starts to go out within 5 s, unevenly, and fades over about a second; a dawn that catches a lantern part-way through its fade-in fades it from the strength reached; a lantern finished at night (its build time completed with `FinishNow`) is lit at once. It saves the game at night for the loaded-at-night batch, checks that the district centre's materials keep the game's `Shader Graphs/EnvironmentURP` rather than the bundle's copy, and checks the log for load errors.
+- Each loaded-at-night batch loads the night save from the newest lanterns run of its faction and checks that every lantern is lit at full intensity on load, with no load error. Run the lanterns batch of that faction first. These two batches are not in RunAll.
 - Each torii-gates batch checks the three torii needs (ids, old ids, order, Aesthetics, values) and each small gate's template values and the Torii Gates group. It then places all five gates, puts each one's full cost into its construction site, and checks that beavers finish them, that the nav mesh crosses each arch, that a beaver gains the Ordinary and the Gorgeous need, and that the log has no load error.
 - Each huge-torii-gates batch checks both Huge gates' template values (cost, sound, tool order, pivot, size, Great need and radius, keys, icon). It places both, puts their full cost into the construction sites, checks that each shows its construction model, that beavers finish them and that the finished models wear the bundle's materials. It then waits for a beaver to gain the Great need and checks each effect area against the footprint plus 25 or 35 on every side. On `_Mini` (32 by 32) both areas cover the whole map, so no cell beyond a radius can be probed there.
 - Each wind-sway batch checks the Treated gate's sway values. It then places and finishes two Treated gates, one turned a quarter from the other. It waits for a wind of at least 0.3, then checks that all three paper strips on each gate move within an hour and that every strip on both gates turns toward the wind and leans about the same level axis across it. It turns the Mod Settings toggle off and checks that the strips return to their rest pose and stay still for an hour, turns it back on and checks that they sway again, and restores the player's setting, also when the batch ends early. Finally it checks the log for load errors. The paper lantern joins this batch once it exists (ticket 04).
@@ -78,8 +81,8 @@ In-game cases run through [Timberborn Dev Tests](E:/Coding/Templates/tools/timbe
 
 - Preconditions: finished lanterns.
 - Actions: run past nightfall and past dawn.
-- Expected: lanterns glow and cast their downward spot light at night (red for the paper lantern), and go dark by day. Once ticket 08 lands, they light in a wave from the map edge and go out unevenly in the first 5 seconds of day.
-- Status: Pending.
+- Expected: lanterns glow and cast their downward spot light at night (red for the paper lantern), and go dark by day. They light in a wave from the map edge, each fading in over about a second, and go out unevenly in the first 5 seconds of day.
+- Status: Partially passed by Dev Tests in both factions (see the ticket 08 entry); the by-eye look is pending.
 
 ## Wind sway test
 
@@ -198,3 +201,14 @@ Record each run under a dated heading in this file:
 - Evidence: Dev Tests runs `20261123-113045-lanterns-folktails` and `20261123-113117-lanterns-ironteeth`. The first run (`20261123-112337`) crashed on load: the bundle file `ToriiLanterns_win` didn't match its lowercase `AssetBundle.name`, so the game loaded it twice. The bundles now deploy as `toriilanterns_win` and `_mac`.
 - Status: Partially passed (by-eye check pending)
 - Follow-up: a human looks at night in both factions: the paper materials glow, each light lights the ground below its lantern, and the paper lantern's light reads red. Paper lantern sway is ticket 07; the nightfall wave is ticket 08.
+
+## 2026-11-23 - Ticket 08 nightfall wave and dawn fade
+
+- Version/environment: Timberborn 1.1.2.8, Mod Settings 1.1, Timberborn Dev Tests, new games on `_Mini` (32 by 32), and loads of the night saves those games wrote.
+- Configuration differences: batches `lanterns-folktails`, `lanterns-ironteeth`, `lanterns-loaded-at-night-folktails`, `lanterns-loaded-at-night-ironteeth`, `lantern-tracer-folktails` and `lantern-tracer-ironteeth`; only this mod and Mod Settings enabled. The wave cases run at speed 1.
+- Actions: swapped `NightTimeLightControllerSpec` for `ToriiNightfallWaveSpec` on the six lanterns, then moved the clock to nightfall and dawn and sampled each spot light every frame. Moved dawn in while the wave was running. Finished a seventh lantern at night. Saved at night and loaded the save.
+- Expected: each lantern starts to light at its place in the wave and fades in; each starts to go out within 5 s of dawn, unevenly, and fades over 1 s; a lantern caught mid fade-in by dawn fades from the strength reached; a lantern finished or loaded at night is lit at once at full intensity.
+- Observed: all 11 lanterns cases passed in both factions, the two loaded-at-night cases passed in both, and the tracer batches passed, all with 0 errors and 0 exceptions. Onsets ran from 13.1 s (paper lantern, at y 20) to 15.1 s (indoor and garden lanterns, at y 17), each within 0.25 s of its delay. Dawn fade-outs started between 0.9 and 4.6 s (Folktails) and 1.5 and 4.2 s (Iron Teeth) and each lasted 1 s. Dawn caught the paper lantern at 0.217 of full; it held 0.217, then faded, while the five lanterns still waiting stayed dark. The late Indoor Lantern was at intensity 0.2 (full) on the frame it finished. After loading, all seven lanterns were lit at full intensity.
+- Evidence: Dev Tests runs `20261123-114218-lanterns-folktails`, `20261123-114352-lanterns-ironteeth`, `20261123-114520-lanterns-loaded-at-night-folktails`, `20261123-114538-lanterns-loaded-at-night-ironteeth`, `20261123-114557-lantern-tracer-folktails` and `20261123-114628-lantern-tracer-ironteeth`. The red run `20261123-114052-lanterns-folktails`, before the blueprint change, had every lantern light at once at nightfall and go out at once at dawn.
+- Status: Partially passed (by-eye check pending)
+- Follow-up: a human watches a row of lanterns light in a visible wave at nightfall and go out unevenly at dawn. The late lantern's build time was completed with `FinishNow`, not by beavers; the game's own tick finished it.
