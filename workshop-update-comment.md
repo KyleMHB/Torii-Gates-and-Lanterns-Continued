@@ -1,0 +1,1 @@
+Update 3.1.0: if you use Moddable Tool Groups, the lanterns and torii gates now get their own Lanterns and Torii Gates sub-groups inside Decoration, with the original mod's icons. It's optional. Without it, the buildings stay in Decoration as before. Full notes: https://github.com/KyleMHB/Torii-Gates-and-Lanterns-Continued/blob/main/CHANGELOG.md
