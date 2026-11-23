@@ -14,6 +14,7 @@ public class ToriiLanternsHarness : HarnessSettings
     {
         yield return new LanternTracerBatch("Folktails");
         yield return new LanternTracerBatch("IronTeeth");
+        yield return new NightfallWaveBatch();
     }
 
     public override IEnumerable<string> RunAll
@@ -22,6 +23,7 @@ public class ToriiLanternsHarness : HarnessSettings
         {
             yield return LanternTracerBatch.IdFor("Folktails");
             yield return LanternTracerBatch.IdFor("IronTeeth");
+            yield return NightfallWaveBatch.BatchId;
         }
     }
 }
