@@ -20,5 +20,5 @@ Translations (ticket 09): the port filled the ruRU and deDE gaps itself and adde
 
 ## Comments
 
-- 2026-11-23: The Full tier passed every RunAll batch and both loaded-at-night batches, once with only this mod and Mod Settings and once with Append Vanilla Resources also enabled. The CHANGELOG now has a 3.0.0 section written for players; the README and Workshop page list Simplified Chinese. The user will upload the promo video to YouTube and send the link for the gallery.
+- 2026-11-23: The Full tier passed every RunAll batch and both loaded-at-night batches, once with only this mod and Mod Settings and once with Append Vanilla Resources also enabled. Runs and the three AVR reruns are in `TESTING.md` under "Full tier, with and without Append Vanilla Resources". The CHANGELOG now has a 3.0.0 section written for players; the README and Workshop page list Simplified Chinese. The user will upload the promo video to YouTube and send the link for the gallery.
 - 2026-11-23: Promo video uploaded: https://youtu.be/J0-E2Y7MBtM. Steam adds gallery videos only on the published item's page, so it goes in after the upload.

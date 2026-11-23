@@ -1,6 +1,6 @@
 # Torii Gates and Lanterns Testing
 
-Updated through: tickets 04 (lanterns and spot lights), 06 (Huge torii gates), 07 (paper lantern sway) and 08 (nightfall wave and dawn fade), checked in game in both factions, on 2026-11-23
+Updated through: the Full tier in both factions, with and without Append Vanilla Resources, on 2026-11-23
 
 ## Agent read route
 
@@ -268,3 +268,14 @@ Record each run under a dated heading in this file:
 - Observed: all five cases passed with 0 errors. Areas (103, 111)..(153, 169) for the Metal gate and (93, 102)..(167, 180) for the Wooden gate. Four cells beyond a radius were checked, all on the Wooden gate; the Metal gate's lie inside the Wooden gate's area.
 - Evidence: Dev Tests run `20261123-144020-huge-torii-gates-folktails`.
 - Status: Passed
+
+## 2026-11-23 - Full tier, with and without Append Vanilla Resources
+
+- Version/environment: Timberborn 1.1.2.8, Mod Settings 1.1, Append Vanilla Resources 1.0.8.60 (Workshop 3302215152), Timberborn Dev Tests, new games on `_Mini`.
+- Configuration differences: two passes. The first ran with only this mod and Mod Settings. The second also ran with Append Vanilla Resources, which the harness enables only as a required mod, so `AppendVanillaMaterials` was added to `RequiredMods` in the deployed manifest for that pass and removed afterwards by a rebuild. Each AVR run's `Player.log` lists it as loaded.
+- Actions: each pass ran the 11 RunAll batches plus both loaded-at-night batches, each right after its faction's lanterns batch, so 13 batches per pass.
+- Expected: every case passes in both factions in both passes, with no load error and no material clash.
+- Observed: all 26 runs passed, with 0 errors and 0 exceptions, and no "already loaded" material error with Append Vanilla Resources present. The first pass and the first 10 AVR runs were built from `c7cf0e6`. The last three AVR runs were built from `14126c4`, which changes only localisation text and adds the localisation batch.
+- Evidence: without AVR, Dev Tests runs `20261123-142313` to `20261123-143030` (13 runs). With AVR, `20261123-143116` to `20261123-143659` (10 runs), then `20261123-144633-huge-torii-gates-ironteeth`, `20261123-144706-wind-sway-folktails` and `20261123-144739-wind-sway-ironteeth`. The first AVR attempts at those three (`20261123-143729`, `-143801` and `-143836`) don't count: another session's build redeployed the shared mod folder, so AVR was off and they ran on that build.
+- Status: Passed
+- Follow-up: none.
