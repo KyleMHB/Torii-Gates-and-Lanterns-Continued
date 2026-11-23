@@ -1,0 +1,9 @@
+<Project>
+  <!-- Game and dependency paths shared by the production and DevTests projects. Machine-specific values (TimberbornPath,
+       ModSettingsPath, OriginalModPath) go in the untracked Timberborn.local.props beside this file. -->
+  <Import Project="$(MSBuildThisFileDirectory)Timberborn.local.props" Condition="Exists('$(MSBuildThisFileDirectory)Timberborn.local.props')" />
+  <PropertyGroup>
+    <TimberbornPath Condition="'$(TimberbornPath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Timberborn</TimberbornPath>
+    <ModSettingsPath Condition="'$(ModSettingsPath)' == ''">$(TimberbornPath)\..\..\workshop\content\1062090\3283831040\version-1.1</ModSettingsPath>
+  </PropertyGroup>
+</Project>

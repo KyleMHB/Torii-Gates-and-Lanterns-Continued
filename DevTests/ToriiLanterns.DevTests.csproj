@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Developer-only test cases for Timberborn Dev Tests. Not part of the production build or the deployed mod:
        tbtest.py installs this DLL into its own dev folder for each run. Build the production project first. -->
+  <!-- The game and Mod Settings paths the production project uses, from the untracked Timberborn.local.props. -->
+  <Import Project="..\ModPaths.props" />
   <Import Project="DevTests.local.props" Condition="Exists('DevTests.local.props')" />
   <PropertyGroup>
     <AssemblyName>ToriiLanterns.DevTests</AssemblyName>
@@ -11,9 +13,6 @@
   </PropertyGroup>
   <Import Project="$(TIMBERBORN_DEV_TESTS_ROOT)\TimberbornDevTests.props" />
   <!-- The sway case turns the mod's Mod Settings toggle off and on. -->
-  <PropertyGroup>
-    <ModSettingsPath Condition="'$(ModSettingsPath)' == ''">$(TimberbornPath)\..\..\workshop\content\1062090\3283831040\version-1.1</ModSettingsPath>
-  </PropertyGroup>
   <ItemGroup>
     <Reference Include="$(ModSettingsPath)\Scripts\ModSettings.Core.dll" Private="false" />
   </ItemGroup>

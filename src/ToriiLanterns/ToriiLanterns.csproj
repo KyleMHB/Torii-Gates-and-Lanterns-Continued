@@ -2,8 +2,9 @@
   <PropertyGroup>
     <RepoRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\'))</RepoRoot>
   </PropertyGroup>
-  <!-- Machine-specific paths (TimberbornPath, ModSettingsPath, OriginalModPath) go in the untracked Timberborn.local.props. -->
-  <Import Project="$(RepoRoot)Timberborn.local.props" Condition="Exists('$(RepoRoot)Timberborn.local.props')" />
+  <!-- Machine-specific paths (TimberbornPath, ModSettingsPath, OriginalModPath) go in the untracked Timberborn.local.props,
+       which ModPaths.props imports. -->
+  <Import Project="$(RepoRoot)ModPaths.props" />
 
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
@@ -16,9 +17,7 @@
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <DebugType>none</DebugType>
-    <TimberbornPath Condition="'$(TimberbornPath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Timberborn</TimberbornPath>
     <TimberbornManaged Condition="'$(TimberbornManaged)' == ''">$(TimberbornPath)\Timberborn_Data\Managed</TimberbornManaged>
-    <ModSettingsPath Condition="'$(ModSettingsPath)' == ''">$(TimberbornPath)\..\..\workshop\content\1062090\3283831040\version-1.1</ModSettingsPath>
     <!-- Read-only clone of the original mod. Its meshes, icons and English text are copied into the deploy folder only,
          never into this repository, until the author's permission is recorded (ticket 01). -->
     <OriginalModPath Condition="'$(OriginalModPath)' == ''">E:\Coding\Timberborn\_research\timberborn-modding\Assets\Mods\Lantern</OriginalModPath>
