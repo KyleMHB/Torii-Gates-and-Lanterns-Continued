@@ -195,27 +195,31 @@
     },
     "#Unfinished": {
       "Children": {
-        "ConstructionBase1x1#nested": {
-          "BlueprintPath": "ConstructionBases/ConstructionBase1x1/ConstructionBase1x1.blueprint"
-        },
-        "ConstructionBase1x1(1)#nested": {
-          "BlueprintPath": "ConstructionBases/ConstructionBase1x1/ConstructionBase1x1.blueprint",
-          "Modification": {
-            "TransformSpec": {
-              "Position": {
-                "X": 0.0,
-                "Y": 0.0,
-                "Z": 2.0
-              },
-              "Rotation": {
-                "X": 0.0,
-                "Y": 0.0,
-                "Z": 0.0
-              },
-              "Scale": {
-                "X": 1.0,
-                "Y": 1.0,
-                "Z": 1.0
+        "ConstructionBase": {
+          "Children": {
+            "ConstructionBase1x1#nested": {
+              "BlueprintPath": "ConstructionBases/ConstructionBase1x1/ConstructionBase1x1.blueprint"
+            },
+            "ConstructionBase1x1(1)#nested": {
+              "BlueprintPath": "ConstructionBases/ConstructionBase1x1/ConstructionBase1x1.blueprint",
+              "Modification": {
+                "TransformSpec": {
+                  "Position": {
+                    "X": 0.0,
+                    "Y": 0.0,
+                    "Z": 2.0
+                  },
+                  "Rotation": {
+                    "X": 0.0,
+                    "Y": 0.0,
+                    "Z": 0.0
+                  },
+                  "Scale": {
+                    "X": 1.0,
+                    "Y": 1.0,
+                    "Z": 1.0
+                  }
+                }
               }
             }
           }
