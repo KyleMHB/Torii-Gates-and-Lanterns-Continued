@@ -25,4 +25,9 @@ public static class NightfallWaveTiming
     }
 
     public static float DawnDelay() => Random.Range(0f, DawnWindowSeconds);
+
+    // Strength part-way through a fade-out that began at startStrength; progress runs from 0 to 1. Starting from the
+    // strength reached, not from full, keeps a lantern caught mid fade-in by dawn from jumping to full brightness.
+    public static float FadeOutStrength(float startStrength, float progress) =>
+        Mathf.Lerp(startStrength, 0f, Mathf.Clamp01(progress));
 }

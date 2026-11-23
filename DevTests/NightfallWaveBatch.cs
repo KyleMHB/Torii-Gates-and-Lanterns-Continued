@@ -18,6 +18,7 @@ public class NightfallWaveBatch : Batch
     public override IReadOnlyList<PlannedCase> Plan { get; } = new[]
     {
         new PlannedCase("wave.delay-from-map-size", Levels.Mechanical),
+        new PlannedCase("wave.fade-out-from-current", Levels.Mechanical),
     };
 
     public override IEnumerable<Wait> Segment(int index, BatchContext ctx)
@@ -36,7 +37,22 @@ public class NightfallWaveBatch : Batch
         c.Observe("this map's first delay", first).Observe("this map's last delay", last);
         c.Step(first < 1f && Mathf.Abs(last - 30f) < Tolerance, "on this game's map the wave runs from the far corner to (0, 0) in 30 s");
         c.Conclude();
+
+        // Dawn can arrive part-way through a fade-in; the fade-out then starts from the strength the lantern had reached.
+        c = ctx.Begin("wave.fade-out-from-current");
+        CheckFadeOut(c, 1f, 0.25f, 0.75f, "a fully lit lantern is at three quarters a quarter of the way through its fade-out");
+        CheckFadeOut(c, 0.4f, 0f, 0.4f, "a lantern caught at 0.4 by dawn starts its fade-out at 0.4, not at full");
+        CheckFadeOut(c, 0.4f, 0.5f, 0.2f, "half way through, that lantern is at 0.2");
+        CheckFadeOut(c, 0.4f, 1f, 0f, "at the end of the fade-out it is dark");
+        c.Conclude();
         yield break;
+    }
+
+    private static void CheckFadeOut(CaseScope c, float start, float progress, float expected, string step)
+    {
+        float strength = NightfallWaveTiming.FadeOutStrength(start, progress);
+        c.Observe($"fade-out from {CaseScope.Format(start)} at {CaseScope.Format(progress)}", strength);
+        c.Step(Mathf.Abs(strength - expected) < 0.001f, $"{step} (observed {strength:0.###})");
     }
 
     private static void Check(CaseScope c, Vector2Int mapSize, Vector2Int tile, float expected, string step)
