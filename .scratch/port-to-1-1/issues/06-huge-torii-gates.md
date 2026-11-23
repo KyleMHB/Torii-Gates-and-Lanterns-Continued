@@ -4,10 +4,16 @@
 
 **Blocked by:** 03, 05.
 
-**Status:** ready-for-agent (final in-game check is a human step)
+**Status:** ready-for-human (built and checked by Dev Tests; the by-eye look at the models remains)
 
-- [ ] Two blueprints transcribed from the inventory appendix: every block's matter below and occupations, pivot (0.5, 2.5, 0), all colliders, costs (MetalBlock 100 or TreatedPlank 200, plus BotChassis 1, BotHead 1 and BotLimb 4), tool order 506/507, the TributeToIngenuity sound, loc keys and icons.
-- [ ] `#Unfinished` uses the original construction models. The finished models use the bundle's FactionLogoTorii and HugeToriiMetal plus the vanilla cross-faction materials already in `Common`.
-- [ ] Both templates are listed for both factions. enUS loc entries are added.
+- [x] Two blueprints transcribed from the inventory appendix: every block's matter below and occupations, pivot (0.5, 2.5, 0), all colliders, costs (MetalBlock 100 or TreatedPlank 200, plus BotChassis 1, BotHead 1 and BotLimb 4), tool order 506/507, the TributeToIngenuity sound, loc keys and icons.
+- [x] `#Unfinished` uses the original construction models. The finished models use the bundle's FactionLogoTorii and HugeToriiMetal plus the vanilla cross-faction materials already in `Common`.
+- [x] Both templates are listed for both factions. enUS loc entries are added.
 - [ ] Human, in game, both factions: both gates place, construct visibly and finish. The Great need rises within the right radius. There is no exception in `Player.log`.
-- [ ] Record results in `TESTING.md`.
+- [x] Record results in `TESTING.md`.
+
+## Comments
+
+- 2026-11-23: Built on its own branch from `port-to-1-1`. `HugeToriiGate.IronTeeth` and `HugeToriiGate.Folktails` keep the original template names, so old saves map to them. The blocks, pivot and colliders were generated from the original prefabs (`_useNewOccupation` set on every block, -1 written as `All`) and match the inventory's appendix: 57 listed blocks on the Folktails gate and 24 on the Iron Teeth gate. `#Unfinished` has one child, `Model`, holding the construction mesh and its colliders. `ConstructionSiteProgressVisualizer` needs one stage more than there are thresholds, so with no thresholds it takes exactly one child, and shows it for the whole build. The original had no construction base under these gates. The four meshes and two icons deploy from the research clone through `OriginalAsset`. The enUS text needed no change, since `extract_loc.py` already carries the six `HugeToriiGateFT`/`IT` keys into the deployed CSV.
+- 2026-11-23: Dev Tests batches `huge-torii-gates-folktails` and `huge-torii-gates-ironteeth` passed all five cases, with 0 errors and 0 exceptions. They check the template values, then show the construction model while each gate is unbuilt (95 vertices on Iron Teeth, 226 on Folktails), have beavers finish both gates and confirm the finished models wear the bundle's HugeToriiMetal and FactionLogoTorii. A beaver reached the Great need at about 1, and each gate's effect area is its footprint plus 35 or 25 on every side. The first run crashed on the mixed-case bundle names; ticket 04's fix (`3794559`, deploy under Unity's lowercase names) was cherry-picked to run.
+- 2026-11-23: Still pending, human: in each faction, look at both construction models and the finished gates' materials, and see that beavers ignore the gate beyond its radius. `_Mini` is 32 by 32, smaller than either effect area (51 by 59 and 75 by 79), so no cell beyond the radius, nor at its edge, lies on that map. The batch checks the area's extents only, and needs a larger map to probe the edge.

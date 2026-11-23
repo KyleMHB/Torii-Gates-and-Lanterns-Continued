@@ -6,6 +6,7 @@
 
 ### Internal
 
+- Added the two Huge torii gates, wooden and metal, with their own construction models. They raise the Great torii need within 35 and 25 tiles, and both factions can build them. Added in-game cases for both factions.
 - Added a headless Unity build for the asset bundle: the four custom materials and the six lantern spot lights, for Windows and Mac. The production build deploys the bundles when they have been built.
 - Added the Japanese, Russian and German text beside the English. The build converts it from the original's files. Fixed German quotes and dashes written as escape codes, a missing quote in the Garden Lantern's English flavour text and a Russian row split by a stray comma, and dropped unused keys. Missing Russian and German lines show in English.
 - Added wind sway to the Treated torii gate's paper strips. The sway follows the building's rotation, and a Mod Settings toggle turns it off from the main menu or during a game. Added an in-game case.
