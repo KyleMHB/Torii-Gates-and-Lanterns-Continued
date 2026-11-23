@@ -18,7 +18,7 @@ TimberApi and Append Vanilla Resources are no longer required.
 [*]Lanterns meet the vanilla Lantern need and switch on at night and off by day.
 [*]At nightfall the lanterns light in a wave across the map, each fading in over a second. At dawn they go out one by one.
 [*]The Paper Lantern's hanging lanterns and the Treated Torii Gate's paper strips sway with the in-game wind, following the building's rotation.
-[*]English, Japanese, Russian and German text.
+[*]English, Japanese, Russian, German and Simplified Chinese text.
 [/list]
 
 [h2]Torii gates[/h2]
@@ -76,7 +76,7 @@ This update keeps the original's models, icons, text, building names and balance
 [*]The wave uses your map's real size instead of assuming a 256-tile map.
 [*]Sway follows the building's rotation. The original swayed rotated buildings along the wrong axis.
 [*]1.1 has no tool sub-groups, so the lanterns and gates sit directly in Decoration instead of in their own sub-groups.
-[*]Fixed German quotation marks that showed as escape codes, a broken Garden Lantern flavour line and a split Russian line. Missing Russian and German lines show in English.
+[*]Fixed German quotation marks that showed as escape codes, a broken Garden Lantern flavour line and a split Russian line, and filled in the missing Russian and German lines.
 [/list]
 
 [h1]Credits[/h1]

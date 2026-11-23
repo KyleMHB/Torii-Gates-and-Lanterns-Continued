@@ -2,22 +2,33 @@
 
 <!-- Agent read route: read only the newest relevant release; locate older versions by searching `^## ` headings. -->
 
-## 2026-11-23
+## 3.0.0 (2026-11-23)
+
+The first release of the continuation, for Timberborn 1.1.
+
+### Added
+
+- Rebuilt all 13 buildings from sukunabikona's Torii Gates and Lanterns for Timberborn 1.1: seven torii gates and six lanterns, with the original models, icons, costs and need values. Folktails and Iron Teeth can both build every one.
+- Added the Ordinary, Gorgeous and Great Torii Gate needs under Aesthetics.
+- Restored the lanterns' downward spot lights at night, red for the Paper Lantern. At nightfall the lanterns light in a wave across the map, each fading in over a second, and at dawn they go out one by one.
+- Restored wind sway on the Treated Torii Gate's paper strips and the Paper Lantern's hanging lanterns. A Mod Settings toggle turns it off from the main menu or during a game.
+- Added Simplified Chinese text.
+
+### Changed
+
+- Moved the gates and lanterns into the vanilla Decoration group, after the vanilla decorations, because 1.1 has no tool sub-groups.
+- Made the sway follow the building's rotation. The original swayed rotated buildings along the wrong axis.
+- Made the nightfall wave use the map's real size instead of assuming a 256-tile map.
+- Dropped the TimberApi and Append Vanilla Resources requirements. Mod Settings is still required.
+
+### Fixed
+
+- Fixed German quotation marks that showed as escape codes, a broken Garden Lantern flavour line and a Russian line split by a stray comma.
+- Filled in the missing Russian and German lines, corrected Russian spelling and switched the German text to the game's own terms.
 
 ### Internal
 
-- Moved all 13 buildings into the vanilla Decoration group, after the vanilla decorations, and removed the Lanterns and Torii Gates groups from the bottom bar.
-- Licensed the port under GPLv3, the original mod's license, and drafted the Workshop page.
-- Added the Workshop thumbnail, gallery images and GIFs, captured in game by a new showcase batch.
-- Fixed the paper lantern lighting about half a second early in the nightfall wave when the game reached nightfall at high speed.
-- Lanterns now light in a wave at nightfall, starting from the far corner of the map, and each fades in over a second. At dawn they go out one by one within the first five seconds. A lantern finished or loaded at night lights straight away. Added in-game cases for both factions.
-- Added wind sway to the paper lantern's four hanging lanterns, with the original's gentler values. Its light stays still. The in-game cases now check both swaying buildings at two rotations.
-- Added the two Huge torii gates, wooden and metal, with their own construction models. They raise the Great torii need within 35 and 25 tiles, and both factions can build them. Added in-game cases for both factions.
-- Added the Indoor, Street, Garden, Modern 2 and Paper lanterns for both factions. All six lanterns now cast their original downward spot light at night, red for the paper lantern. Added in-game cases for both factions.
-- Fixed a crash on load: the asset bundles now keep Unity's lowercase file names, so the game no longer loads them twice.
-- Added a headless Unity build for the asset bundle: the four custom materials and the six lantern spot lights, for Windows and Mac. The production build deploys the bundles when they have been built.
-- Added the Japanese, Russian and German text beside the English. The build converts it from the original's files. Fixed German quotes and dashes written as escape codes, a missing quote in the Garden Lantern's English flavour text and a Russian row split by a stray comma, and dropped unused keys. Missing Russian and German lines show in English.
-- Added wind sway to the Treated torii gate's paper strips. The sway follows the building's rotation, and a Mod Settings toggle turns it off from the main menu or during a game. Added an in-game case.
-- Added the Primitive, Simple, Demo, Treated and Iron torii gates in a new Torii Gates tool group, and the Ordinary, Gorgeous and Great torii needs, with in-game cases for both factions.
-- Added the build, manifest and the first building, Modern Lantern 1, in a new Lanterns tool group, with in-game cases for both factions.
 - Added the 1.1 port spec, its tickets, research notes and testing guide.
+- Added a headless Unity build for the asset bundle: four custom materials and six lantern spot lights, for Windows and Mac.
+- Added in-game Dev Tests batches for both factions, and a showcase batch that captures Workshop media.
+- Licensed the port under GPLv3, the original mod's license, and published its source.

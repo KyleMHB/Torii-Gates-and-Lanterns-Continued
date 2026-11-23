@@ -2,8 +2,6 @@
 
 A continuation of sukunabikona's [Torii Gates and Lanterns](https://steamcommunity.com/sharedfiles/filedetails/?id=3370688565) for Timberborn 1.1. The original was built for Update 7 and crashes on load in 1.x.
 
-This port is in development and has no release yet.
-
 ## Features
 
 The port keeps what the original mod adds:
@@ -13,7 +11,7 @@ The port keeps what the original mod adds:
 - Lanterns that light up at night and switch off by day.
 - Paper lanterns and paper strips on the Treated gate that sway in the in-game wind, with a setting to turn sway off.
 - Every building is available to both Folktails and Iron Teeth.
-- English, Japanese, Russian and German text.
+- English, Japanese, Russian, German and Simplified Chinese text.
 
 ## Credits
 
