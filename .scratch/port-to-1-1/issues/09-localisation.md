@@ -4,13 +4,17 @@
 
 **Blocked by:** 06, 07 (all keys exist by then).
 
-**Status:** ready-for-agent
+**Status:** ready-for-human (only the in-game spot check is left)
 
-- [ ] jaJP, ruRU and deDE are ported to the 1.1 localisation format as UTF-8 CSV with the original keys, and enUS is completed.
-- [ ] Fix the defects in the inventory:
+- [x] jaJP, ruRU and deDE are ported to the 1.1 localisation format as UTF-8 CSV with the original keys, and enUS is completed.
+- [x] Fix the defects in the inventory:
   - German: the 15 literal `„`-style escapes become real characters.
   - English `GardenLantern.Flavor`: the CSV quoting is fixed.
   - Russian `IronToriiGate.Description`: the row that splits into four fields is fixed.
-- [ ] Drop the unused keys (ForwardFacingBench, and the tool-group descriptions that no spec references).
-- [ ] List the keys still missing from ruRU (PaperLantern ×3, settings ×3) and deDE (settings ×3), with the translators to ask, in ticket 11's release notes.
+- [x] Drop the unused keys (ForwardFacingBench, and the tool-group descriptions that no spec references).
+- [x] List the keys still missing from ruRU (PaperLantern ×3, settings ×3) and deDE (settings ×3), with the translators to ask, in ticket 11's release notes.
 - [ ] Human, in game: switch to each language and spot-check one lantern, one gate, a need and the setting.
+
+## Comments
+
+- 2026-11-23: The user approved starting this ticket early, ahead of 06 and 07, because every key is already known from the original's files. `tools/extract_loc.py` converts all four of the original's files at build time into `Localizations/{enUS,jaJP,deDE,ruRU}_ToriiLanterns.csv` in the deploy folder, so no original or translated text is committed. It emits every key, including those for buildings not built yet, and makes each defect fix a transform: the missing opening quote, the `„`-style escapes, Text column only (dropping translator comments and the ruRU four-field row's comment), trimmed text and the dropped keys. Missing translations are left out: the 1.1 loader (`LocalizationLoader.GetLocalization`) uses the enUS text for a mod key missing from another language and logs a warning, so players see English, not the key. The spot check can partly run now with Modern Lantern 1, a small gate, a need and the sway setting.

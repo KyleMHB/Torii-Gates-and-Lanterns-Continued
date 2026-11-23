@@ -11,3 +11,19 @@
 - [ ] Prepare a preview image, following the Templates workshop-page guide.
 - [ ] Upload with the `steam-workshop-utils` skill or the in-game uploader. Do not list the original as a required item. Keep `workshop_data.json`.
 - [ ] Post in the original's comments that the update exists, if the author's permission allows it.
+
+## Release notes
+
+Missing translations (ticket 09). These show the English text in game until a translator supplies them; ask before release.
+
+- ruRU, ask Ginfuyou:
+  - `minorunara.Lantern.PaperLantern.DisplayName`
+  - `minorunara.Lantern.PaperLantern.Description`
+  - `minorunara.Lantern.PaperLantern.Flavor`
+  - `minorunara.ToriiGatesLantern.SettingsHeader`
+  - `minorunara.ToriiGatesLantern.SettingsDiscription`
+  - `minorunara.ToriiGatesLantern.SettingsTooltip`
+- deDE, ask juf0816:
+  - `minorunara.ToriiGatesLantern.SettingsHeader`
+  - `minorunara.ToriiGatesLantern.SettingsDiscription`
+  - `minorunara.ToriiGatesLantern.SettingsTooltip`
