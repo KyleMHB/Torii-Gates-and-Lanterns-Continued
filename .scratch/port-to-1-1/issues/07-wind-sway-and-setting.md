@@ -4,14 +4,14 @@
 
 **Blocked by:** 04, 05.
 
-**Status:** ready-for-agent (final in-game check is a human step)
+**Status:** ready-for-human (only the by-eye check is left)
 
 **Progress:** the sway component, its spec, the setting and both buildings' sway are built and pass the Dev Tests batches `wind-sway-folktails` and `wind-sway-ironteeth`. Only the by-eye check remains.
 
 - [x] A sway component (a `BaseComponent` with per-frame update, modelled on vanilla `WindRotationAnimator`) is decorated onto a mod spec. The spec carries the original's per-building values for speed, amplitude, max amplitude, max tilt, threshold, node prefix and parent (in the inventory). It is added to the PaperLantern and TreatedToriiGate blueprints. The spec type name is unique to this mod.
 - [x] Sway runs only on finished buildings and reads `WindService` direction and strength. It rotates nodes in local space, so a rotated building sways correctly. This fixes the original's world-rotation bug.
 - [x] A Mod Settings owner keeps the original setting id, default, header and tooltip loc keys, with `ModId` equal to the manifest Id. It compiles against Mod Settings `version-1.1`.
-- [x] Human, in game: both buildings sway at different rotations. Turning the setting off stops sway, and turning it back on resumes it. There is no exception in `Player.log`.
+- [x] Human, in game: both buildings sway at different rotations. Turning the setting off stops sway, and turning it back on resumes it. There is no exception in `Player.log`. (Covered by the Dev Tests wind-sway runs, which check both buildings at two rotations, the setting off and on, and the log; the by-eye look is under Remaining.)
 - [x] Record results in `TESTING.md`.
 
 Remaining:

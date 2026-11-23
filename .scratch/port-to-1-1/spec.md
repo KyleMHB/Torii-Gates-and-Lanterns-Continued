@@ -112,7 +112,7 @@ Fallback if permission is refused or never comes: a clean-room rebuild under a n
   - the four custom materials: PaperLantern, PaperLanternRed, FactionLogoTorii and HugeToriiMetal;
   - one light prefab per lantern, reproducing each original Spot light's position, colour, intensity, range and angles (in the inventory).
 - The paper materials are rebuilt on the kit's `EnvironmentURP` shader graph with a lighting map, so vanilla illumination can drive their glow. The original's compiled shader is a ripped stub and is not shipped.
-- Vanilla-named textures copied into the original (`WIndowsAtlas_*`, `BaseMetal_*`, `FactionLogo*`) are replaced by references to vanilla materials wherever the mesh allows.
+- Vanilla-named textures copied into the original (`WIndowsAtlas_*`, `BaseMetal_*`, `FactionLogo*`) are replaced by references to vanilla materials wherever the mesh allows. (Ticket 03 found this infeasible: a bundled material embeds its textures, and a blueprint can reference only whole materials.)
 - `.timbermesh` models and PNG icons ship as loose files. The 0.7 timbermesh format is expected to parse (same header, no version check), and the tracer ticket confirms it.
 
 ### Night lighting
