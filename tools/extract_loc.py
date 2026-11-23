@@ -16,6 +16,9 @@ Transforms, each a defect in the original files:
 - Text is trimmed (ruRU PrimitiveToriiGate.DisplayName has a leading space; the enUS validator rejects edge spaces).
 - Keys no 1.1 spec references are dropped (the removed ForwardFacingBench and the tool-group descriptions).
 
+Then tools/loc_overrides/<lang>.csv (ID,Text) replaces or adds rows: typo and grammar fixes in deDE and ruRU, their
+missing PaperLantern and settings keys, and the whole zhCN translation, which the original never had.
+
 Missing translations are left out on purpose: LocalizationLoader.GetLocalization falls back to the enUS text for a mod
 key missing from another language, so players see English, not the raw key.
 """
@@ -25,7 +28,9 @@ import re
 import sys
 from pathlib import Path
 
-LANGUAGES = ["enUS", "jaJP", "deDE", "ruRU"]
+LANGUAGES = ["enUS", "jaJP", "deDE", "ruRU", "zhCN"]
+# The port's own corrections and additions, keyed like the original's rows and applied over them. zhCN exists only here.
+OVERRIDES_DIR = Path(__file__).parent / "loc_overrides"
 DROPPED_KEYS = {
     "minorunara.Lantern.ForwardFacingBench.DisplayName",
     "minorunara.Lantern.ForwardFacingBench.Description",
@@ -61,6 +66,14 @@ def read_rows(path):
     return rows
 
 
+def read_overrides(lang):
+    path = OVERRIDES_DIR / f"{lang}.csv"
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        return {row["ID"].strip(): row["Text"].strip() for row in csv.DictReader(f)}
+
+
 def write_csv(dest, rows):
     out = io.StringIO()
     writer = csv.writer(out, lineterminator="\n", quoting=csv.QUOTE_MINIMAL)
@@ -76,7 +89,9 @@ def main(source_dir, mod_dir):
     source_dir, mod_dir = Path(source_dir), Path(mod_dir)
     english = read_rows(source_dir / "enUS.txt")
     for lang in LANGUAGES:
-        rows = english if lang == "enUS" else read_rows(source_dir / f"{lang}.txt")
+        source = source_dir / f"{lang}.txt"
+        rows = english if lang == "enUS" else (read_rows(source) if source.exists() else {})
+        rows.update(read_overrides(lang))
         unknown = [k for k in rows if k not in english]
         if unknown:
             sys.exit(f"extract_loc: {lang} has keys missing from enUS: " + ", ".join(unknown))

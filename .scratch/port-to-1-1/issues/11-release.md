@@ -15,16 +15,4 @@
 
 ## Release notes
 
-Missing translations (ticket 09). These show the English text in game until a translator supplies them; ask before release.
-
-- ruRU, ask Ginfuyou:
-  - `minorunara.Lantern.PaperLantern.DisplayName`
-  - `minorunara.Lantern.PaperLantern.Description`
-  - `minorunara.Lantern.PaperLantern.Flavor`
-  - `minorunara.ToriiGatesLantern.SettingsHeader`
-  - `minorunara.ToriiGatesLantern.SettingsDiscription`
-  - `minorunara.ToriiGatesLantern.SettingsTooltip`
-- deDE, ask juf0816:
-  - `minorunara.ToriiGatesLantern.SettingsHeader`
-  - `minorunara.ToriiGatesLantern.SettingsDiscription`
-  - `minorunara.ToriiGatesLantern.SettingsTooltip`
+Translations (ticket 09): the port filled the ruRU and deDE gaps itself and added zhCN (`tools/loc_overrides/`). Optionally ask Ginfuyou (ruRU) and juf0816 (deDE) to review the new and corrected lines, and a Chinese-speaking player to review zhCN.

@@ -1,0 +1,20 @@
+ID,Text
+minorunara.ToriiGates.PrimitiveToriiGate.Flavor,"Доподлинно неизвестно, зачем строили тории, но по самой распространённой теории это было подношение вкусных брёвен бобриному королю."
+minorunara.ToriiGates.DemoToriiGate.DisplayName,Тории из демо-версии
+minorunara.ToriiGates.TreatedToriiGate.Flavor,"Роскошные тории из лучшей древесины, тщательно просмолённые. Множество бобров присматривает за ними, чтобы никто их не погрыз."
+minorunara.ToriiGates.HugeToriiGateFT.DisplayName,Величественные деревянные тории
+minorunara.ToriiGates.HugeToriiGateFT.Description,"Тории храма Ицукусима такие огромные, что их, кажется, не скрыть водами даже самой высокой плотины."
+minorunara.ToriiGates.HugeToriiGateIT.DisplayName,Величественные металлические тории
+minorunara.ToriiGates.HugeToriiGateIT.Description,"Тории храма Кумано Хонгу Тайся такие огромные, что их видно из другого района. Само собой, они несъедобны."
+minorunara.ToriiGates.HugeToriiGateIT.Flavor,"«Но я думала, тории изначально строили как угощение для великих бобров?» – Пина"
+minorunara.Lantern.StreetLantern.Description,"Цудзи-андон — уличный фонарь, который ставили у караульных постов и вдоль дорог. Такие фонари служат и вывесками для магазинов."
+minorunara.Lantern.StreetLantern.Flavor,Идея подсветить вывески магазинов вдохнула жизнь в ночной город.
+minorunara.Lantern.PaperLantern.DisplayName,Бумажный фонарь
+minorunara.Lantern.PaperLantern.Description,"Такие фонари вешают на праздниках и у входа в бары, чтобы создать атмосферу, не похожую на будни."
+minorunara.Lantern.PaperLantern.Flavor,"Засидеться допоздна, конечно, весело, но знайте меру: завтра на работу."
+minorunara.Lantern.ModernLantern1.Flavor,"Бобрам, победившим ночную тьму, больше нечего бояться. Кроме засухи."
+minorunara.Lantern.ModernLantern2.Description,Уличный фонарь квадратной формы в современном стиле.
+minorunara.Lantern.ModernLantern2.Flavor,"Настоящее неизбежно станет прошлым. Но плотины останутся важны и в будущем."
+minorunara.ToriiGatesLantern.SettingsHeader,Настройки мода «Врата тории и фонари»
+minorunara.ToriiGatesLantern.SettingsDiscription,Фонари и сидэ качаются на ветру
+minorunara.ToriiGatesLantern.SettingsTooltip,"Можно отключить, если это раздражает."

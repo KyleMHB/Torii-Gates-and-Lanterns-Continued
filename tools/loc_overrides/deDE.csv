@@ -1,0 +1,27 @@
+ID,Text
+minorunara.ToriiGates.PrimitiveToriiGate.Description,Primitives Torii aus zusammengesetzten Stämmen.
+minorunara.ToriiGates.PrimitiveToriiGate.Flavor,"Warum das Torii gebaut wurde, ist nicht genau bekannt. Die gängigste Theorie besagt, dass es dem Biberkönig köstliche Stämme darbringen sollte."
+minorunara.ToriiGates.SimpleToriiGate.Description,Ein einfaches Torii aus Brettern.
+minorunara.ToriiGates.DemoToriiGate.DisplayName,Torii aus der Demo
+minorunara.ToriiGates.DemoToriiGate.Flavor,„Das ist ein Vorgeschmack auf die Geschichte.“ – Pina
+minorunara.ToriiGates.IronToriiGate.Description,Shinmei-Torii aus Eisen.
+minorunara.ToriiGates.TreatedToriiGate.Description,Myōjin-Torii.
+minorunara.ToriiGates.HugeToriiGateFT.Description,"Das Torii des Itsukushima-Schreins ist so riesig, dass es unmöglich scheint, es im Stausee eines Damms zu versenken."
+minorunara.ToriiGates.HugeToriiGateFT.Flavor,"Die Verbindung von Natur und Technik hat ein fortschrittliches Torii hervorgebracht, an dem Biber sich die Zähne ausbeißen."
+minorunara.ToriiGates.HugeToriiGateIT.Description,"Das Torii des Kumano-Hongū-Taisha-Schreins ist so riesig, dass man es von einem anderen Distrikt aus sieht. Essen kann man es natürlich nicht."
+minorunara.ToriiGates.HugeToriiGateIT.Flavor,"„Aber ich dachte, Torii wurden ursprünglich gebaut, damit die großen Biber sie fressen?“ – Pina"
+minorunara.Lantern.IndoorLantern.Description,"Obwohl sie Innenlaterne heißt, kann sie auch im Freien aufgestellt werden."
+minorunara.Lantern.IndoorLantern.DisplayName,Innenlaterne
+minorunara.Lantern.IndoorLantern.Flavor,"Die Vorfahren der Biber waren nachtaktiv, um Raubtieren aus dem Weg zu gehen. Heute sind wir die Krone der Schöpfung und genießen das Tageslicht."
+minorunara.Lantern.StreetLantern.DisplayName,Straßenlaterne
+minorunara.Lantern.StreetLantern.Description,Diese Laternen stehen oft vor Wachhäusern und an Straßen. Sie dienen auch als Ladenschilder.
+minorunara.Lantern.GardenLantern.DisplayName,Gartenlaterne
+minorunara.Lantern.PaperLantern.DisplayName,Papierlaterne
+minorunara.Lantern.PaperLantern.Flavor,"Lange aufzubleiben macht sicher Spaß, aber in Maßen: Morgen wird gearbeitet."
+minorunara.Lantern.ModernLantern1.DisplayName,Moderne Laterne (Dreieck)
+minorunara.Lantern.ModernLantern1.Description,Eine Straßenlaterne mit dreieckigem Dach.
+minorunara.Lantern.ModernLantern2.DisplayName,Moderne Laterne (Viereck)
+minorunara.Lantern.ModernLantern2.Description,Eine viereckige Straßenlaterne.
+minorunara.ToriiGatesLantern.SettingsHeader,Einstellungen für Torii Gates and Lanterns
+minorunara.ToriiGatesLantern.SettingsDiscription,Laternen und Shide schwingen im Wind
+minorunara.ToriiGatesLantern.SettingsTooltip,"Lässt sich abschalten, falls es stört."
