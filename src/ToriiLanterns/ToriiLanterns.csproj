@@ -47,6 +47,14 @@
     <OriginalAsset Include="$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\ToriiGate\ToriiGateCategoryIcon.png" DeployDir="Buildings\Decorations\ToriiGate" />
   </ItemGroup>
 
+  <!-- The two Huge gates (ticket 06): finished and construction meshes, and icons. -->
+  <ItemGroup>
+    <OriginalHugeGateFile Include="HugeToriiGateFT;HugeToriiGateIT" />
+    <OriginalAsset Include="@(OriginalHugeGateFile->'$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\ToriiGate\%(Identity).timbermesh')" DeployDir="Buildings\Decorations\ToriiGate" />
+    <OriginalAsset Include="@(OriginalHugeGateFile->'$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\ToriiGate\%(Identity)Construction.timbermesh')" DeployDir="Buildings\Decorations\ToriiGate" />
+    <OriginalAsset Include="@(OriginalHugeGateFile->'$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\ToriiGate\%(Identity)Icon.png')" DeployDir="Buildings\Decorations\ToriiGate" />
+  </ItemGroup>
+
   <Target Name="DeployMod" AfterTargets="Build">
     <Error Condition="!Exists('$(OriginalModPath)')" Text="Original mod clone not found at $(OriginalModPath). Set OriginalModPath in Timberborn.local.props." />
     <ItemGroup>

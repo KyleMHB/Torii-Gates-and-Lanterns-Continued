@@ -7,7 +7,9 @@
       "Buildings/Decorations/ToriiGate/SimpleToriiGate.Folktails.blueprint",
       "Buildings/Decorations/ToriiGate/DemoToriiGate.Folktails.blueprint",
       "Buildings/Decorations/ToriiGate/TreatedToriiGate.Folktails.blueprint",
-      "Buildings/Decorations/ToriiGate/IronToriiGate.IronTeeth.blueprint"
+      "Buildings/Decorations/ToriiGate/IronToriiGate.IronTeeth.blueprint",
+      "Buildings/Decorations/ToriiGate/HugeToriiGate.IronTeeth.blueprint",
+      "Buildings/Decorations/ToriiGate/HugeToriiGate.Folktails.blueprint"
     ]
   }
 }
