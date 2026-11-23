@@ -1,35 +1,35 @@
 using System.Collections.Generic;
+using System.Linq;
 using TimberbornDevTests;
 
 namespace ToriiLanterns.DevTests;
 
 public class ToriiLanternsHarness : HarnessSettings
 {
+    // Every batch, in RunAll order. Built once so OnBatchEnd reaches the instances the runner ran.
+    private readonly Batch[] batches =
+    {
+        new LanternTracerBatch("Folktails"),
+        new LanternTracerBatch("IronTeeth"),
+        new NightfallWaveBatch(),
+        new ToriiGatesBatch("Folktails"),
+        new ToriiGatesBatch("IronTeeth"),
+        new WindSwayBatch("Folktails"),
+        new WindSwayBatch("IronTeeth"),
+    };
+
     public override string DisplayName => "Torii Gates and Lanterns";
     // The manifest Id and the configurator's log prefix; the display name alone would miss errors that name only the Id.
     public override string ErrorMarker => "ToriiLanterns";
     public override bool FailOnModErrors => true;
 
-    public override IEnumerable<Batch> CreateBatches()
-    {
-        yield return new LanternTracerBatch("Folktails");
-        yield return new LanternTracerBatch("IronTeeth");
-        yield return new NightfallWaveBatch();
-        yield return new ToriiGatesBatch("Folktails");
-        yield return new ToriiGatesBatch("IronTeeth");
-        yield return new WindSwayBatch();
-    }
+    public override IEnumerable<Batch> CreateBatches() => batches;
 
-    public override IEnumerable<string> RunAll
+    public override IEnumerable<string> RunAll => batches.Select(b => b.Id);
+
+    // A sway batch changes the player's Mod Settings value; put it back however the batch ended.
+    public override void OnBatchEnd()
     {
-        get
-        {
-            yield return LanternTracerBatch.IdFor("Folktails");
-            yield return LanternTracerBatch.IdFor("IronTeeth");
-            yield return NightfallWaveBatch.BatchId;
-            yield return ToriiGatesBatch.IdFor("Folktails");
-            yield return ToriiGatesBatch.IdFor("IronTeeth");
-            yield return WindSwayBatch.BatchId;
-        }
+        foreach (var sway in batches.OfType<WindSwayBatch>()) sway.RestorePlayerSetting();
     }
 }
