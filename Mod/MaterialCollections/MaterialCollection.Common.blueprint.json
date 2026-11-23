@@ -10,7 +10,11 @@
       "Materials/UberAtlas/Materials/IronTeeth/BaseMetal.IronTeeth",
       "Materials/UberAtlas/Materials/IronTeeth/BaseWood_Indigo.IronTeeth",
       "Materials/UberAtlas/Materials/IronTeeth/PlasteredWood_Orange.IronTeeth",
-      "Materials/UberAtlas/Materials/IronTeeth/RoofPlanks.IronTeeth"
+      "Materials/UberAtlas/Materials/IronTeeth/RoofPlanks.IronTeeth",
+      "CustomMaterial/PaperLantern",
+      "CustomMaterial/PaperLanternRed",
+      "CustomMaterial/FactionLogoTorii",
+      "CustomMaterial/HugeToriiMetal"
     ]
   }
 }
