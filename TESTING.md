@@ -1,6 +1,6 @@
 # Torii Gates and Lanterns Testing
 
-Updated through: ticket 02 tracer build and Dev Tests cases, not yet run in game, on 2026-11-23
+Updated through: ticket 02 tracer passed in game in both factions, on 2026-11-23
 
 ## Agent read route
 
@@ -101,3 +101,14 @@ Record each run under a dated heading in this file:
 - Status: Passed | Failed | Blocked | Pending | Partially passed
 - Follow-up:
 ~~~
+
+## 2026-11-23 - Ticket 02 tracer (Modern Lantern 1)
+
+- Version/environment: Timberborn 1.1.2.8, Mod Settings 1.1, Timberborn Dev Tests, new game on `_Mini`.
+- Configuration differences: batches `lantern-tracer-folktails` and `lantern-tracer-ironteeth`; only this mod and Mod Settings enabled.
+- Actions: checked the template values, placed and finished Modern Lantern 1, ran past nightfall and dawn, watched the Lantern need.
+- Expected: no load errors; the lantern finishes, lights at night and goes dark by day; the Lantern need rises within radius 2.
+- Observed: all five cases passed in both factions, with 0 errors and 0 exceptions. The 0.7 timbermesh loaded. Appending the nine vanilla materials to `Common` raised no "already loaded" error. `Player.log` has the configurator line once.
+- Evidence: Dev Tests runs `20261123-081849-lantern-tracer-folktails` and `20261123-081944-lantern-tracer-ironteeth`.
+- Status: Passed
+- Follow-up: none for the tracer. The spot light comes in ticket 04.
