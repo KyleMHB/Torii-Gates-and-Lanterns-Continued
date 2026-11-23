@@ -1,0 +1,9 @@
+{
+  "BlockObjectToolGroupSpec": {
+    "Id": "Lanterns",
+    "Order": 300,
+    "NameLocKey": "minorunara.Lantern.LanternCategory.DisplayName",
+    "Icon": "Buildings/Decorations/Lantern/LanternCategoryIcon",
+    "FallbackGroup": false
+  }
+}

@@ -1,6 +1,6 @@
 # Torii Gates and Lanterns Testing
 
-Updated through: spec drafted, no build yet, on 2026-11-23
+Updated through: ticket 02 tracer build and Dev Tests cases, not yet run in game, on 2026-11-23
 
 ## Agent read route
 
@@ -12,10 +12,25 @@ Updated through: spec drafted, no build yet, on 2026-11-23
 
 - Timberborn 1.1.2.8 (`Timberborn_Data\StreamingAssets\Version.txt`), Steam install at `D:\SteamLibrary\steamapps\common\Timberborn`.
 - Mod Settings (Workshop 3283831040) 1.1.1.0 or later, enabled.
-- The mod built and deployed to `Documents\Timberborn\Mods`.
-- Other mods disabled. One of the user's mods (DeepFrontier) crashes the game on load.
-- In-game runs are manual for now. The `E:\Coding\Timberborn\HarnessSpike` harness disables every other mod, including this one and Mod Settings, and places a fixed vanilla template. It needs a mod allowlist and a template argument before it can run these scenarios.
-- Evidence: `Player.log` in `%USERPROFILE%\AppData\LocalLow\Mechanistry\Timberborn`.
+- The mod built and deployed to `Documents\Timberborn\Mods\ToriiLanterns`: `dotnet build src/ToriiLanterns/ToriiLanterns.csproj -c Release`. The build copies the mesh, icons and English text from the read-only research clone (`OriginalModPath`) into the deploy folder only.
+- Other mods disabled. One of the user's mods (DeepFrontier) crashes the game on load. Timberborn Dev Tests does this for each run.
+- Evidence: `Player.log` in `%USERPROFILE%\AppData\LocalLow\Mechanistry\Timberborn`, or the run folder for a harness run.
+
+### Timberborn Dev Tests
+
+In-game cases run through [Timberborn Dev Tests](E:/Coding/Templates/tools/timberborn-dev-tests/AGENTS.md). Each run keeps this mod and Mod Settings enabled, disables every other mod, starts a new `_Mini` game and puts the settings back afterwards.
+
+- Cases: `DevTests/` (developer-only, never deployed). Config: `DevTests/devtests.json`. Wrapper: `tools/toriilanterns_test.py`, which finds the harness through `TIMBERBORN_DEV_TESTS_ROOT` or `DevTests/DevTests.local.props`, defaulting to `E:/Coding/Templates/tools/timberborn-dev-tests`.
+- Build the production project first, then `dotnet build DevTests/ToriiLanterns.DevTests.csproj -c Release`.
+- One batch per faction. Run them one at a time, with Steam running and Timberborn closed:
+
+  ~~~powershell
+  python tools/toriilanterns_test.py run lantern-tracer-folktails
+  python tools/toriilanterns_test.py run lantern-tracer-ironteeth
+  python tools/toriilanterns_test.py latest
+  ~~~
+
+- Each tracer batch places Modern Lantern 1, puts the one treated plank it needs into its construction site and checks: the template and its values, the Lanterns tool group, beavers finishing it, the light on at night and off after dawn, a beaver gaining the Lantern need, and no material, template, timbermesh, localisation or mod error in the run's log.
 
 ## Test tiers
 

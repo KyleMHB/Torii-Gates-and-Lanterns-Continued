@@ -1,0 +1,8 @@
+{
+  "TemplateCollectionSpec": {
+    "CollectionId": "Buildings.IronTeeth",
+    "Blueprints#append": [
+      "Buildings/Decorations/Lantern/ModernLantern1.Folktails.blueprint"
+    ]
+  }
+}

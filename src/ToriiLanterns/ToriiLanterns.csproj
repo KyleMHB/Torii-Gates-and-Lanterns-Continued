@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RepoRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\'))</RepoRoot>
+  </PropertyGroup>
+  <!-- Machine-specific paths (TimberbornPath, ModSettingsPath, OriginalModPath) go in the untracked Timberborn.local.props. -->
+  <Import Project="$(RepoRoot)Timberborn.local.props" Condition="Exists('$(RepoRoot)Timberborn.local.props')" />
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ToriiLanterns</AssemblyName>
+    <RootNamespace>ToriiLanterns</RootNamespace>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <DebugType>none</DebugType>
+    <TimberbornPath Condition="'$(TimberbornPath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Timberborn</TimberbornPath>
+    <TimberbornManaged Condition="'$(TimberbornManaged)' == ''">$(TimberbornPath)\Timberborn_Data\Managed</TimberbornManaged>
+    <ModSettingsPath Condition="'$(ModSettingsPath)' == ''">$(TimberbornPath)\..\..\workshop\content\1062090\3283831040\version-1.1</ModSettingsPath>
+    <!-- Read-only clone of the original mod. Its meshes, icons and English text are copied into the deploy folder only,
+         never into this repository, until the author's permission is recorded (ticket 01). -->
+    <OriginalModPath Condition="'$(OriginalModPath)' == ''">E:\Coding\Timberborn\_research\timberborn-modding\Assets\Mods\Lantern</OriginalModPath>
+    <ModContentDir>$(RepoRoot)Mod\</ModContentDir>
+    <ModDeployDir Condition="'$(ModDeployDir)' == ''">$([System.Environment]::GetFolderPath(SpecialFolder.MyDocuments))\Timberborn\Mods\ToriiLanterns</ModDeployDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="$(TimberbornManaged)\Timberborn.*.dll;$(TimberbornManaged)\Bindito.Core.dll;$(TimberbornManaged)\UnityEngine.dll;$(TimberbornManaged)\UnityEngine.CoreModule.dll;$(TimberbornManaged)\System.Collections.Immutable.dll" Private="false" />
+    <Reference Include="$(ModSettingsPath)\Scripts\ModSettings.Common.dll;$(ModSettingsPath)\Scripts\ModSettings.Core.dll" Private="false" />
+  </ItemGroup>
+
+  <!-- Original files the deployed mod needs, with the path the blueprints reference them by (relative to the mod root). -->
+  <ItemGroup>
+    <OriginalAsset Include="$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\Lantern\ModernLantern1.Forktails.Model.timbermesh" DeployDir="Buildings\Decorations\Lantern" />
+    <OriginalAsset Include="$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\Lantern\LanternIcon4.png" DeployDir="Buildings\Decorations\Lantern" />
+    <OriginalAsset Include="$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\Lantern\LanternCategoryIcon.png" DeployDir="Buildings\Decorations\Lantern" />
+    <!-- enUS rows copied from the original's text. Only these keys: the original file has a malformed row elsewhere. -->
+    <OriginalLocKey Include="minorunara.Lantern.LanternCategory.DisplayName" />
+    <OriginalLocKey Include="minorunara.Lantern.ModernLantern1.DisplayName" />
+    <OriginalLocKey Include="minorunara.Lantern.ModernLantern1.Description" />
+    <OriginalLocKey Include="minorunara.Lantern.ModernLantern1.Flavor" />
+  </ItemGroup>
+
+  <Target Name="DeployMod" AfterTargets="Build">
+    <Error Condition="!Exists('$(OriginalModPath)')" Text="Original mod clone not found at $(OriginalModPath). Set OriginalModPath in Timberborn.local.props." />
+    <ItemGroup>
+      <ModContent Include="$(ModContentDir)**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModDeployDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(ModContent)" DestinationFiles="@(ModContent->'$(ModDeployDir)\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(OriginalAsset)" DestinationFolder="$(ModDeployDir)\%(OriginalAsset.DeployDir)" SkipUnchangedFiles="true" />
+    <Exec Command="python &quot;$(RepoRoot)tools\extract_loc.py&quot; &quot;$(OriginalModPath)\Data\Localizations\enUS.txt&quot; &quot;$(ModDeployDir)\Localizations\enUS_ToriiLanterns.csv&quot; @(OriginalLocKey->'%(Identity)', ' ')" />
+    <Message Importance="high" Text="ToriiLanterns deployed to $(ModDeployDir)" />
+  </Target>
+</Project>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Developer-only test cases for Timberborn Dev Tests. Not part of the production build or the deployed mod:
+       tbtest.py installs this DLL into its own dev folder for each run. Build the production project first. -->
+  <Import Project="DevTests.local.props" Condition="Exists('DevTests.local.props')" />
+  <PropertyGroup>
+    <AssemblyName>ToriiLanterns.DevTests</AssemblyName>
+    <RootNamespace>ToriiLanterns.DevTests</RootNamespace>
+    <OutputPath>bin\DevTests\</OutputPath>
+    <TIMBERBORN_DEV_TESTS_ROOT Condition="'$(TIMBERBORN_DEV_TESTS_ROOT)' == ''">E:\Coding\Templates\tools\timberborn-dev-tests</TIMBERBORN_DEV_TESTS_ROOT>
+    <DevTestsProductionDll>$(MSBuildThisFileDirectory)..\src\ToriiLanterns\bin\Release\ToriiLanterns.dll</DevTestsProductionDll>
+  </PropertyGroup>
+  <Import Project="$(TIMBERBORN_DEV_TESTS_ROOT)\TimberbornDevTests.props" />
+</Project>
