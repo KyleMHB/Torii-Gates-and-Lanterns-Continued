@@ -1,0 +1,10 @@
+{
+  "NeedCollectionSpec": {
+    "CollectionId": "Common",
+    "Needs#append": [
+      "OrdinaryToriiGate",
+      "GorgeousToriiGate",
+      "GreatToriiGate"
+    ]
+  }
+}

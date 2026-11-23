@@ -43,6 +43,21 @@
     <OriginalLocKey Include="minorunara.Lantern.ModernLantern1.Flavor" />
   </ItemGroup>
 
+  <!-- The five small torii gates (ticket 05): meshes, icons, the Torii Gates group icon and their enUS rows. -->
+  <ItemGroup>
+    <OriginalGateFile Include="PrimitiveToriiGate;SimpleToriiGate;DemoToriiGate;TreatedToriiGate;IronToriiGate" />
+    <OriginalAsset Include="@(OriginalGateFile->'$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\ToriiGate\%(Identity).timbermesh')" DeployDir="Buildings\Decorations\ToriiGate" />
+    <OriginalAsset Include="@(OriginalGateFile->'$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\ToriiGate\%(Identity)Icon.png')" DeployDir="Buildings\Decorations\ToriiGate" />
+    <OriginalAsset Include="$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\ToriiGate\ToriiGateCategoryIcon.png" DeployDir="Buildings\Decorations\ToriiGate" />
+    <OriginalLocKey Include="minorunara.ToriiGates.ToriiCategory.DisplayName" />
+    <OriginalLocKey Include="@(OriginalGateFile->'minorunara.ToriiGates.%(Identity).DisplayName')" />
+    <OriginalLocKey Include="@(OriginalGateFile->'minorunara.ToriiGates.%(Identity).Description')" />
+    <OriginalLocKey Include="@(OriginalGateFile->'minorunara.ToriiGates.%(Identity).Flavor')" />
+    <OriginalLocKey Include="minorunara.ToriiGates.OrdinaryToriiGateNeed.DisplaynameLocKey" />
+    <OriginalLocKey Include="minorunara.ToriiGates.GorgeousToriiGateNeed.DisplaynameLocKey" />
+    <OriginalLocKey Include="minorunara.ToriiGates.GreatToriiGateNeed.DisplaynameLocKey" />
+  </ItemGroup>
+
   <Target Name="DeployMod" AfterTargets="Build">
     <Error Condition="!Exists('$(OriginalModPath)')" Text="Original mod clone not found at $(OriginalModPath). Set OriginalModPath in Timberborn.local.props." />
     <ItemGroup>

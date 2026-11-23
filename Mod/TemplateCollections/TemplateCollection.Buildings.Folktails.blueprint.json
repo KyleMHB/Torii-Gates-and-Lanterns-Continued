@@ -2,7 +2,12 @@
   "TemplateCollectionSpec": {
     "CollectionId": "Buildings.Folktails",
     "Blueprints#append": [
-      "Buildings/Decorations/Lantern/ModernLantern1.Folktails.blueprint"
+      "Buildings/Decorations/Lantern/ModernLantern1.Folktails.blueprint",
+      "Buildings/Decorations/ToriiGate/PrimitiveToriiGate.Folktails.blueprint",
+      "Buildings/Decorations/ToriiGate/SimpleToriiGate.Folktails.blueprint",
+      "Buildings/Decorations/ToriiGate/DemoToriiGate.Folktails.blueprint",
+      "Buildings/Decorations/ToriiGate/TreatedToriiGate.Folktails.blueprint",
+      "Buildings/Decorations/ToriiGate/IronToriiGate.IronTeeth.blueprint"
     ]
   }
 }
