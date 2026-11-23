@@ -17,6 +17,7 @@ public class ToriiLanternsHarness : HarnessSettings
         yield return new NightfallWaveBatch();
         yield return new ToriiGatesBatch("Folktails");
         yield return new ToriiGatesBatch("IronTeeth");
+        yield return new WindSwayBatch();
     }
 
     public override IEnumerable<string> RunAll
@@ -28,6 +29,7 @@ public class ToriiLanternsHarness : HarnessSettings
             yield return NightfallWaveBatch.BatchId;
             yield return ToriiGatesBatch.IdFor("Folktails");
             yield return ToriiGatesBatch.IdFor("IronTeeth");
+            yield return WindSwayBatch.BatchId;
         }
     }
 }

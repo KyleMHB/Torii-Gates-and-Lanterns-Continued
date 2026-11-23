@@ -29,11 +29,13 @@ In-game cases run through [Timberborn Dev Tests](E:/Coding/Templates/tools/timbe
   python tools/toriilanterns_test.py run lantern-tracer-ironteeth
   python tools/toriilanterns_test.py run torii-gates-folktails
   python tools/toriilanterns_test.py run torii-gates-ironteeth
+  python tools/toriilanterns_test.py run wind-sway-folktails
   python tools/toriilanterns_test.py latest
   ~~~
 
 - Each tracer batch places Modern Lantern 1, puts the one treated plank it needs into its construction site and checks: the template and its values, the Lanterns tool group, beavers finishing it, the light on at night and off after dawn, a beaver gaining the Lantern need, and no material, template, timbermesh, localisation or mod error in the run's log.
 - Each torii-gates batch checks the three torii needs (ids, old ids, order, Aesthetics, values) and each small gate's template values and the Torii Gates group. It then places all five gates, puts each one's full cost into its construction site, and checks that beavers finish them, that the nav mesh crosses each arch, that a beaver gains the Ordinary and the Gorgeous need, and that the log has no load error.
+- The `wind-sway-folktails` batch checks the Treated gate's sway values. It then places and finishes two Treated gates, one turned a quarter from the other. It waits for a wind of at least 0.3, then checks that all three paper strips on each gate move within an hour. It turns the Mod Settings toggle off and checks that the strips return to their rest pose and stay still for an hour, turns it back on and checks that they sway again, and restores the player's setting. Finally it checks the log for load errors. The paper lantern joins this batch once it exists (ticket 04).
 
 ## Test tiers
 

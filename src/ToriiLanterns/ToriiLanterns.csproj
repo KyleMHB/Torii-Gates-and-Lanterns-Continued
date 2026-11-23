@@ -58,6 +58,13 @@
     <OriginalLocKey Include="minorunara.ToriiGates.GreatToriiGateNeed.DisplaynameLocKey" />
   </ItemGroup>
 
+  <!-- The wind sway setting's header, label and tooltip (ticket 07), with the original's keys. -->
+  <ItemGroup>
+    <OriginalLocKey Include="minorunara.ToriiGatesLantern.SettingsHeader" />
+    <OriginalLocKey Include="minorunara.ToriiGatesLantern.SettingsDiscription" />
+    <OriginalLocKey Include="minorunara.ToriiGatesLantern.SettingsTooltip" />
+  </ItemGroup>
+
   <Target Name="DeployMod" AfterTargets="Build">
     <Error Condition="!Exists('$(OriginalModPath)')" Text="Original mod clone not found at $(OriginalModPath). Set OriginalModPath in Timberborn.local.props." />
     <ItemGroup>

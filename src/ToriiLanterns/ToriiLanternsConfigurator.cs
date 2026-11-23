@@ -12,7 +12,9 @@ internal class ToriiLanternsConfigurator : Configurator
     protected override void Configure()
     {
         Debug.Log("ToriiLanterns: configurator loaded");
+        Bind<WindSwingAnimatorSettings>().AsSingleton();
         Bind<NightfallWaveLight>().AsTransient();
+        Bind<WindSway>().AsTransient();
         MultiBind<TemplateModule>().ToProvider(ProvideTemplateModule).AsSingleton();
     }
 
@@ -22,6 +24,17 @@ internal class ToriiLanternsConfigurator : Configurator
         // The same chain as the vanilla night-time light controller, so the lantern gets an Illuminator either way.
         builder.AddDecorator<ToriiNightfallWaveSpec, NightfallWaveLight>();
         builder.AddDecorator<NightfallWaveLight, Illuminator>();
+        builder.AddDecorator<ToriiWindSwaySpec, WindSway>();
         return builder.Build();
+    }
+}
+
+// Mod Settings lists a mod's settings in the main menu only if its owner is bound there too.
+[Context("MainMenu")]
+internal class ToriiLanternsMainMenuConfigurator : Configurator
+{
+    protected override void Configure()
+    {
+        Bind<WindSwingAnimatorSettings>().AsSingleton();
     }
 }

@@ -6,6 +6,8 @@
 
 **Status:** ready-for-agent (final in-game check is a human step)
 
+**Progress:** the sway component, its spec, the setting and the Treated gate's sway are built, with the Dev Tests batch `wind-sway-folktails`. The paper lantern's sway waits on ticket 04, which builds the lantern.
+
 - [ ] A sway component (a `BaseComponent` with per-frame update, modelled on vanilla `WindRotationAnimator`) is decorated onto a mod spec. The spec carries the original's per-building values for speed, amplitude, max amplitude, max tilt, threshold, node prefix and parent (in the inventory). It is added to the PaperLantern and TreatedToriiGate blueprints. The spec type name is unique to this mod.
 - [ ] Sway runs only on finished buildings and reads `WindService` direction and strength. It rotates nodes in local space, so a rotated building sways correctly. This fixes the original's world-rotation bug.
 - [ ] A Mod Settings owner keeps the original setting id, default, header and tooltip loc keys, with `ModId` equal to the manifest Id. It compiles against Mod Settings `version-1.1`.

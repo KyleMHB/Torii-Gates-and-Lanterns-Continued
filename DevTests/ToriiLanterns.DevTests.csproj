@@ -10,4 +10,11 @@
     <DevTestsProductionDll>$(MSBuildThisFileDirectory)..\src\ToriiLanterns\bin\Release\ToriiLanterns.dll</DevTestsProductionDll>
   </PropertyGroup>
   <Import Project="$(TIMBERBORN_DEV_TESTS_ROOT)\TimberbornDevTests.props" />
+  <!-- The sway case turns the mod's Mod Settings toggle off and on. -->
+  <PropertyGroup>
+    <ModSettingsPath Condition="'$(ModSettingsPath)' == ''">$(TimberbornPath)\..\..\workshop\content\1062090\3283831040\version-1.1</ModSettingsPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(ModSettingsPath)\Scripts\ModSettings.Core.dll" Private="false" />
+  </ItemGroup>
 </Project>

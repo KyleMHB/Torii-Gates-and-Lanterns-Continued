@@ -130,6 +130,15 @@
       }
     ]
   },
+  "ToriiWindSwaySpec": {
+    "Speed": 4.0,
+    "Amplitude": 10.0,
+    "MaxAmplitude": 15.0,
+    "MaxTilt": 60.0,
+    "Threshold": 0.0,
+    "NodePrefix": "#Empty",
+    "Parent": "#Finished"
+  },
   "ConstructionSiteProgressVisualizerSpec": {
     "ProgressThresholds": []
   },
