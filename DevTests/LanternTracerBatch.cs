@@ -27,9 +27,6 @@ public class LanternTracerBatch : Batch
 {
     private const string Template = "ModernLantern1.Folktails";
     private const string NeedId = "Lantern";
-    private const string ConstructionGood = "TreatedPlank";
-
-    private static readonly string[] LoadErrorTerms = { "material", "template", "timbermesh", "localization", "ToriiLanterns", "minorunara" };
 
     private readonly string faction;
 
@@ -76,15 +73,15 @@ public class LanternTracerBatch : Batch
             c.Step(size == new Vector3Int(1, 1, 2), $"it is one tile wide and two tall (observed {size})");
 
             // Both effect specs are internal; read their public properties by name.
-            int radius = SpecProperty(template, "RangedEffectBuildingSpec", "EffectRadius") is int r ? r : -1;
-            var effects = (SpecProperty(template, "ContinuousEffectBuildingSpec", "Effects") as IEnumerable<ContinuousEffectSpec> ?? Enumerable.Empty<ContinuousEffectSpec>())
+            int radius = CaseHelpers.SpecProperty(template, "RangedEffectBuildingSpec", "EffectRadius") is int r ? r : -1;
+            var effects = (CaseHelpers.SpecProperty(template, "ContinuousEffectBuildingSpec", "Effects") as IEnumerable<ContinuousEffectSpec> ?? Enumerable.Empty<ContinuousEffectSpec>())
                 .Select(e => $"{e.NeedId} {CaseScope.Format(e.PointsPerHour)}").ToList();
             c.Observe("need effect", $"{string.Join(", ", effects)} within {radius}").Expect("need effect", "Lantern 0.5 within 2");
             c.Step(radius == 2 && effects.Count == 1 && effects[0] == "Lantern 0.5", "it raises the Lantern need by 0.5 an hour within 2 tiles");
 
             // Both vanilla specs are internal, so they are found by type name.
-            c.Step(HasSpecNamed(template, "NightTimeLightControllerSpec"), "it carries the vanilla night-time light controller");
-            c.Step(HasSpecNamed(template, "CustomizableIlluminatorSpec"), "it carries the vanilla customisable illuminator");
+            c.Step(CaseHelpers.HasSpecNamed(template, "NightTimeLightControllerSpec"), "it carries the vanilla night-time light controller");
+            c.Step(CaseHelpers.HasSpecNamed(template, "CustomizableIlluminatorSpec"), "it carries the vanilla customisable illuminator");
         }
         var group = ctx.Get<ISpecService>().GetSpecs<BlockObjectToolGroupSpec>().FirstOrDefault(g => g.Id == "Lanterns");
         c.Step(group != null, "the bottom bar has a top-level Lanterns group");
@@ -99,25 +96,12 @@ public class LanternTracerBatch : Batch
         // ---- Place it as the player would and let beavers build it --------------------------------------------------------
         c = ctx.Begin("tracer.places-and-finishes");
         // Lantern need before the lantern exists, so the need case can tell a rise from a seeded value.
-        float baseline = LanternPoints(ctx).DefaultIfEmpty(0f).Max();
+        float baseline = CaseHelpers.MaxNeedPoints(ctx, NeedId);
         c.Observe("Lantern need before placing", baseline);
-        var unlocking = ctx.Get<BuildingUnlockingService>();
-        var buildingSpec = template.GetSpec<BuildingSpec>();
-        if (!unlocking.Unlocked(buildingSpec))
-        {
-            unlocking.UnlockIgnoringCost(buildingSpec);
-            c.Setup("Developer unlocked " + Template + " without spending science");
-        }
-        var lantern = Kit.Place(ctx, Template);
+        // A new game has no treated planks; the helper delivers the one the site needs so beavers can build it.
+        var lantern = CaseHelpers.PlaceUnlockedAndSupplied(ctx, c, Template);
         yield return Wait.Frames(2);
-        var site = lantern.GetComponent<ConstructionSite>();
-        c.Step(site != null && !lantern.IsFinished, "the lantern starts as a construction site");
-        if (site != null)
-        {
-            // A new game has no treated planks; deliver the one the site needs so beavers can build it.
-            site.Inventory.GiveExistingIgnoringCapacityReservation(new GoodAmount(ConstructionGood, 1));
-            c.Setup($"Developer put 1 {ConstructionGood} into the construction site");
-        }
+        c.Step(lantern.GetComponent<ConstructionSite>() != null && !lantern.IsFinished, "the lantern starts as a construction site");
         var built = Wait.Until(() => lantern.IsFinished, 48f);
         yield return built;
         c.Step(!built.TimedOut, "beavers finish the lantern within two days");
@@ -145,7 +129,6 @@ public class LanternTracerBatch : Batch
 
         // ---- A beaver near it gains the Lantern need --------------------------------------------------------------------
         c = ctx.Begin("tracer.lantern-need");
-        var registry = ctx.Get<EntityRegistry>();
         Vector3 lanternAt = lantern.Transform.position;
         NeedManager raised = null;
         // Nothing else on a new map supplies Lantern, so a value above the pre-placement maximum came from this lantern.
@@ -154,8 +137,7 @@ public class LanternTracerBatch : Batch
         float threshold = Mathf.Max(baseline, 0f) + 0.01f;
         var need = Wait.Until(() =>
         {
-            raised = registry.Entities.Select(e => e.GetComponent<NeedManager>())
-                .FirstOrDefault(n => n != null && n.HasNeed(NeedId) && n.GetNeedPoints(NeedId) > threshold);
+            raised = CaseHelpers.NeedHolders(ctx, NeedId).FirstOrDefault(n => n.GetNeedPoints(NeedId) > threshold);
             return raised != null;
         }, 48f);
         yield return need;
@@ -170,27 +152,7 @@ public class LanternTracerBatch : Batch
 
         // ---- Errors logged anywhere in this run, from game load on ------------------------------------------------------
         c = ctx.Begin("tracer.no-load-errors");
-        var related = CaseErrors.Since(0)
-            .Where(l => LoadErrorTerms.Any(t => l.IndexOf(t, StringComparison.OrdinalIgnoreCase) >= 0)).ToList();
-        c.Observe("errors logged in the run", CaseErrors.CountSince(0));
-        foreach (var line in related) c.Evidence(line);
-        // The harness keeps only the first five distinct lines, so more than that leaves some unread.
-        bool allRead = !CaseErrors.Since(0).Any(l => l.Contains("more distinct"));
-        c.Step(allRead, "every distinct error logged in the run could be inspected (five or fewer)");
-        c.Step(related.Count == 0,"no material, template, timbermesh, localisation or mod error was logged");
+        CaseHelpers.CheckNoLoadErrors(c);
         c.Conclude();
-    }
-
-    private static bool HasSpecNamed(TemplateSpec template, string specName) =>
-        template.Blueprint.Specs.Any(s => s.GetType().Name == specName);
-
-    private static IEnumerable<float> LanternPoints(BatchContext ctx) =>
-        ctx.Get<EntityRegistry>().Entities.Select(e => e.GetComponent<NeedManager>())
-            .Where(n => n != null && n.HasNeed(NeedId)).Select(n => n.GetNeedPoints(NeedId));
-
-    private static object SpecProperty(TemplateSpec template, string specName, string property)
-    {
-        var spec = template.Blueprint.Specs.FirstOrDefault(s => s.GetType().Name == specName);
-        return spec?.GetType().GetProperty(property)?.GetValue(spec);
     }
 }

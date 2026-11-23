@@ -143,30 +143,12 @@ public class ToriiGatesBatch : Batch
         float ordinaryBefore = CaseHelpers.MaxNeedPoints(ctx, Ordinary);
         float gorgeousBefore = CaseHelpers.MaxNeedPoints(ctx, Gorgeous);
         c.Observe("torii needs before placing", $"{Ordinary} {ordinaryBefore:0.###}, {Gorgeous} {gorgeousBefore:0.###}");
-        var unlocking = ctx.Get<BuildingUnlockingService>();
-        var placed = new Dictionary<ExpectedGate, BlockObject>();
-        foreach (var pair in templates)
-        {
-            var buildingSpec = pair.Value.GetSpec<BuildingSpec>();
-            if (!unlocking.Unlocked(buildingSpec))
-            {
-                unlocking.UnlockIgnoringCost(buildingSpec);
-                c.Setup("Developer unlocked " + pair.Key.Template + " without spending science");
-            }
-            placed[pair.Key] = Kit.Place(ctx, pair.Key.Template);
-        }
+        // A new game lacks most of these goods (treated planks, metal blocks, Iron Teeth planks), so each site gets its
+        // full cost.
+        var placed = templates.Keys.ToDictionary(g => g, g => CaseHelpers.PlaceUnlockedAndSupplied(ctx, c, g.Template));
         yield return Wait.Frames(2);
         foreach (var pair in placed)
-        {
-            var site = pair.Value.GetComponent<ConstructionSite>();
-            c.Step(site != null && !pair.Value.IsFinished, $"{pair.Key.Template} starts as a construction site");
-            if (site == null) continue;
-            // A new game lacks most of these goods (treated planks, metal blocks, Iron Teeth planks); deliver the full cost
-            // so the case measures building, not the economy.
-            foreach (var good in templates[pair.Key].GetSpec<BuildingSpec>().BuildingCost)
-                site.Inventory.GiveExistingIgnoringCapacityReservation(new GoodAmount(good.Id, good.Amount));
-            c.Setup($"Developer put the full cost of {pair.Key.Template} into its construction site");
-        }
+            c.Step(pair.Value.GetComponent<ConstructionSite>() != null && !pair.Value.IsFinished, $"{pair.Key.Template} starts as a construction site");
         var built = Wait.Until(() => placed.Values.All(b => b.IsFinished), 72f);
         yield return built;
         foreach (var pair in placed)
