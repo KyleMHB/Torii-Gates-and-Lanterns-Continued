@@ -164,9 +164,7 @@ Fallback if permission is refused or never comes: a clean-room rebuild under a n
 - **Proposed seam (one, the highest available): an in-game load.** Start a game with the mod, place and finish the building under test, run past nightfall and dawn, and read `Player.log`.
   - Pass means: no exception mentioning the mod, a material or a template; the building places and finishes; the need appears and rises within the radius; lights come on at night and go off by day; sway moves when enabled and stops when disabled.
   - Run it in a Folktails game and an Iron Teeth game, since materials load per faction.
-- In-game checks are a human step at the end of each ticket, run by hand. The agent prepares the build and says exactly what to check.
-  - The `HarnessSpike` harness (`E:\Coding\Timberborn\HarnessSpike`) starts a game, places a template, runs game hours at speed and saves. It only works when the user launches it from their own terminal.
-  - As of 2026-11-23 it disables every other mod (including this one and Mod Settings) and places a hard-coded vanilla template. It needs a mod allowlist and a template argument before it can test this mod. That harness work is out of scope here.
+- In-game checks now run through Timberborn Dev Tests batches the agent can launch (see `TESTING.md`). By-eye checks stay a human step.
 - Save compatibility needs a save containing the original's buildings. If the user has one, load it once with the port before release. If not, check the stored template strings by reading a save's `world.json`.
 - No unit tests: the logic worth testing (wave delay from map position, sway angle from wind) is small and is checked visually at the in-game seam. A good check observes player-visible behaviour (placed, lit, swaying, need satisfied), not internals.
 - Tiers and scenarios are in `TESTING.md`.

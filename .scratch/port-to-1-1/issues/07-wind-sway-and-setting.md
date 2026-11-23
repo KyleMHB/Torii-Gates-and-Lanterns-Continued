@@ -6,10 +6,21 @@
 
 **Status:** ready-for-agent (final in-game check is a human step)
 
-**Progress:** the sway component, its spec, the setting and the Treated gate's sway are built, with the Dev Tests batch `wind-sway-folktails`. The paper lantern's sway waits on ticket 04, which builds the lantern.
+**Progress:** the sway component, its spec, the setting and the Treated gate's sway are built, with the Dev Tests batches `wind-sway-folktails` and `wind-sway-ironteeth`. The paper lantern's sway waits on ticket 04, which builds the lantern.
 
-- [ ] A sway component (a `BaseComponent` with per-frame update, modelled on vanilla `WindRotationAnimator`) is decorated onto a mod spec. The spec carries the original's per-building values for speed, amplitude, max amplitude, max tilt, threshold, node prefix and parent (in the inventory). It is added to the PaperLantern and TreatedToriiGate blueprints. The spec type name is unique to this mod.
-- [ ] Sway runs only on finished buildings and reads `WindService` direction and strength. It rotates nodes in local space, so a rotated building sways correctly. This fixes the original's world-rotation bug.
-- [ ] A Mod Settings owner keeps the original setting id, default, header and tooltip loc keys, with `ModId` equal to the manifest Id. It compiles against Mod Settings `version-1.1`.
-- [ ] Human, in game: both buildings sway at different rotations. Turning the setting off stops sway, and turning it back on resumes it. There is no exception in `Player.log`.
-- [ ] Record results in `TESTING.md`.
+- [x] A sway component (a `BaseComponent` with per-frame update, modelled on vanilla `WindRotationAnimator`) is decorated onto a mod spec. The spec carries the original's per-building values for speed, amplitude, max amplitude, max tilt, threshold, node prefix and parent (in the inventory). It is added to the PaperLantern and TreatedToriiGate blueprints. The spec type name is unique to this mod. (PaperLantern pending 04)
+- [x] Sway runs only on finished buildings and reads `WindService` direction and strength. It rotates nodes in local space, so a rotated building sways correctly. This fixes the original's world-rotation bug.
+- [x] A Mod Settings owner keeps the original setting id, default, header and tooltip loc keys, with `ModId` equal to the manifest Id. It compiles against Mod Settings `version-1.1`.
+- [x] Human, in game: both buildings sway at different rotations. Turning the setting off stops sway, and turning it back on resumes it. There is no exception in `Player.log`. (PaperLantern pending 04)
+- [x] Record results in `TESTING.md`. (PaperLantern pending 04)
+
+Remaining:
+
+- [ ] Paper lantern sway, once ticket 04 builds the lantern.
+- [ ] By eye, in game: the strips lean downwind.
+- [ ] Rerun `wind-sway-folktails` and `wind-sway-ironteeth` after the face-the-wind change; the recorded pass predates it.
+
+## Comments
+
+- `ChangeableOn` is deliberately `MainMenu | Game`, not the original's main menu only, because the port reacts to `ValueChanged` and sway stops or resumes at once.
+- 2026-11-23: the user decided sway should match the original and turn each node to face the wind. The turn sits on each node's rest pose in its parent's frame, so it follows the building's orientation and strips on rotated buildings lean about the same across-wind axis.
