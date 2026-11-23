@@ -1,18 +1,18 @@
 # Torii Gates and Lanterns Testing
 
-Updated through: review fixes, all seven Dev Tests batches passed on port-to-1-1, on 2026-11-23
+Updated through: ticket 09 localisation files, English load checked in game, on 2026-11-23
 
 ## Agent read route
 
 - List scenarios with `rg '^## ' TESTING.md`.
 - Pick checks from [Test tiers](#test-tiers).
-- Lanterns: [Building placement test](#building-placement-test), [Night lighting test](#night-lighting-test). Gates: [Building placement test](#building-placement-test), [Need effect test](#need-effect-test). Sway: [Wind sway test](#wind-sway-test). Saves: [Save compatibility test](#save-compatibility-test).
+- Lanterns: [Building placement test](#building-placement-test), [Night lighting test](#night-lighting-test). Gates: [Building placement test](#building-placement-test), [Need effect test](#need-effect-test). Sway: [Wind sway test](#wind-sway-test). Saves: [Save compatibility test](#save-compatibility-test). Text: [Localisation test](#localisation-test).
 
 ## Test prerequisites
 
 - Timberborn 1.1.2.8 (`Timberborn_Data\StreamingAssets\Version.txt`), Steam install at `D:\SteamLibrary\steamapps\common\Timberborn`.
 - Mod Settings (Workshop 3283831040) 1.1.1.0 or later, enabled.
-- The mod built and deployed to `Documents\Timberborn\Mods\ToriiLanterns`: `dotnet build src/ToriiLanterns/ToriiLanterns.csproj -c Release`. The build copies the mesh, icons and English text from the read-only research clone (`OriginalModPath`) into the deploy folder only.
+- The mod built and deployed to `Documents\Timberborn\Mods\ToriiLanterns`: `dotnet build src/ToriiLanterns/ToriiLanterns.csproj -c Release`. The build copies the mesh and icons from the read-only research clone (`OriginalModPath`) into the deploy folder only, and `tools/extract_loc.py` converts the clone's text in all four languages into `Localizations/*_ToriiLanterns.csv` there.
 - Other mods disabled. One of the user's mods (DeepFrontier) crashes the game on load. Timberborn Dev Tests does this for each run.
 - Evidence: `Player.log` in `%USERPROFILE%\AppData\LocalLow\Mechanistry\Timberborn`, or the run folder for a harness run.
 
@@ -86,6 +86,13 @@ In-game cases run through [Timberborn Dev Tests](E:/Coding/Templates/tools/timbe
 - Expected: it loads with no `TemplateMappingException`, the buildings are present, and beavers keep their torii needs.
 - Status: Pending, approval-gated (needs the user's save).
 
+## Localisation test
+
+- Preconditions: a finished lantern and gate, a beaver with a torii need, the Mod Settings page open. Until tickets 04 and 06 land, use Modern Lantern 1 and a small gate.
+- Actions: switch the game language to English, Japanese, Russian and German in turn.
+- Expected: the lantern and gate names, descriptions and flavour text, the need name and the sway setting read in that language, with real „“ and – characters in German. Russian paper lantern and settings text and German settings text show in English. No raw `minorunara.` key appears.
+- Status: Pending, human.
+
 ## Not covered
 
 - Mac asset bundle: no Mac to test on.
@@ -151,3 +158,14 @@ Record each run under a dated heading in this file:
 - Evidence: Dev Tests runs `20261123-091328` to `20261123-091610`.
 - Status: Passed
 - Follow-up: by-eye checks still open: the second construction base's position on the small gates, and the strips leaning downwind. Ticket 04 still needs the paper lantern's sway and the lights' fade.
+
+## 2026-11-23 - Ticket 09 localisation files
+
+- Version/environment: Timberborn 1.1.2.8, Mod Settings 1.1, Timberborn Dev Tests, new Folktails game on `_Mini`; game language English.
+- Configuration differences: batch `torii-gates-folktails`; only this mod and Mod Settings enabled.
+- Actions: built and deployed with the four converted CSVs (enUS and jaJP 47 rows, deDE 44, ruRU 41), checked them against the enUS validator's rules, then ran the batch.
+- Expected: the game loads the new enUS file without a localisation error, and the gates and needs still pass.
+- Observed: all six cases passed, with 0 errors and 0 exceptions. `Player.log` has no localisation message.
+- Evidence: Dev Tests run `20261123-101517-torii-gates-folktails`.
+- Status: Partially passed (English only)
+- Follow-up: the [Localisation test](#localisation-test) by a human in all four languages.
