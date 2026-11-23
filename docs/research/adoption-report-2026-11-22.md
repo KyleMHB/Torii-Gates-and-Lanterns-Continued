@@ -140,8 +140,8 @@ Some files look like copies or edits of vanilla assets rather than the author's 
   - The tool groups as vanilla `BlockObjectToolGroupSpec`.
   - The manifest, dropping TimberApi and Append Vanilla Resources.
 - **Publish:** as a separate Workshop item, "Torii Gates and Lanterns (Unofficial 1.x Update)". Don't add the original as a required item.
-- **Credit wording** (description and README):
-  > Unofficial Timberborn 1.x update of [Torii Gates and Lanterns](https://steamcommunity.com/sharedfiles/filedetails/?id=3370688565) by sukunabikona, published with their permission. All models, textures and original design are sukunabikona's work; source: https://github.com/minorunara/timberborn-modding. Russian translation by Ginfuyou, German translation by juf0816. Ported and maintained by Kylo. If the original author resumes updates, please use their version.
+- **Credit wording** (description and README). Superseded: the author never replied, and the port relies on the original's GPLv3 licence instead (see `permission.md`). The shipped credits are in the README.
+  > Unofficial Timberborn 1.x update of [Torii Gates and Lanterns](https://steamcommunity.com/sharedfiles/filedetails/?id=3370688565) by sukunabikona, [with their permission, if granted]. All models, textures and original design are sukunabikona's work; source: https://github.com/minorunara/timberborn-modding. Russian translation by Ginfuyou, German translation by juf0816. Ported and maintained by Kylo. If the original author resumes updates, please use their version.
 
   Keep the original copyright with sukunabikona in your repo's licence file, using whatever licence they grant, and add your own copyright line for the port code.
 
