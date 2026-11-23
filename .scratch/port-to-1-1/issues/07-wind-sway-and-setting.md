@@ -24,3 +24,4 @@ Remaining:
 
 - `ChangeableOn` is deliberately `MainMenu | Game`, not the original's main menu only, because the port reacts to `ValueChanged` and sway stops or resumes at once.
 - 2026-11-23: the user decided sway should match the original and turn each node to face the wind. The turn sits on each node's rest pose in its parent's frame, so it follows the building's orientation and strips on rotated buildings lean about the same across-wind axis.
+- 2026-11-23: The user chose to keep the face-the-wind turn relative to the building. On a turned gate the strips face the wind in the gate's own frame, not one absolute world heading.
