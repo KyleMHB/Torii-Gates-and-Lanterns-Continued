@@ -141,26 +141,23 @@ public class WindSwayBatch : Batch
         foreach (var gate in gates)
             for (int i = 0; i < gate.Nodes.Count; i++)
                 c.Step(moved.Largest[gate][i] > MovedDegrees, $"{gate.Nodes[i].name} on the {gate.Label} sways in an hour of wind");
-        // Both gates feel the same wind, so each strip's world-space turn away from its rest pose tips about the same level
-        // axis on either gate. Writing the sway as a world rotation, as the original did, would turn the quarter-turned gate's
-        // strips about an axis a quarter turn off.
+        // As in the original, each strip turns toward the wind and then leans and swings across it. The turn sits on each
+        // strip's rest pose in its parent's frame, so a strip's world-space turn from rest is the same on either gate: its
+        // across-the-wind axis (turn * right, unchanged by leaning and swinging) is level and shared by every strip.
+        // Cancelling the turn toward the wind, or writing an absolute world rotation, would leave the quarter-turned
+        // gate's strips a quarter turn off.
         var axes = new List<(string Name, Vector3 Axis)>();
         foreach (var gate in gates)
             for (int i = 0; i < gate.Nodes.Count; i++)
             {
                 var node = gate.Nodes[i];
                 var turn = node.rotation * Quaternion.Inverse(node.parent.rotation * gate.Rest[i]);
-                turn.ToAngleAxis(out float angle, out Vector3 axis);
-                if (angle > MovedDegrees) axes.Add(($"{node.name} on the {gate.Label}", axis.normalized));
+                axes.Add(($"{node.name} on the {gate.Label}", (turn * Vector3.right).normalized));
             }
-        c.Evidence("world sway axes: " + string.Join(", ", axes.Select(a => $"{a.Name} {a.Axis}")));
-        if (c.Step(axes.Select(a => a.Name).Distinct().Count() > 1 && axes.Any(a => a.Name.Contains("Cw0")) && axes.Any(a => a.Name.Contains("Cw90")),
-                "strips on both gates stand away from rest at the end of the hour"))
-        {
-            var reference = axes[0].Axis;
-            c.Step(axes.All(a => Mathf.Abs(a.Axis.y) < 0.05f && Mathf.Abs(Vector3.Dot(a.Axis, reference)) > 0.99f),
-                "every strip on both gates tips about the same level axis, across the wind, whatever the gate's rotation");
-        }
+        c.Evidence("across-the-wind axes: " + string.Join(", ", axes.Select(a => $"{a.Name} {a.Axis}")));
+        var reference = axes[0].Axis;
+        c.Step(axes.All(a => Mathf.Abs(a.Axis.y) < 0.05f && Vector3.Dot(a.Axis, reference) > 0.99f),
+            "every strip on both gates turns toward the wind and leans about the same level axis across it");
         c.Conclude();
 
         // ---- The setting stops sway, returns the strips to rest, and resumes it -----------------------------------------------

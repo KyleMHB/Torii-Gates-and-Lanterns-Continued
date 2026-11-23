@@ -11,9 +11,10 @@ using UnityEngine;
 
 namespace ToriiLanterns;
 
-// Sways a finished building's hanging parts with the wind: each node leans away from the wind and swings across it.
-// The sway is worked out in world space, from the wind's world direction, then applied on top of each node's own rest
-// rotation in its parent's frame, so a turned building sways the same way and its parts keep their modelled pose.
+// Sways a finished building's hanging parts with the wind: as in the original, each node turns toward the wind, leans
+// away from it and swings across it. The original wrote that as an absolute world rotation, losing the building's
+// orientation and each node's modelled pose; here the turn is applied on top of the node's rest rotation in its parent's
+// frame, so it follows the building's orientation and strips on any building lean about the same across-wind axis.
 // Update runs only while the building is finished and the setting is on; turning the setting off returns the nodes to rest.
 internal class WindSway : BaseComponent, IAwakableComponent, IUpdatableComponent, IInitializableEntity, IFinishedStateListener
 {
@@ -111,7 +112,6 @@ internal class WindSway : BaseComponent, IAwakableComponent, IUpdatableComponent
         float strength = EffectiveStrength();
         // The angle convention of vanilla WindRotationAnimator, so sway agrees with weathervanes and windmills.
         Quaternion toWind = Quaternion.Euler(0f, Vector2.SignedAngle(Vector2.down, _windService.WindDirection), 0f);
-        Quaternion fromWind = Quaternion.Inverse(toWind);
         float targetAmplitude = Mathf.Lerp(_spec.Amplitude, _spec.MaxAmplitude, strength);
         float settle = Mathf.Clamp01(deltaTime * 2f);
         foreach (var node in _nodes)
@@ -121,8 +121,8 @@ internal class WindSway : BaseComponent, IAwakableComponent, IUpdatableComponent
             // Phase advances rather than being read from the clock, so a change in wind speed does not jump the swing.
             node.Phase = Mathf.Repeat(node.Phase + deltaTime * node.Speed * (1f + strength), 2f * Mathf.PI);
             float swing = Mathf.Sin(node.Phase) * node.Amplitude * strength;
-            // Lean and swing about axes across the wind, then undo the wind's yaw, so the node tips without turning.
-            Quaternion worldSway = toWind * Quaternion.AngleAxis(node.Tilt, Vector3.left) * Quaternion.AngleAxis(swing, Vector3.right) * fromWind;
+            // Face the wind, then lean and swing about the axis across it, as the original did.
+            Quaternion worldSway = toWind * Quaternion.AngleAxis(node.Tilt, Vector3.left) * Quaternion.AngleAxis(swing, Vector3.right);
             Quaternion parentRotation = node.Transform.parent.rotation;
             node.Transform.localRotation = Quaternion.Inverse(parentRotation) * worldSway * parentRotation * node.Rest;
         }
