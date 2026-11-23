@@ -12,3 +12,7 @@
 - [ ] A lantern finished during the night lights immediately. A lantern loaded mid-night is lit on load.
 - [ ] Human, in game: a row of lanterns lights in a visible wave at nightfall and goes out unevenly at dawn. There is no exception in `Player.log`.
 - [ ] Record results in `TESTING.md`.
+
+## Comments
+
+- 2026-11-23: Ticket 03 is blocked (no Unity editor), so the user approved doing the bundle-free part early. The wave-and-fade component (`ToriiNightfallWaveSpec`, `NightfallWaveLight`) is merged to `port-to-1-1`, but no lantern has it yet. The Dev Tests case `wave.delay-from-map-size` passed in game (run `20261123-082520-nightfall-wave`). Still to do, once ticket 04 lands: attach the spec to the six lanterns and, in the same change, remove `NightTimeLightControllerSpec` from them. Then run the in-game wave check.
