@@ -1,4 +1,5 @@
 using Bindito.Core;
+using Timberborn.BlueprintSystem;
 using Timberborn.Illumination;
 using Timberborn.TemplateInstantiation;
 using UnityEngine;
@@ -16,6 +17,7 @@ internal class ToriiLanternsConfigurator : Configurator
         Bind<NightfallWaveLight>().AsTransient();
         Bind<WindSway>().AsTransient();
         MultiBind<TemplateModule>().ToProvider(ProvideTemplateModule).AsSingleton();
+        MultiBind<IBlueprintModifierProvider>().To<ModdableToolGroupsModifierProvider>().AsSingleton();
     }
 
     private static TemplateModule ProvideTemplateModule()

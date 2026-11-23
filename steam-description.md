@@ -51,7 +51,7 @@ Every lantern costs 30 science and casts a warm light downward at night. The Pap
 [list]
 [*]Subscribe to this mod and to [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3283831040]Mod Settings[/url], then enable both in the game's mod manager.
 [*]Unlock the lanterns in the science menu. The torii gates need no science.
-[*]Build them from the Decoration group in the bottom bar, after the vanilla decorations.
+[*]Build them from the Decoration group in the bottom bar, after the vanilla decorations. With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3612110827]Moddable Tool Groups[/url] enabled, they sit in their own Lanterns and Torii Gates sub-groups inside Decoration.
 [*]Check how well the gates are working in a beaver's wellbeing panel, under Aesthetics.
 [/list]
 
@@ -64,6 +64,7 @@ Open Mod Settings from the main menu or during a game. Under Torii Gates and Lan
 [list]
 [*]Timberborn 1.1.1.0 or later.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3283831040]Mod Settings[/url] 1.1.1.0 or later, required.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3612110827]Moddable Tool Groups[/url], optional. It puts the buildings in Lanterns and Torii Gates sub-groups.
 [/list]
 You do not need the original Torii Gates and Lanterns. Disable it, since it crashes the game in 1.x.
 
@@ -75,7 +76,7 @@ This update keeps the original's models, icons, text, building names and balance
 [*]Lanterns use the game's own night lighting, with the original spot lights and nightfall wave rebuilt around it.
 [*]The wave uses your map's real size instead of assuming a 256-tile map.
 [*]Sway follows the building's rotation. The original swayed rotated buildings along the wrong axis.
-[*]1.1 has no tool sub-groups, so the lanterns and gates sit directly in Decoration instead of in their own sub-groups.
+[*]1.1 has no tool sub-groups of its own, so the lanterns and gates sit directly in Decoration. With Moddable Tool Groups, they get their sub-groups back.
 [*]Fixed German quotation marks that showed as escape codes, a broken Garden Lantern flavour line and a split Russian line, and filled in the missing Russian and German lines.
 [/list]
 

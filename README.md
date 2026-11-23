@@ -13,6 +13,7 @@ The port keeps what the original mod adds:
 - Lanterns that light up at night and switch off by day.
 - Paper lanterns and paper strips on the Treated gate that sway in the in-game wind, with a setting to turn sway off.
 - Every building is available to both Folktails and Iron Teeth.
+- Lanterns and Torii Gates sub-groups inside Decoration when the optional [Moddable Tool Groups](https://steamcommunity.com/sharedfiles/filedetails/?id=3612110827) mod is enabled. Without it, the buildings sit in Decoration itself.
 - English, Japanese, Russian, German and Simplified Chinese text.
 
 ## Credits

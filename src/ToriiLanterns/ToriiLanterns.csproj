@@ -41,6 +41,12 @@
     <OriginalAsset Include="@(OriginalLanternIcon->'$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\Lantern\LanternIcon%(Identity).png')" DeployDir="Buildings\Decorations\Lantern" />
   </ItemGroup>
 
+  <!-- The two sub-group icons, shown only with Moddable Tool Groups (ModdableToolGroupsModifierProvider). -->
+  <ItemGroup>
+    <OriginalAsset Include="$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\Lantern\LanternCategoryIcon.png" DeployDir="Buildings\Decorations\Lantern" />
+    <OriginalAsset Include="$(OriginalModPath)\AssetBundles\Resources\Buildings\Decorations\ToriiGate\ToriiGateCategoryIcon.png" DeployDir="Buildings\Decorations\ToriiGate" />
+  </ItemGroup>
+
   <!-- The five small torii gates (ticket 05): meshes and icons. -->
   <ItemGroup>
     <OriginalGateFile Include="PrimitiveToriiGate;SimpleToriiGate;DemoToriiGate;TreatedToriiGate;IronToriiGate" />

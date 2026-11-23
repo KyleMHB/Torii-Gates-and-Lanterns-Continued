@@ -10,5 +10,9 @@
       "MinimumVersion": "1.1.1.0"
     }
   ],
-  "OptionalMods": []
+  "OptionalMods": [
+    {
+      "Id": "ModdableToolGroups"
+    }
+  ]
 }

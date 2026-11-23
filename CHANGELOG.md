@@ -2,6 +2,12 @@
 
 <!-- Agent read route: read only the newest relevant release; locate older versions by searching `^## ` headings. -->
 
+## Unreleased
+
+### Added
+
+- With [Moddable Tool Groups](https://steamcommunity.com/sharedfiles/filedetails/?id=3612110827) enabled, the lanterns and gates move into their own Lanterns and Torii Gates sub-groups inside Decoration, using the original mod's group icons and names. Moddable Tool Groups is optional. Without it, the buildings stay directly in Decoration as before.
+
 ## 3.0.0 (2026-11-23)
 
 The first release of the continuation, for Timberborn 1.1.

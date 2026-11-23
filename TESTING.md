@@ -108,7 +108,8 @@ In-game cases run through [Timberborn Dev Tests](E:/Coding/Templates/tools/timbe
 ## Not covered
 
 - Mac asset bundle: no Mac to test on.
-- Interaction with mods other than Append Vanilla Resources.
+- Interaction with mods other than Append Vanilla Resources and Moddable Tool Groups.
+- The Moddable Tool Groups sub-groups' look in the bottom bar: the runs confirm the groups are nested, not how they render.
 
 ## Result recording
 
@@ -279,3 +280,14 @@ Record each run under a dated heading in this file:
 - Evidence: without AVR, Dev Tests runs `20261123-142313` to `20261123-143030` (13 runs). With AVR, `20261123-143116` to `20261123-143659` (10 runs), then `20261123-144633-huge-torii-gates-ironteeth`, `20261123-144706-wind-sway-folktails` and `20261123-144739-wind-sway-ironteeth`. The first AVR attempts at those three (`20261123-143729`, `-143801` and `-143836`) don't count: another session's build redeployed the shared mod folder, so AVR was off and they ran on that build.
 - Status: Passed
 - Follow-up: none.
+
+## 2026-11-23 - Moddable Tool Groups sub-groups
+
+- Version/environment: Timberborn 1.1.2.8, Mod Settings 1.1, Moddable Tool Groups 11.1.0 (Workshop 3612110827) with Harmony, Timberborn Dev Tests, new games on `_Mini`.
+- Configuration differences: two runs of `torii-gates-folktails`. The first ran with only this mod and Mod Settings. The second also enabled Moddable Tool Groups, added to `RequiredMods` in the deployed manifest for that run and removed afterwards by a rebuild.
+- Actions: the standard torii gate batch.
+- Expected: both runs pass. Without Moddable Tool Groups, no load error from the two group blueprints. With it, `Player.log` shows both groups nested under Decoration and no Moddable Tool Groups warning about a missing group or template.
+- Observed: both runs passed with 0 errors and 0 exceptions. With Moddable Tool Groups, `Player.log` has `ToriiLanterns: nesting ... under Decoration` for both group blueprints and no `does not exist` warning.
+- Evidence: Dev Tests runs `20261123-185531-torii-gates-folktails` (without) and `20261123-185638-torii-gates-folktails` (with).
+- Status: Passed
+- Follow-up: check the sub-groups by eye in the bottom bar.

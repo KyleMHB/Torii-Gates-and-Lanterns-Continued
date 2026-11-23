@@ -15,9 +15,11 @@ Transforms, each a defect in the original files:
   whose unquoted comma split the row into four fields.
 - Text is trimmed (ruRU PrimitiveToriiGate.DisplayName has a leading space; the enUS validator rejects edge spaces).
 - Keys no 1.1 spec references are dropped (the removed ForwardFacingBench and the tool-group descriptions).
+  The tool-group names stay: the Moddable Tool Groups sub-groups show them.
 
-Then tools/loc_overrides/<lang>.csv (ID,Text) replaces or adds rows: typo and grammar fixes in deDE and ruRU, their
-missing PaperLantern and settings keys, and the whole zhCN translation, which the original never had.
+Then tools/loc_overrides/<lang>.csv (ID,Text) replaces or adds rows: the enUS "lanterns" group name capitalised, typo
+and grammar fixes in deDE and ruRU, their missing PaperLantern and settings keys, and the whole zhCN translation, which
+the original never had.
 
 Missing translations are left out on purpose: LocalizationLoader.GetLocalization falls back to the enUS text for a mod
 key missing from another language, so players see English, not the raw key.
@@ -35,9 +37,7 @@ DROPPED_KEYS = {
     "minorunara.Lantern.ForwardFacingBench.DisplayName",
     "minorunara.Lantern.ForwardFacingBench.Description",
     "minorunara.Lantern.ForwardFacingBench.Flavor",
-    "minorunara.Lantern.LanternCategory.DisplayName",
     "minorunara.Lantern.LanternCategory.Description",
-    "minorunara.ToriiGates.ToriiCategory.DisplayName",
     "minorunara.ToriiGates.ToriiCategory.Description",
 }
 ESCAPE = re.compile(r"\\u([0-9A-Fa-f]{4})")
