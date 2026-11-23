@@ -223,7 +223,7 @@ public class LanternsBatch : Batch
     // with Shader.Find(name). If Find returned the bundle's copy, vanilla buildings would render with it too.
     private static void CheckVanillaShader(BatchContext ctx, CaseScope c)
     {
-        var bundle = AssetBundle.GetAllLoadedAssetBundles().FirstOrDefault(b => b.name.StartsWith("ToriiLanterns_"));
+        var bundle = AssetBundle.GetAllLoadedAssetBundles().FirstOrDefault(b => b.name.StartsWith("toriilanterns_", System.StringComparison.OrdinalIgnoreCase));
         if (!c.Step(bundle != null, "the game loaded the ToriiLanterns asset bundle")) return;
         c.Observe("bundle", bundle.name);
         string paperPath = bundle.GetAllAssetNames().FirstOrDefault(n => n.EndsWith("custommaterial/paperlantern.mat"));
