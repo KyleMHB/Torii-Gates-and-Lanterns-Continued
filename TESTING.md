@@ -1,6 +1,6 @@
 # Torii Gates and Lanterns Testing
 
-Updated through: tickets 04 (lanterns and spot lights), 06 (Huge torii gates) and 08 (nightfall wave and dawn fade), checked in game in both factions, on 2026-11-23
+Updated through: tickets 04 (lanterns and spot lights), 06 (Huge torii gates), 07 (paper lantern sway) and 08 (nightfall wave and dawn fade), checked in game in both factions, on 2026-11-23
 
 ## Agent read route
 
@@ -46,7 +46,7 @@ In-game cases run through [Timberborn Dev Tests](E:/Coding/Templates/tools/timbe
 - Each loaded-at-night batch loads the night save from the newest lanterns run of its faction and checks that every lantern is lit at full intensity on load, with no load error. Run the lanterns batch of that faction first. These two batches are not in RunAll.
 - Each torii-gates batch checks the three torii needs (ids, old ids, order, Aesthetics, values) and each small gate's template values and the Torii Gates group. It then places all five gates, puts each one's full cost into its construction site, and checks that beavers finish them, that the nav mesh crosses each arch, that a beaver gains the Ordinary and the Gorgeous need, and that the log has no load error.
 - Each huge-torii-gates batch checks both Huge gates' template values (cost, sound, tool order, pivot, size, Great need and radius, keys, icon). It places both, puts their full cost into the construction sites, checks that each shows its construction model, that beavers finish them and that the finished models wear the bundle's materials. It then waits for a beaver to gain the Great need and checks each effect area against the footprint plus 25 or 35 on every side. On `_Mini` (32 by 32) both areas cover the whole map, so no cell beyond a radius can be probed there.
-- Each wind-sway batch checks the Treated gate's sway values. It then places and finishes two Treated gates, one turned a quarter from the other. It waits for a wind of at least 0.3, then checks that all three paper strips on each gate move within an hour and that every strip on both gates turns toward the wind and leans about the same level axis across it. It turns the Mod Settings toggle off and checks that the strips return to their rest pose and stay still for an hour, turns it back on and checks that they sway again, and restores the player's setting, also when the batch ends early. Finally it checks the log for load errors. The paper lantern joins this batch once it exists (ticket 04).
+- Each wind-sway batch checks the Treated gate's and the paper lantern's sway values. It then places and finishes two of each: Treated gates at Cw0 and Cw90, paper lanterns at Cw0 and Cw270. It waits for a wind of at least 0.4 (the paper lantern treats up to 0.2 as calm), then checks that every node (the gate's three paper strips, the lantern's four hanging lanterns) moves within an hour and that every node on all four buildings turns toward the wind and leans about the same level axis across it. It turns the Mod Settings toggle off and checks that the nodes return to their rest pose and stay still for an hour, turns it back on and checks that they sway again, and restores the player's setting, also when the batch ends early. Finally it checks the log for load errors.
 
 ## Test tiers
 
@@ -201,6 +201,17 @@ Record each run under a dated heading in this file:
 - Evidence: Dev Tests runs `20261123-113045-lanterns-folktails` and `20261123-113117-lanterns-ironteeth`. The first run (`20261123-112337`) crashed on load: the bundle file `ToriiLanterns_win` didn't match its lowercase `AssetBundle.name`, so the game loaded it twice. The bundles now deploy as `toriilanterns_win` and `_mac`.
 - Status: Partially passed (by-eye check pending)
 - Follow-up: a human looks at night in both factions: the paper materials glow, each light lights the ground below its lantern, and the paper lantern's light reads red. Paper lantern sway is ticket 07; the nightfall wave is ticket 08.
+
+## 2026-11-23 - Ticket 07 paper lantern sway
+
+- Version/environment: Timberborn 1.1.2.8, Mod Settings 1.1, Timberborn Dev Tests, new games on `_Mini`.
+- Configuration differences: batches `wind-sway-folktails` and `wind-sway-ironteeth`; only this mod and Mod Settings enabled.
+- Actions: checked both sway specs, placed and finished Treated gates at Cw0 and Cw90 and paper lanterns at Cw0 and Cw270, sampled every node in wind, turned the setting off and on.
+- Expected: the paper lantern carries the original's values (speed 1.5, amplitude 10, max amplitude 20, max tilt 10, threshold 0.2); its `#Empty1`–`#Empty4` lanterns and the gate's strips sway in every orientation about one level across-wind axis; all nodes stop at rest with the setting off and move again when it's back on.
+- Observed: all five cases passed in both factions, with 0 errors and 0 exceptions, at wind strength 0.91 (Folktails) and 0.95 (Iron Teeth). In an hour of wind each hanging lantern moved 17 to 36 degrees; with the setting off every node's largest angle from rest was 0.
+- Evidence: Dev Tests runs `20261123-113611-wind-sway-folktails` and `20261123-113652-wind-sway-ironteeth`.
+- Status: Passed (by-eye check pending)
+- Follow-up: a human checks by eye that the strips and lanterns lean downwind, and that the paper lantern's light stays put while the lanterns sway.
 
 ## 2026-11-23 - Ticket 08 nightfall wave and dawn fade
 
