@@ -2,7 +2,7 @@
 
 Put torii gates and glowing lanterns back in your village. The original mod was built for Update 7 and crashes on load in Timberborn 1.x, so this update rebuilds it for 1.1 with the same 13 buildings, costs and need values. TimberApi and Append Vanilla Resources are no longer required.
 
-[img]https://raw.githubusercontent.com/KyleMHB/Torii-Gates-and-Lanterns-Continued/main/docs/images/workshop/nightfall-wave.gif[/img]
+[img]https://raw.githubusercontent.com/kylosu/Torii-Gates-and-Lanterns-Continued/main/docs/images/workshop/nightfall-wave.gif[/img]
 
 Folktails and Iron Teeth can build all of them from the Decoration group, after the vanilla decorations. Lanterns need science and the gates don't. Text is in English, Japanese, Russian, German and Simplified Chinese.
 
@@ -33,11 +33,11 @@ Every lantern costs 30 science, meets the vanilla Lantern need and casts a warm 
 [*]Paper Lantern: 2 logs, 1 explosive, 2 tiles. Spans three tiles, with nothing buildable under its string.
 [/list]
 
-[img]https://raw.githubusercontent.com/KyleMHB/Torii-Gates-and-Lanterns-Continued/main/docs/images/workshop/sway-paper-lantern.gif[/img]
+[img]https://raw.githubusercontent.com/kylosu/Torii-Gates-and-Lanterns-Continued/main/docs/images/workshop/sway-paper-lantern.gif[/img]
 
 The Paper Lantern's hanging lanterns and the Treated Torii Gate's paper strips sway with the in-game wind, following the building's rotation. Mod Settings has a switch for it, "Enable lanterns and shide to sway in the wind", and the change applies at once.
 
-[img]https://raw.githubusercontent.com/KyleMHB/Torii-Gates-and-Lanterns-Continued/main/docs/images/workshop/sway-treated-gate.gif[/img]
+[img]https://raw.githubusercontent.com/kylosu/Torii-Gates-and-Lanterns-Continued/main/docs/images/workshop/sway-treated-gate.gif[/img]
 
 [h2]Requirements[/h2]
 [list]
@@ -72,4 +72,4 @@ This update inherits the original mod's license, the GNU General Public License 
 [url=https://discord.gg/jSdyTbSYWQ][img]https://img.shields.io/badge/Join_the_Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white[/img][/url]
 
 [url=https://ko-fi.com/I7L525WMJ6][img]https://img.shields.io/badge/Support_me_on_Ko--fi-72a4f2?style=for-the-badge&logo=kofi&logoColor=white[/img][/url]
-[url=https://github.com/KyleMHB/Torii-Gates-and-Lanterns-Continued][img]https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white[/img][/url]
+[url=https://github.com/kylosu/Torii-Gates-and-Lanterns-Continued][img]https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white[/img][/url]
